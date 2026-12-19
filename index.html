@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SemiLab | 나만의 반도체 & AI 3대 프로젝트 연구소</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="chip-icon">◈</span>
+      <div>
+        <h1>SemiLab <span class="badge">v1.0</span></h1>
+        <p>반도체 공정 · AI 웨이퍼 불량 검출 · 4-bit 미니 CPU 설계 통합 연구소</p>
+      </div>
+    </div>
+    <nav class="tabs" role="tablist">
+      <button class="tab-btn active" data-tab="tab-fab">1. 8대 공정 & 수율 시뮬레이터</button>
+      <button class="tab-btn" data-tab="tab-ai">2. AI 웨이퍼 불량 검출기</button>
+      <button class="tab-btn" data-tab="tab-cpu">3. 0과 1 미니 CPU (ALU) 설계</button>
+    </nav>
+  </header>
+
+  <main class="container">
+    <!-- ==================== PROJECT 1: 8대 공정 시뮬레이터 ==================== -->
+    <section id="tab-fab" class="tab-panel active">
+      <div class="panel-header">
+        <div>
+          <span class="tag tag-cyan">PROJECT 01 · 웹서비스 & 공정 엔지니어링</span>
+          <h2>반도체 8대 공정 & 칩 수익 시뮬레이터</h2>
+          <p>각 공정의 핵심 장비 조건(온도·노광 에너지·식각 시간 등)을 최적 범위로 맞춰 최고 수율(Yield)의 AI 반도체를 생산해 보세요!</p>
+        </div>
+        <div class="score-box">
+          <div class="metric">
+            <span class="metric-label">현재 예상 수율</span>
+            <strong id="fab-yield">100.0%</strong>
+          </div>
+          <div class="metric">
+            <span class="metric-label">웨이퍼 1장당 예상 매출</span>
+            <strong id="fab-revenue" class="accent-green">$18,000</strong>
+          </div>
+        </div>
+      </div>
+
+      <div class="stepper" id="fab-stepper"></div>
+
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-title-row">
+            <h3 id="fab-step-title">1단계: 웨이퍼 제조 (Wafering)</h3>
+            <span class="step-pill" id="fab-step-badge">Step 1 / 8</span>
+          </div>
+          <canvas id="fab-canvas" width="520" height="270"></canvas>
+          <p class="fab-desc" id="fab-step-desc"></p>
+          <div class="info-callout" id="fab-money-tip"></div>
+        </div>
+
+        <div class="card">
+          <h3>장비 파라미터 컨트롤러</h3>
+          <p class="muted">실제 반도체 공장(Fab)에서는 미세한 온도나 시간 오차만으로도 수천만 원짜리 웨이퍼가 불량이 됩니다.</p>
+
+          <div class="control-box">
+            <div class="slider-header">
+              <label id="fab-param-label" for="fab-slider">잉곳 성장 온도</label>
+              <span id="fab-param-value" class="mono-val">1420 °C</span>
+            </div>
+            <input type="range" id="fab-slider" min="0" max="100" value="50" />
+            <div class="slider-hint">
+              <span id="fab-min-label">낮음</span>
+              <span class="hint-target" id="fab-hint-text">권장 힌트: 실리콘 녹는점 부근 유지</span>
+              <span id="fab-max-label">높음</span>
+            </div>
+          </div>
+
+          <div id="fab-step-result" class="result-banner hidden"></div>
+
+          <div class="btn-row">
+            <button id="fab-run-btn" class="btn btn-primary">⚡ 현재 공정 가동하기</button>
+            <button id="fab-next-btn" class="btn btn-secondary" disabled>다음 공정으로 이동 →</button>
+            <button id="fab-reset-btn" class="btn btn-ghost">처음부터 다시</button>
+          </div>
+
+          <div class="log-box">
+            <h4>공정 진행 기록 (Fab Log)</h4>
+            <ul id="fab-log-list"></ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PROJECT 2: AI 웨이퍼 불량 검출기 ==================== -->
+    <section id="tab-ai" class="tab-panel">
+      <div class="panel-header">
+        <div>
+          <span class="tag tag-purple">PROJECT 02 · AI 비전 & SW 공모전·세특용</span>
+          <h2>AI 웨이퍼 불량 패턴(Wafer Bin Map) 검출기</h2>
+          <p>불량 패턴이 발생된 위치의 <strong>공간 수학적 특징(중심 거리, 반경 밀집도, 선형성, 군집도)</strong>을 AI 알고리즘이 추출해 어떤 공정에서 사고가 났는지 진단합니다.</p>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-title-row">
+            <h3>실리콘 웨이퍼 다이 맵 (300mm Wafer)</h3>
+            <span class="mono-val" id="wafer-stats">총 칩: 0개 | 불량: 0개</span>
+          </div>
+
+          <div class="preset-bar">
+            <button class="chip-btn" data-pattern="normal">정상 (Normal)</button>
+            <button class="chip-btn" data-pattern="center">중앙 불량 (Center)</button>
+            <button class="chip-btn" data-pattern="edgering">테두리 링 (Edge-Ring)</button>
+            <button class="chip-btn" data-pattern="scratch">긁힘 (Scratch)</button>
+            <button class="chip-btn" data-pattern="local">국소 오염 (Local)</button>
+            <button class="chip-btn chip-clear" data-pattern="clear">초기화</button>
+          </div>
+
+          <div class="canvas-center">
+            <canvas id="wafer-canvas" width="380" height="380"></canvas>
+          </div>
+          <p class="muted center-text">💡 팁: 마우스로 웨이퍼 위를 클릭하거나 드래그해서 <strong>직접 나만의 불량 패턴</strong>을 그려본 뒤 AI에게 분석을
+            시켜보세요!</p>
+        </div>
+
+        <div class="card">
+          <h3>AI 특징 벡터 추출 & 공정 원인 진단</h3>
+          <button id="ai-analyze-btn" class="btn btn-primary full-btn">🧠 AI 불량 패턴 정밀 분석 실행</button>
+
+          <div class="feature-section">
+            <h4>1단계: 추출된 공간 특징 벡터 (Feature Vector)</h4>
+            <div id="ai-features" class="feature-bars"></div>
+          </div>
+
+          <div class="diagnosis-box" id="ai-diagnosis">
+            <div class="diag-header">
+              <span class="diag-label">AI 판독 결과</span>
+              <strong id="ai-pred-name" class="diag-title">패턴을 선택하고 분석을 눌러주세요</strong>
+            </div>
+            <div id="ai-prob-list" class="prob-list"></div>
+            <div class="engineer-report">
+              <p><strong>🔍 추정 불량 원인:</strong> <span id="ai-cause">-</span></p>
+              <p><strong>🛠️ 엔지니어 해결 조치:</strong> <span id="ai-action">-</span></p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PROJECT 3: 0과 1 미니 CPU (ALU) 설계 ==================== -->
+    <section id="tab-cpu" class="tab-panel">
+      <div class="panel-header">
+        <div>
+          <span class="tag tag-amber">PROJECT 03 · 칩 아키텍처 & Verilog 하드웨어 설계</span>
+          <h2>0과 1로 작동하는 미니 CPU 연산기 (논리 게이트 & 4-bit ALU)</h2>
+          <p>트랜지스터 스위치가 모여 논리 게이트가 되고, 논리 게이트가 모여 컴퓨터 두뇌(CPU)의 핵심인 <strong>산술논리연산장치(ALU)</strong>가 됩니다.</p>
+        </div>
+      </div>
+
+      <!-- Part A: 1-bit Logic Gate Playground -->
+      <div class="card mb-20">
+        <div class="card-title-row">
+          <h3>Step A. 기본 논리 게이트 스위치 실험실</h3>
+          <div class="gate-selector" id="gate-selector">
+            <button class="chip-btn active" data-gate="AND">AND (논리곱)</button>
+            <button class="chip-btn" data-gate="OR">OR (논리합)</button>
+            <button class="chip-btn" data-gate="XOR">XOR (덧셈 핵심!)</button>
+            <button class="chip-btn" data-gate="NAND">NAND (플래시 메모리 핵심!)</button>
+          </div>
+        </div>
+
+        <div class="gate-lab">
+          <div class="gate-inputs">
+            <button class="bit-toggle" id="gate-in-a">입력 X: <strong>0</strong></button>
+            <button class="bit-toggle" id="gate-in-b">입력 Y: <strong>0</strong></button>
+          </div>
+          <canvas id="gate-canvas" width="440" height="150"></canvas>
+          <div class="gate-explain" id="gate-explain"></div>
+        </div>
+      </div>
+
+      <!-- Part B: 4-bit ALU & Live Verilog Code -->
+      <div class="grid-2">
+        <div class="card">
+          <h3>Step B. 4비트 미니 CPU 연산기 (4-bit ALU)</h3>
+          <p class="muted">스위치를 눌러 4자리 이진수(0~15) A와 B를 입력해 보세요. 전가산기(Full Adder) 회로를 따라 전기가 흐르며 즉시 연산됩니다.</p>
+
+          <div class="alu-group">
+            <div class="alu-row-header">
+              <span>입력 레지스터 A (4-bit)</span>
+              <strong id="alu-a-dec" class="mono-val">십진수: 5 (0101₂)</strong>
+            </div>
+            <div class="bit-row" id="alu-bits-a"></div>
+          </div>
+
+          <div class="alu-group">
+            <div class="alu-row-header">
+              <span>입력 레지스터 B (4-bit)</span>
+              <strong id="alu-b-dec" class="mono-val">십진수: 3 (0011₂)</strong>
+            </div>
+            <div class="bit-row" id="alu-bits-b"></div>
+          </div>
+
+          <div class="alu-group">
+            <div class="alu-row-header">
+              <span>CPU 명령어 선택 (Opcode)</span>
+            </div>
+            <div class="opcode-row" id="alu-opcodes">
+              <button class="op-btn active" data-op="ADD">00 : ADD (덧셈)</button>
+              <button class="op-btn" data-op="SUB">01 : SUB (뺄셈)</button>
+              <button class="op-btn" data-op="AND">10 : AND (비트곱)</button>
+              <button class="op-btn" data-op="XOR">11 : XOR (비교)</button>
+            </div>
+          </div>
+
+          <div class="alu-output-box">
+            <div class="alu-leds" id="alu-out-leds"></div>
+            <div class="alu-summary">
+              <div id="alu-equation" class="alu-eq">5 + 3 = 8</div>
+              <div id="alu-flags" class="alu-flags">Carry(올림): 0 | Zero(영): 0</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title-row">
+            <h3>실제 반도체 설계 코드 (Verilog HDL)</h3>
+            <span class="step-pill">엔비디아·삼성 설계 언어</span>
+          </div>
+          <p class="muted">실제 반도체 설계 엔지니어들은 그림을 그리는 대신 아래와 같은 <strong>Verilog</strong> 코드로 회로를 짜서 칩을 만듭니다. 왼쪽 스위치를 바꾸면
+            실시간 시뮬레이션 상태가 코드에 반영됩니다!</p>
+          <pre class="code-block" id="verilog-code"></pre>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+
+</html>

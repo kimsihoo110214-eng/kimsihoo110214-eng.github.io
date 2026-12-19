@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>초간단 반도체 핵심 백과사전 12선 (파운드리·HBM·EUV·8대 공정·GAA 완벽 정리) | SemiLab</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 rx=%2222%22 fill=%22%230b1329%22/><text x=%2250%22 y=%2268%22 font-size=%2262%22 text-anchor=%22middle%22 fill=%22%2322d3ee%22>◈</text></svg>" />
+  <meta name="google-site-verification" content="Ur_g23JDniR6DGO3N0t6eEWRQArmHTQAu9gILkPvXSY" />
+  <meta name="naver-site-verification" content="cd387622ad7636a2475b2f17da3a3381791ca767" />
+  <meta name="description" content="반도체 원리, N형·P형 도핑, 트랜지스터, DRAM과 NAND 차이, CPU·GPU·NPU, HBM 고대역폭 메모리, 파운드리와 팹리스 차이, 8대 공정, EUV 노광, 2나노 GAA, 수율, 유리기판까지 중학생도 3분 만에 이해하는 반도체 핵심 정리" />
+  <meta name="keywords" content="반도체 원리, 파운드리 팹리스 차이, HBM이란, DRAM NAND 차이, 반도체 8대 공정 정리, EUV 노광장비 원리, 2나노 GAA란, 반도체 수율 뜻, 유리기판 반도체, 반도체 계약학과" />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://kimsihoo110214-eng.github.io/guide.html" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="중학생도 3분 만에 이해하는 초간단 반도체 핵심 백과사전 12선 | SemiLab" />
+  <meta property="og:description" content="어려운 반도체 뉴스·전공 용어를 가장 쉬운 비유와 핵심 요점으로 정리한 반도체 필수 가이드북" />
+  <meta property="og:url" content="https://kimsihoo110214-eng.github.io/guide.html" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="index.html" class="brand">
+        <span class="chip-icon">◈</span>
+        <div>
+          <h1>SemiLab <span class="badge">Portal 2.0</span></h1>
+          <p>반도체 시뮬레이터 · 밸류체인 지도 · 공학 계산기 · 백과사전</p>
+        </div>
+      </a>
+      <nav class="portal-nav" aria-label="메인 메뉴">
+        <a href="index.html" class="nav-link">🧪 3대 시뮬레이터</a>
+        <a href="valuechain.html" class="nav-link">🗺️ 밸류체인 지도</a>
+        <a href="tools.html" class="nav-link">🧮 진리표·공학 계산기</a>
+        <a href="quiz.html" class="nav-link">🎮 티어 테스트</a>
+        <a href="guide.html" class="nav-link active">📘 초간단 백과사전</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container" style="max-width:960px;">
+    <div class="panel-header">
+      <div>
+        <span class="tag tag-cyan">ENCYCLOPEDIA · 누구나 3분 만에 읽고 이해하는 반도체 핵심 개념</span>
+        <h2>초간단 반도체 핵심 백과사전 12선</h2>
+        <p>뉴스나 전공 책에서 매일 나오는 어려운 반도체 용어들을 직관적인 비유로 풀어냈습니다. 궁금한 키워드를 바로 검색해 보세요.</p>
+      </div>
+    </div>
+
+    <div class="card mb-20">
+      <div class="preset-bar" id="guide-cats">
+        <button class="chip-btn active" data-cat="ALL">전체 (12개)</button>
+        <button class="chip-btn" data-cat="BASIC">기초 원리·소자</button>
+        <button class="chip-btn" data-cat="CHIP">메모리·AI 칩</button>
+        <button class="chip-btn" data-cat="FAB">8대 공정·장비</button>
+        <button class="chip-btn" data-cat="BIZ">산업 구조·진로</button>
+      </div>
+      <input type="text" id="guide-search" class="text-input" placeholder="🔍 궁금한 용어 검색 (예: HBM, 파운드리, EUV, 도핑, 낸드, 유리기판, GAA...)" />
+    </div>
+
+    <section id="guide-list">
+      <article class="article-card" data-cat="BASIC">
+        <span class="tag tag-cyan">01 · 기초 원리</span>
+        <h3>반도체와 도핑(N형·P형)이란 무엇일까?</h3>
+        <p>구리처럼 전기가 항상 잘 통하면 <strong>도체</strong>, 고무처럼 안 통하면 <strong>부도체</strong>입니다. 그런데 컴퓨터를 만들려면 전기가 항상 흐르는 게 아니라 <strong>내가 원할 때만 흐르고(1) 멈추게(0) 조절할 수 있는 스위치 물질</strong>이 필요합니다. 그것이 바로 <strong>반도체(Semiconductor)</strong>입니다.</p>
+        <p>모래에서 뽑아낸 순수한 실리콘(Si)은 원래 전기가 거의 통하지 않습니다. 여기에 인(P)을 살짝 섞으면 남는 전자가 돌아다니는 <strong>N형 반도체</strong>가 되고, 붕소(B)를 섞으면 전자의 빈자리(양공)가 생기는 <strong>P형 반도체</strong>가 됩니다. 이처럼 불순물을 일부러 살짝 넣어 전기적 성질을 바꾸는 마법을 <strong>도핑(Doping)</strong>이라고 부릅니다.</p>
+        <div class="article-summary">핵심 한 줄: 순수 실리콘에 불순물을 살짝 섞어(도핑) 전기를 켜고 끌 수 있게 만든 물질이 반도체다!</div>
+      </article>
+
+      <article class="article-card" data-cat="BASIC">
+        <span class="tag tag-cyan">02 · 핵심 소자</span>
+        <h3>트랜지스터(MOSFET)는 어떻게 0과 1을 만들까?</h3>
+        <p>트랜지스터는 쉽게 말해 <strong>전기로 여닫는 초소형 수도꼭지</strong>입니다. 수도꼭지 손잡이에 해당하는 부분을 <strong>게이트(Gate)</strong>라고 부르고, 물이 출발하는 곳을 소스(Source), 도착하는 곳을 드레인(Drain)이라고 부릅니다.</p>
+        <p>게이트에 전압을 걸어주면 다리가 생겨 전류가 흐르고(디지털 신호 <code>1</code>), 전압을 끄면 다리가 끊겨 전류가 멈춥니다(디지털 신호 <code>0</code>). 최신 스마트폰 AP나 AI 칩 하나 안에는 손톱만 한 면적에 이런 트랜지스터 수도꼭지가 무려 <strong>수백억~1,000억 개 이상</strong> 들어 있습니다.</p>
+        <div class="article-summary">핵심 한 줄: 트랜지스터는 게이트 전압으로 전류를 흘리거나(1) 막는(0) 나노 크기의 전자 스위치다!</div>
+      </article>
+
+      <article class="article-card" data-cat="CHIP">
+        <span class="tag tag-purple">03 · 메모리 반도체</span>
+        <h3>DRAM(디램)과 NAND(낸드플래시)는 무엇이 다를까?</h3>
+        <p>공부할 때 비유하면 <strong>DRAM은 책상 위</strong>이고, <strong>NAND 플래시는 책꽂이(책장)</strong>입니다. 책을 읽고 문제를 풀려면 책꽂이에서 책을 꺼내 넓은 책상(DRAM) 위에 펼쳐 놓아야 작업 속도가 빠릅니다. 대신 공부가 끝나고 불을 끄면(전원 OFF) 책상 위는 깨끗이 비워집니다(휘발성).</p>
+        <p>반면 <strong>NAND 플래시</strong>(스마트폰 용량 256GB, 컴퓨터 SSD)는 책꽂이라서 속도는 DRAM보다 느리지만, 전원을 완전히 꺼도 찍어둔 사진과 게임 파일이 영구적으로 보존됩니다(비휘발성). 대한민국(삼성전자·SK하이닉스)은 이 두 메모리 시장에서 세계 최강자입니다.</p>
+        <div class="article-summary">핵심 한 줄: DRAM은 빠르지만 전원 끄면 사라지는 작업 책상, NAND는 전원 꺼도 남는 영구 저장 책장이다!</div>
+      </article>
+
+      <article class="article-card" data-cat="CHIP">
+        <span class="tag tag-purple">04 · 시스템 반도체</span>
+        <h3>CPU · GPU · NPU · AP 차이 완벽 정리</h3>
+        <p><strong>CPU(중앙처리장치)</strong>는 어려운 수학 문제를 혼자서 순서대로 척척 풀어내는 <strong>천재 박사님 1명</strong>입니다. 복잡한 운영체제 제어에 강합니다. 반면 <strong>GPU(그래픽처리장치)</strong>는 단순한 더하기·곱하기 계산을 동시에 해치우는 <strong>초등학생 1만 명</strong>입니다. AI 딥러닝은 행렬 곱셈을 수억 번 동시에 해야 해서 엔비디아의 GPU가 AI 시대의 왕이 되었습니다.</p>
+        <p><strong>NPU(신경망처리장치)</strong>는 GPU에서 그래픽 기능을 빼고 오직 AI 연산만 저전력으로 처리하도록 다이어트시킨 전용 칩이며, <strong>AP(애플리케이션 프로세서)</strong>는 스마트폰 안에 CPU·GPU·NPU·통신칩을 하나로 합쳐 넣은 종합 두뇌 칩입니다.</p>
+        <div class="article-summary">핵심 한 줄: CPU는 만능 박사 소수 정예, GPU는 대규모 병렬 연산 군단, NPU는 고효율 AI 전용 두뇌다!</div>
+      </article>
+
+      <article class="article-card" data-cat="CHIP">
+        <span class="tag tag-purple">05 · AI 반도체 핵심</span>
+        <h3>HBM(고대역폭 메모리)에 왜 전 세계 돈이 몰릴까?</h3>
+        <p>아무리 GPU가 1초에 수조 번 계산을 해도, 옆에 있는 메모리(DRAM)에서 데이터를 좁은 1차선 도로로 느리게 보내주면 GPU는 일거리를 기다리며 놀게 됩니다(메모리 병목 현상).</p>
+        <p>이 도로를 <strong>1차선에서 1,024차선 초고속도로로 넓힌 메모리</strong>가 바로 <strong>HBM(High Bandwidth Memory)</strong>입니다. D램 8개~16개를 아파트처럼 수직으로 쌓아 올린 뒤, 칩 한가운데에 수천 개의 미세한 수직 엘리베이터 구멍(<strong>TSV</strong>)을 뚫어 데이터를 한꺼번에 쏟아붓습니다. 엔비디아 AI 가속기에 필수로 들어가며 SK하이닉스, 삼성전자, 한미반도체 등이 핵심 생태계를 이룹니다.</p>
+        <div class="article-summary">핵심 한 줄: HBM은 D램을 아파트처럼 쌓아 엘리베이터(TSV)로 연결해 데이터 전송 통로를 극대화한 AI 필수 메모리다!</div>
+      </article>
+
+      <article class="article-card" data-cat="BIZ">
+        <span class="tag tag-green">06 · 산업 생태계</span>
+        <h3>팹리스(Fabless) · 파운드리(Foundry) · IDM · 디자인하우스 차이</h3>
+        <p>반도체 공장을 짓는 데는 20조~30조 원이 듭니다. 그래서 역할이 나뉘었습니다. <strong>팹리스(Fabless)</strong>는 공장 없이 칩 설계도만 그리는 회사(엔비디아, 애플, 퀄컴, AMD)이고, <strong>파운드리(Foundry)</strong>는 고객의 설계도를 받아 위탁 생산만 전문으로 해주는 공장 회사(대만 TSMC 등)입니다.</p>
+        <p>그 사이에서 팹리스의 설계도를 파운드리 공장 기계가 읽을 수 있게 다듬어 주는 통역사를 <strong>디자인하우스</strong>라고 하며, 삼성전자나 인텔처럼 설계부터 제조 공장까지 혼자 다 가진 기업을 <strong>종합반도체기업(IDM)</strong>이라고 부릅니다.</p>
+        <div class="article-summary">핵심 한 줄: 팹리스는 건축 설계사, 파운드리는 전문 시공사, IDM은 설계부터 시공까지 다 하는 종합 건설사다!</div>
+      </article>
+
+      <article class="article-card" data-cat="FAB">
+        <span class="tag tag-amber">07 · 제조 공정</span>
+        <h3>반도체 8대 공정 한눈에 외우는 흐름</h3>
+        <p>① <strong>웨이퍼 제조</strong>(모래로 실리콘 도화지 만들기) → ② <strong>산화 공정</strong>(유리질 보호막 씌우기) → ③ <strong>포토 공정</strong>(빛으로 회로 밑그림 찍기) → ④ <strong>식각 공정</strong>(밑그림 외 불필요한 부분 깎아내기) → ⑤ <strong>증착·이온주입</strong>(얇은 막을 쌓고 불순물을 넣어 전기 통하게 하기) → ⑥ <strong>금속 배선</strong>(구리로 전기 길 연결하기) → ⑦ <strong>EDS 테스트</strong>(바늘로 전기 흘려 불량 칩 골라내기) → ⑧ <strong>패키징</strong>(칩을 잘라 보호 캡 씌우고 포장하기).</p>
+        <p>실제 공장에서는 3번~6번 과정을 수백 번 반복하며 수십 층짜리 나노 빌딩을 지어 올립니다.</p>
+        <div class="article-summary">핵심 한 줄: 도화지 준비(웨이퍼·산화) → 그리고 깎기(포토·식각) → 생명 불어넣기(이온·배선) → 검사·포장(EDS·패키징)!</div>
+      </article>
+
+      <article class="article-card" data-cat="FAB">
+        <span class="tag tag-amber">08 · 초미세 공정</span>
+        <h3>ASML의 EUV(극자외선) 노광장비는 왜 1대에 5,000억 원일까?</h3>
+        <p>머리카락 굵기의 수만 분의 1인 2나노·3나노 선을 그리려면 붓(빛의 파장)이 엄청나게 얇아야 합니다. 기존 불화아르곤(ArF) 레이저(파장 193nm)는 붓이 너무 굵어서, 파장이 14배나 짧은 <strong>13.5nm 극자외선(EUV)</strong> 빛을 써야만 했습니다.</p>
+        <p>문제는 EUV 빛은 공기나 유리 렌즈조차 통과하지 못하고 흡수되어 버린다는 점입니다. 그래서 장비 내부를 우주 같은 진공 상태로 만들고, 초당 5만 번 떨어지는 주석 방울에 고출력 레이저를 두 번 맞춰 플라즈마 빛을 만든 뒤 특수 거울로 반사시켜 회로를 찍습니다. 인류 물리학의 끝판왕 기술이라 네덜란드 ASML만 유일하게 만들 수 있습니다.</p>
+        <div class="article-summary">핵심 한 줄: EUV는 진공 속에서 플라즈마로 만든 13.5nm 초미세 빛으로 나노 회로를 그리는 인류 최고 난이도 장비다!</div>
+      </article>
+
+      <article class="article-card" data-cat="BASIC">
+        <span class="tag tag-cyan">09 · 차세대 트랜지스터</span>
+        <h3>3나노 · 2나노 공정과 GAA(Gate-All-Around) 기술이란?</h3>
+        <p>트랜지스터 크기가 나노 단위로 너무 작아지면 수도꼭지를 잠갔는데도 전기가 새어 나가는 <strong>누설 전류(발열과 배터리 소모의 주범)</strong>가 발생합니다. 기존 <strong>FinFET(핀펫)</strong> 구조는 상어 지느러미 모양의 전류 통로를 게이트가 위·왼쪽·오른쪽 <strong>3면</strong>에서 감싸 쥐었습니다.</p>
+        <p>3나노 이하부터 도입되는 <strong>GAA(게이트올어라운드)</strong>는 얇은 종이 모양의 나노시트(Nanosheet) 통로 아래쪽까지 파고들어 <strong>동서남북 4면을 사방으로 꽉 감싸 쥐는 구조</strong>입니다. 덕분에 전류 누수를 완벽히 통제하고 전력 소모를 크게 줄일 수 있습니다.</p>
+        <div class="article-summary">핵심 한 줄: GAA는 전류가 흐르는 통로의 4면을 전부 감싸 쥐어 초미세 칩의 누설 전류와 발열을 잡는 차세대 기술이다!</div>
+      </article>
+
+      <article class="article-card" data-cat="FAB">
+        <span class="tag tag-amber">10 · 공장 수익성</span>
+        <h3>수율(Yield)이 왜 반도체 회사의 목숨일까?</h3>
+        <p>웨이퍼 1장을 가공하는 데 2,000만 원이 들고 그 안에 칩 100개가 들어 있다고 해봅시다. 만약 <strong>수율이 50%</strong>라면 정상 칩 50개만 팔 수 있으니 칩 1개당 원가가 40만 원입니다. 하지만 엔지니어들이 불량을 잡아 <strong>수율을 90%</strong>로 올리면 똑같은 2,000만 원으로 정상 칩 90개를 팔 수 있어 칩 1개당 원가가 약 22만 원으로 반값 가까이 뚝 떨어집니다!</p>
+        <p>파운드리 고객사(엔비디아·애플)가 공장을 고를 때 가장 먼저 보는 숫자가 바로 수율이며, AI로 웨이퍼 불량 패턴을 분석해 수율을 1%만 올려도 연간 수천억 원의 순이익이 늘어납니다.</p>
+        <div class="article-summary">핵심 한 줄: 수율은 웨이퍼 내 양품 비율(%)로, 수율이 오르면 추가 공장 투자 없이도 생산량과 이익이 폭발한다!</div>
+      </article>
+
+      <article class="article-card" data-cat="CHIP">
+        <span class="tag tag-purple">11 · 차세대 패키징</span>
+        <h3>칩렛(Chiplet), CoWoS, 그리고 유리기판은 왜 떴을까?</h3>
+        <p>칩 하나를 무작정 크게 만들면 먼지 하나만 앉아도 칩 전체를 버려야 해서 수율이 폭락합니다. 그래서 기능을 잘게 쪼개 작은 칩 여러 개로 따로 만든 뒤 레고 블록처럼 한 판 위에 조립해 묶는 <strong>칩렛(Chiplet)</strong>과 TSMC의 <strong>CoWoS 첨단 패키징</strong>이 대세가 되었습니다.</p>
+        <p>이때 여러 개의 뜨거운 AI 칩과 HBM을 받쳐주는 바닥 판이 기존 플라스틱 기판이면 열 때문에 오징어처럼 휘어집니다. 이를 매끈하고 열에 강한 <strong>유리기판(Glass Substrate)</strong>으로 바꾸면 휘어짐 없이 훨씬 촘촘한 초고속 전기 구멍을 뚫을 수 있어 차세대 기술로 주목받고 있습니다.</p>
+        <div class="article-summary">핵심 한 줄: 미세공정의 한계를 레고식 조립(칩렛·CoWoS)과 열에 휘지 않는 차세대 유리기판 패키징이 돌파하고 있다!</div>
+      </article>
+
+      <article class="article-card" data-cat="BIZ">
+        <span class="tag tag-green">12 · 학생 진로 가이드</span>
+        <h3>중·고등학생이 반도체 전문가·계약학과로 가는 현실 로드맵</h3>
+        <p>반도체는 물리(전기·전자·양자), 화학(신소재·식각·증착), 컴퓨터공학(Verilog 칩 설계·AI 수율 분석), 기계공학(초정밀 장비·열역학)이 모두 융합된 분야입니다. 국내 주요 대학(연세대·고려대·성균관대·KAIST·POSTECH·한양대·서강대 등)에는 삼성전자·SK하이닉스와 협약된 <strong>채용연계형 반도체 계약학과</strong>가 운영되어 장학금과 취업 혜택을 동시에 제공합니다.</p>
+        <p>학창 시절에 단순히 용어만 외우는 것을 넘어, <strong>① 논리 게이트와 ALU가 이진수를 계산하는 원리 구현, ② 공정 변수와 수율의 수학적 관계 탐구, ③ AI 데이터를 활용한 웨이퍼 결함 분류 프로젝트</strong>를 직접 만들어 포트폴리오로 남기면 비교할 수 없는 강력한 강점이 됩니다.</p>
+        <div class="article-summary">핵심 한 줄: 물리·화학·코딩을 연결해 직접 시뮬레이션과 AI·회로 프로젝트를 만들어 보는 것이 최고의 출발선이다!</div>
+      </article>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p><strong>SemiLab Portal 2.0</strong> · 직접 만지며 배우는 반도체 공정 · AI · 칩 설계 오픈 연구소</p>
+    <p style="margin-top:6px;">
+      <a href="index.html">3대 시뮬레이터</a> ·
+      <a href="valuechain.html">반도체 밸류체인 지도</a> ·
+      <a href="tools.html">진리표·Verilog 계산기</a> ·
+      <a href="quiz.html">반도체 티어 테스트</a> ·
+      <a href="guide.html">초간단 반도체 백과사전</a>
+    </p>
+  </footer>
+
+  <script>
+    let cat = 'ALL';
+    const searchIn = document.getElementById('guide-search');
+    const articles = document.querySelectorAll('.article-card');
+
+    function filterGuides() {
+      const q = searchIn.value.trim().toLowerCase();
+      articles.forEach((art) => {
+        const matchCat = cat === 'ALL' || art.dataset.cat === cat;
+        const matchQ = !q || art.textContent.toLowerCase().includes(q);
+        art.classList.toggle('hidden', !(matchCat && matchQ));
+      });
+    }
+
+    document.querySelectorAll('#guide-cats .chip-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#guide-cats .chip-btn').forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        cat = btn.dataset.cat;
+        filterGuides();
+      });
+    });
+
+    searchIn.addEventListener('input', filterGuides);
+  </script>
+</body>
+</html>

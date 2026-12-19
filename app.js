@@ -1,17 +1,34 @@
 // ============================================================================
-// SemiLab v1.0 - 반도체 3대 마스터 프로젝트 통합 시뮬레이션 엔진
+// SemiLab Portal 2.0 - 메인 3대 시뮬레이터 & Fab CEO 랭킹 공유 엔진
 // ============================================================================
 
 document.addEventListener('DOMContentLoaded', () => {
   initTabs();
-  initFabSimulator();
-  initWaferAI();
-  initCpuDesigner();
+  if (document.getElementById('fab-canvas')) initFabSimulator();
+  if (document.getElementById('wafer-canvas')) initWaferAI();
+  if (document.getElementById('gate-canvas')) initCpuDesigner();
 });
 
-// ----------------------------------------------------------------------------
-// 탭 전환 컨트롤
-// ----------------------------------------------------------------------------
+// 클립보드 안전 복사 헬퍼 (로컬 file:// 및 카톡 인앱 브라우저 호환)
+function copyTextSafe(text, onSuccess) {
+  if (navigator.clipboard && window.isSecureContext) {
+    navigator.clipboard.writeText(text).then(onSuccess).catch(() => fallbackCopy(text, onSuccess));
+  } else {
+    fallbackCopy(text, onSuccess);
+  }
+}
+
+function fallbackCopy(text, onSuccess) {
+  const ta = document.createElement('textarea');
+  ta.value = text;
+  ta.style.position = 'fixed';
+  ta.style.left = '-9999px';
+  document.body.appendChild(ta);
+  ta.select();
+  try { document.execCommand('copy'); onSuccess(); } catch (_) {}
+  document.body.removeChild(ta);
+}
+
 function initTabs() {
   const btns = document.querySelectorAll('.tab-btn');
   const panels = document.querySelectorAll('.tab-panel');
@@ -27,7 +44,7 @@ function initTabs() {
 }
 
 // ============================================================================
-// PROJECT 1: 반도체 8대 공정 & 수율(수익) 시뮬레이터
+// PROJECT 1: 반도체 8대 공정 공장장(Fab CEO) 수율 챌린지 게임
 // ============================================================================
 const FAB_STEPS = [
   {
@@ -41,7 +58,7 @@ const FAB_STEPS = [
     max: 1500,
     optimal: 1420,
     tolerance: 18,
-    hint: '힌트: 실리콘의 녹는점은 약 1,414°C~1,425°C 부근입니다.'
+    hint: '힌트: 실리콘 녹는점 약 1,414°C~1,425°C 유지'
   },
   {
     name: '2. 산화 공정',
@@ -54,7 +71,7 @@ const FAB_STEPS = [
     max: 1200,
     optimal: 950,
     tolerance: 45,
-    hint: '힌트: 균일한 열산화막 성장은 보통 900°C~1,000°C 사이에서 이뤄집니다.'
+    hint: '힌트: 균일한 열산화막 성장은 910°C~990°C 부근'
   },
   {
     name: '3. 포토(노광)',
@@ -67,7 +84,7 @@ const FAB_STEPS = [
     max: 60,
     optimal: 34,
     tolerance: 5,
-    hint: '힌트: 빛이 약하면 회로가 안 찍히고, 너무 강하면 선이 번집니다 (30~38 mJ/cm²).'
+    hint: '힌트: 빛이 약하면 미노광, 강하면 선 번짐 (31~37 mJ/cm²)'
   },
   {
     name: '4. 식각 공정',
@@ -80,12 +97,12 @@ const FAB_STEPS = [
     max: 120,
     optimal: 65,
     tolerance: 9,
-    hint: '힌트: 덜 깎이면 회로가 막히고, 과식각(Over-etch)되면 하부 실리콘이 손상됩니다 (60~70초).'
+    hint: '힌트: 과식각 손상을 막기 위해 60~70초 유지'
   },
   {
     name: '5. 증착·이온주입',
     fullTitle: '5단계: 박막 증착 & 이온 주입 (Deposition & Implantation)',
-    desc: '부도체인 순수 실리콘에 붕소(B)나 인(P) 같은 불순물 이온을 빛에 가까운 속도로 쏘아 박아 넣어 전기가 통하는 반도체(N형/P형) 성질을 부여합니다.',
+    desc: '부도체인 순수 실리콘에 붕소(B)나 인(P) 같은 불순물 이온을 빠르게 쏘아 넣어 전기가 통하는 반도체(N형/P형) 성질을 부여합니다.',
     moneyTip: '💰 산업 포인트: 원자 단위로 얇은 막을 쌓는 ALD(원자층 증착) 장비는 한국 소부장 기업(주성엔지니어링, 유진테크 등)도 세계적인 경쟁력을 갖고 있습니다.',
     paramName: '이온 가속 전압',
     unit: 'keV',
@@ -93,60 +110,69 @@ const FAB_STEPS = [
     max: 100,
     optimal: 50,
     tolerance: 8,
-    hint: '힌트: 너무 깊지도 얕지도 않은 접합 깊이를 위해 중간 에너지(45~55 keV)를 맞추세요.'
+    hint: '힌트: 정밀 접합 깊이를 위해 45~55 keV 조준'
   },
   {
     name: '6. 금속 배선',
     fullTitle: '6단계: 금속 배선 공정 (Metallization)',
     desc: '수십억 개의 트랜지스터들이 설계도대로 신호를 주고받을 수 있도록 구리(Cu)나 텅스텐(W)으로 초미세 나노 전기 길(배선)을 연결합니다.',
-    moneyTip: '💰 산업 포인트: 배선이 너무 가늘어지면 저항과 발열이 커져서 최근 차세대 소재(몰리브덴, 루테늄) 연구가 활발합니다.',
+    moneyTip: '💰 산업 포인트: 배선이 가늘어지면 저항·발열이 커져서 차세대 배선 금속(몰리브덴, 루테늄) 도입이 활발합니다.',
     paramName: '구리 도금 전류 밀도',
     unit: 'mA/cm²',
     min: 5,
     max: 40,
     optimal: 20,
     tolerance: 4,
-    hint: '힌트: 빈틈(Void) 없이 배선 홈을 채우려면 18~22 mA/cm²를 유지하세요.'
+    hint: '힌트: 기포(Void) 없는 배선을 위해 18~22 mA/cm² 유지'
   },
   {
     name: '7. EDS 테스트',
     fullTitle: '7단계: EDS 전기적 특성 검사 (Electrical Die Sorting)',
     desc: '웨이퍼 위의 수백 개 칩에 미세한 바늘(Probe Card)을 접촉해 전기 신호를 흘려보내 정상 작동하는 양품 칩과 불량 칩을 골라냅니다.',
-    moneyTip: '💰 산업 포인트: 바로 다음 탭(프로젝트 2)의 AI 웨이퍼 불량 패턴 분석이 실제 공장에서 이 EDS 데이터를 기반으로 수행됩니다!',
+    moneyTip: '💰 산업 포인트: 테스트 소켓·프로브카드 분야는 리노공업, ISC 등 한국 알짜 소부장 기업들의 영업이익률이 매우 높은 영역입니다.',
     paramName: '프로브 탐침 접촉 압력',
     unit: 'g/pin',
     min: 1,
     max: 10,
     optimal: 4,
     tolerance: 1.2,
-    hint: '힌트: 너무 약하면 접촉 불량, 너무 세면 패드가 긁힙니다 (3~5 g/pin).'
+    hint: '힌트: 패드 손상 없는 최적 압력 3.3~4.7 g/pin'
   },
   {
-    name: '8. 패키징',
-    fullTitle: '8단계: 패키징 공정 (Advanced Packaging)',
-    desc: '웨이퍼를 개별 칩으로 자른 뒤, 외부 충격으로부터 보호하고 메인보드와 연결되도록 포장합니다. 최근엔 D램을 아파트처럼 수직으로 쌓는 HBM 패키징이 대세입니다.',
-    moneyTip: '💰 산업 포인트: AI 시대의 핵심인 HBM(고대역폭 메모리) 열압착 본딩 장비(한미반도체 등)와 TSMC CoWoS 패키징이 돈이 가장 몰리는 병목 구간입니다.',
+    name: '8. HBM 패키징',
+    fullTitle: '8단계: 첨단 패키징 공정 (Advanced Packaging)',
+    desc: '웨이퍼를 개별 칩으로 자른 뒤 외부 충격으로부터 보호합니다. AI 시대에는 D램을 수직 적층해 GPU 옆에 붙이는 HBM·CoWoS 패키징이 핵심입니다.',
+    moneyTip: '💰 산업 포인트: HBM 열압착 본더(한미반도체 등)와 TSMC CoWoS 패키징이 현재 AI 반도체 공급망의 가장 뜨거운 승부처입니다.',
     paramName: 'HBM 열압착 본딩 온도',
     unit: '°C',
     min: 180,
     max: 340,
     optimal: 260,
     tolerance: 16,
-    hint: '힌트: 마이크로 범프가 완벽히 융착되는 온도(250~270°C)를 맞추세요.'
+    hint: '힌트: 마이크로 범프 융착 온도 250~270°C 유지'
   }
+];
+
+const FAB_EVENTS = [
+  { badge: '🟢 클린룸 안정 상태', desc: '온습도와 파티클 수치가 완벽합니다. 표준 권장 힌트대로 장비를 세팅하세요.', shift: 0, tight: 1.0 },
+  { badge: '🟡 냉각수 온도 미세 상승!', desc: '돌발 상황: 공장 냉각수 온도가 올라갔습니다! 평소보다 설정값을 약간 낮춰야 유리할 수 있습니다 (허용 오차 좁아짐).', shift: -0.05, tight: 0.8 },
+  { badge: '🟠 초정밀 AI 주문 긴급 투입!', desc: '엔비디아향 최고스펙 웨이퍼 로트입니다! 허용 오차 범위가 평소보다 까다롭습니다.', shift: 0, tight: 0.72 }
 ];
 
 function initFabSimulator() {
   let stepIdx = 0;
   let currentYield = 100.0;
-  const maxWaferValue = 18000; // 고성능 AI 웨이퍼 1장 기준 $18,000
+  const maxWaferValue = 18000;
   let stepCompleted = false;
+  let activeEvent = FAB_EVENTS[0];
 
   const stepperEl = document.getElementById('fab-stepper');
   const titleEl = document.getElementById('fab-step-title');
   const badgeEl = document.getElementById('fab-step-badge');
   const descEl = document.getElementById('fab-step-desc');
   const tipEl = document.getElementById('fab-money-tip');
+  const eventBadgeEl = document.getElementById('fab-event-badge');
+  const eventDescEl = document.getElementById('fab-event-desc');
   const paramLabelEl = document.getElementById('fab-param-label');
   const paramValEl = document.getElementById('fab-param-value');
   const sliderEl = document.getElementById('fab-slider');
@@ -154,14 +180,38 @@ function initFabSimulator() {
   const maxLabelEl = document.getElementById('fab-max-label');
   const hintEl = document.getElementById('fab-hint-text');
   const resultEl = document.getElementById('fab-step-result');
+  const tierCardEl = document.getElementById('fab-tier-card');
+  const tierTitleEl = document.getElementById('fab-tier-title');
+  const tierDescEl = document.getElementById('fab-tier-desc');
+  const shareBtn = document.getElementById('fab-share-btn');
   const runBtn = document.getElementById('fab-run-btn');
   const nextBtn = document.getElementById('fab-next-btn');
   const resetBtn = document.getElementById('fab-reset-btn');
   const logList = document.getElementById('fab-log-list');
   const yieldEl = document.getElementById('fab-yield');
   const revEl = document.getElementById('fab-revenue');
+  const bestEl = document.getElementById('fab-best-yield');
   const canvas = document.getElementById('fab-canvas');
   const ctx = canvas.getContext('2d');
+
+  function loadBestScore() {
+    try {
+      const saved = localStorage.getItem('semilab_best_yield');
+      bestEl.textContent = saved ? `${Number(saved).toFixed(1)}%` : '기록 없음';
+    } catch (_) {
+      bestEl.textContent = '-';
+    }
+  }
+
+  function saveBestScore(score) {
+    try {
+      const prev = Number(localStorage.getItem('semilab_best_yield') || 0);
+      if (score > prev) {
+        localStorage.setItem('semilab_best_yield', String(score.toFixed(1)));
+      }
+      loadBestScore();
+    } catch (_) {}
+  }
 
   function sliderToReal(step, sliderVal) {
     const ratio = Number(sliderVal) / 100;
@@ -185,27 +235,40 @@ function initFabSimulator() {
     revEl.textContent = `$${rev.toLocaleString()}`;
   }
 
+  function getEngineerTier(y) {
+    if (y >= 96) return { title: '👑 S+급 챌린저 팹 공장장 (수석 펠로우)', salary: '예상 스카우트 연봉 2.8억 원', msg: '전설적인 초미세 공정 수율입니다! TSMC·삼성전자·인텔이 전용기를 보내 스카우트합니다.' };
+    if (y >= 88) return { title: '💎 다이아몬드 수석 공정 엔지니어', salary: '예상 연봉 1.6억 원', msg: '양산 라인 투입 즉시 흑자 전환! 글로벌 반도체 대기업 핵심 인재 등급입니다.' };
+    if (y >= 75) return { title: '🥇 골드 정식 양산 엔지니어', salary: '예상 연봉 9,500만 원', msg: '안정적인 수율을 확보했습니다. 미세 오차만 더 줄이면 다이아 등급으로 승진할 수 있습니다!' };
+    return { title: '🔧 실버 수습 클린룸 엔지니어', salary: '재교육 필요', msg: '불량 칩이 다소 많이 발생했습니다. 각 공정의 권장 힌트 범위를 자세히 보고 재도전해 보세요!' };
+  }
+
   function loadStep() {
     const step = FAB_STEPS[stepIdx];
     stepCompleted = false;
+    activeEvent = stepIdx === 0 ? FAB_EVENTS[0] : FAB_EVENTS[Math.random() < 0.55 ? 0 : (Math.random() < 0.5 ? 1 : 2)];
+
     renderStepper();
     titleEl.textContent = step.fullTitle;
     badgeEl.textContent = `Step ${stepIdx + 1} / 8`;
     descEl.textContent = step.desc;
     tipEl.textContent = step.moneyTip;
+    eventBadgeEl.textContent = activeEvent.badge;
+    eventDescEl.textContent = activeEvent.desc;
+
     paramLabelEl.textContent = step.paramName;
     minLabelEl.textContent = `${step.min} ${step.unit}`;
     maxLabelEl.textContent = `${step.max} ${step.unit}`;
     hintEl.textContent = step.hint;
 
     sliderEl.disabled = false;
-    sliderEl.value = 25; // 초기값을 일부러 비최적으로 두어 사용자가 조작하게 유도
+    sliderEl.value = 22;
     paramValEl.textContent = `${sliderToReal(step, sliderEl.value)} ${step.unit}`;
 
     resultEl.className = 'result-banner hidden';
+    if (stepIdx === 0) tierCardEl.classList.add('hidden');
     runBtn.disabled = false;
     nextBtn.disabled = true;
-    nextBtn.textContent = stepIdx === 7 ? '공정 완주 완료!' : '다음 공정으로 이동 →';
+    nextBtn.textContent = stepIdx === 7 ? '8대 공정 완주 완료!' : '다음 공정으로 이동 →';
 
     drawFabCrossSection(ctx, canvas.width, canvas.height, stepIdx, false);
   }
@@ -218,23 +281,26 @@ function initFabSimulator() {
   runBtn.addEventListener('click', () => {
     const step = FAB_STEPS[stepIdx];
     const val = sliderToReal(step, sliderEl.value);
-    const diff = Math.abs(val - step.optimal);
+    const targetOpt = step.optimal + (step.max - step.min) * activeEvent.shift;
+    const effTol = step.tolerance * activeEvent.tight;
+    const diff = Math.abs(val - targetOpt);
+
     let loss = 0;
     let grade = 'good';
     let msg = '';
 
-    if (diff <= step.tolerance * 0.6) {
-      loss = Number((diff / step.tolerance * 0.8).toFixed(1));
+    if (diff <= effTol * 0.65) {
+      loss = Number(((diff / effTol) * 0.6).toFixed(1));
       grade = 'good';
-      msg = `✅ 완벽한 공정 조건입니다! (${val}${step.unit}) 수율 손실 -${loss}%p`;
-    } else if (diff <= step.tolerance * 1.8) {
-      loss = Number((2.5 + (diff / step.tolerance) * 2.8).toFixed(1));
+      msg = `✅ 초정밀 공정 성공! (${val}${step.unit}) 수율 손실 -${loss}%p`;
+    } else if (diff <= effTol * 1.8) {
+      loss = Number((2.2 + (diff / effTol) * 2.5).toFixed(1));
       grade = 'warn';
-      msg = `⚠️ 미세 오차 발생 (${val}${step.unit}, 최적 ${step.optimal}${step.unit}). 수율 -${loss}%p 감소`;
+      msg = `⚠️ 미세 공정 오차 (${val}${step.unit}) → 수율 -${loss}%p 감소`;
     } else {
-      loss = Number(Math.min(28, 8 + (diff / step.tolerance) * 3.8).toFixed(1));
+      loss = Number(Math.min(26, 7.5 + (diff / effTol) * 3.5).toFixed(1));
       grade = 'bad';
-      msg = `🚨 심각한 공정 이탈! (${val}${step.unit}, 최적 ${step.optimal}${step.unit}). 웨이퍼 손상으로 수율 -${loss}%p 급감`;
+      msg = `🚨 공정 조건 이탈! (${val}${step.unit}) → 웨이퍼 손상으로 수율 -${loss}%p 급감`;
     }
 
     currentYield = Math.max(0, currentYield - loss);
@@ -256,13 +322,25 @@ function initFabSimulator() {
       nextBtn.disabled = false;
     } else {
       renderStepper();
+      saveBestScore(currentYield);
       const rev = Math.round(maxWaferValue * (currentYield / 100));
-      const summaryLi = document.createElement('li');
-      summaryLi.style.color = '#34d399';
-      summaryLi.style.fontWeight = '700';
-      summaryLi.textContent = `🎉 8대 공정 최종 완주! 수율 ${currentYield.toFixed(1)}%, 웨이퍼 매출 $${rev.toLocaleString()} 달성!`;
-      logList.prepend(summaryLi);
+      const tier = getEngineerTier(currentYield);
+      tierTitleEl.textContent = `${tier.title} (${tier.salary})`;
+      tierDescEl.textContent = `최종 수율 ${currentYield.toFixed(1)}% · 웨이퍼 매출 $${rev.toLocaleString()} 달성! — ${tier.msg}`;
+      tierCardEl.classList.remove('hidden');
     }
+  });
+
+  shareBtn.addEventListener('click', () => {
+    const rev = Math.round(maxWaferValue * (currentYield / 100));
+    const tier = getEngineerTier(currentYield);
+    const shareText = `[SemiLab 반도체 8대 공정 챌린지]\n내 최종 수율: ${currentYield.toFixed(1)}% (웨이퍼 매출 $${rev.toLocaleString()})\n달성 등급: ${tier.title}\n너도 수율 98% 넘길 수 있는지 도전해 봐! 👉 https://kimsihoo110214-eng.github.io/`;
+    copyTextSafe(shareText, () => {
+      shareBtn.textContent = '✅ 복사 완료! 카톡이나 단톡방에 붙여넣기(Ctrl+V) 하세요!';
+      setTimeout(() => {
+        shareBtn.textContent = '🔗 내 수율 기록 복사해서 친구에게 도전장 보내기';
+      }, 3200);
+    });
   });
 
   nextBtn.addEventListener('click', () => {
@@ -276,10 +354,12 @@ function initFabSimulator() {
     stepIdx = 0;
     currentYield = 100.0;
     logList.innerHTML = '';
+    tierCardEl.classList.add('hidden');
     updateScoreUI();
     loadStep();
   });
 
+  loadBestScore();
   updateScoreUI();
   loadStep();
 }
@@ -287,20 +367,14 @@ function initFabSimulator() {
 function drawFabCrossSection(ctx, w, h, stepIdx, processed) {
   ctx.clearRect(0, 0, w, h);
 
-  // 배경 그리드
   ctx.strokeStyle = 'rgba(35, 51, 87, 0.35)';
   ctx.lineWidth = 1;
-  for (let x = 0; x < w; x += 26) {
-    ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, h); ctx.stroke();
-  }
-  for (let y = 0; y < h; y += 26) {
-    ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(w, y); ctx.stroke();
-  }
+  for (let x = 0; x < w; x += 26) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, h); ctx.stroke(); }
+  for (let y = 0; y < h; y += 26) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(w, y); ctx.stroke(); }
 
   const baseX = 70;
   const baseW = 380;
 
-  // 1. 실리콘 기판 (Si Wafer)
   ctx.fillStyle = '#334155';
   ctx.fillRect(baseX, 175, baseW, 55);
   ctx.strokeStyle = '#64748b';
@@ -308,11 +382,10 @@ function drawFabCrossSection(ctx, w, h, stepIdx, processed) {
   drawLabel(ctx, '순수 실리콘 웨이퍼 (Si 기판)', w / 2, 207, '#e2e8f0');
 
   if (stepIdx === 0 && !processed) {
-    drawLabel(ctx, '가동 버튼을 눌러 단결정 웨이퍼를 완성하세요', w / 2, 95, '#22d3ee');
+    drawLabel(ctx, '가동 버튼을 눌러 단결정 실리콘 웨이퍼를 완성하세요', w / 2, 95, '#22d3ee');
     return;
   }
 
-  // 2. 산화막 (SiO2)
   if (stepIdx >= 1) {
     const etched = stepIdx > 3 || (stepIdx === 3 && processed);
     ctx.fillStyle = '#38bdf8';
@@ -320,18 +393,15 @@ function drawFabCrossSection(ctx, w, h, stepIdx, processed) {
       ctx.fillRect(baseX, 150, baseW, 25);
       drawLabel(ctx, '산화막 (SiO₂ 절연층)', w / 2, 167, '#082f49');
     } else {
-      // 식각되어 가운데 트렌치 홈이 파인 산화막
       ctx.fillRect(baseX, 150, 110, 25);
       ctx.fillRect(baseX + 150, 150, 80, 25);
       ctx.fillRect(baseX + 270, 150, 110, 25);
     }
   }
 
-  // 3. 포토 공정 (감광액 & EUV 빛)
   if (stepIdx === 2) {
     ctx.fillStyle = '#a855f7';
     ctx.fillRect(baseX, 134, baseW, 16);
-    // 마스크
     ctx.fillStyle = '#94a3b8';
     ctx.fillRect(baseX + 20, 58, 90, 12);
     ctx.fillRect(baseX + 155, 58, 70, 12);
@@ -342,11 +412,10 @@ function drawFabCrossSection(ctx, w, h, stepIdx, processed) {
       ctx.fillStyle = 'rgba(34, 211, 238, 0.25)';
       ctx.fillRect(baseX + 110, 70, 45, 64);
       ctx.fillRect(baseX + 225, 70, 45, 64);
-      drawLabel(ctx, 'EUV 극자외선 노광 중!', w / 2, 105, '#22d3ee');
+      drawLabel(ctx, 'EUV 극자외선 노광 완료!', w / 2, 105, '#22d3ee');
     }
   }
 
-  // 4. 식각 플라즈마 연출
   if (stepIdx === 3 && processed) {
     ctx.fillStyle = 'rgba(244, 114, 182, 0.22)';
     ctx.fillRect(baseX + 110, 80, 40, 95);
@@ -354,7 +423,6 @@ function drawFabCrossSection(ctx, w, h, stepIdx, processed) {
     drawLabel(ctx, '플라즈마 건식 식각 완료 (회로 홈 형성)', w / 2, 95, '#f472b6');
   }
 
-  // 5. 이온주입 (N/P 불순물 영역)
   if (stepIdx > 4 || (stepIdx === 4 && processed)) {
     ctx.fillStyle = '#34d399';
     ctx.fillRect(baseX + 108, 175, 44, 22);
@@ -363,7 +431,6 @@ function drawFabCrossSection(ctx, w, h, stepIdx, processed) {
     drawLabel(ctx, 'N+ 도핑', baseX + 250, 190, '#022c22', '11px');
   }
 
-  // 6. 금속 배선 (구리 인터커넥트)
   if (stepIdx > 5 || (stepIdx === 5 && processed)) {
     ctx.fillStyle = '#f59e0b';
     ctx.fillRect(baseX + 114, 122, 32, 53);
@@ -372,7 +439,6 @@ function drawFabCrossSection(ctx, w, h, stepIdx, processed) {
     drawLabel(ctx, '구리(Cu) 금속 배선 연결', w / 2, 102, '#fbbf24');
   }
 
-  // 7. EDS 프로브 탐침 테스트
   if (stepIdx === 6 && processed) {
     ctx.strokeStyle = '#22d3ee';
     ctx.lineWidth = 3;
@@ -383,19 +449,17 @@ function drawFabCrossSection(ctx, w, h, stepIdx, processed) {
     drawLabel(ctx, '⚡ EDS 전기 신호 통과 확인 (Pass/Fail 선별)', w / 2, 40, '#22d3ee');
   }
 
-  // 8. 패키징 (칩 몰딩 & 솔더볼)
   if (stepIdx === 7 && processed) {
     ctx.strokeStyle = '#34d399';
     ctx.lineWidth = 2.5;
     ctx.strokeRect(baseX - 12, 92, baseW + 24, 148);
-    // 하단 솔더 범프
     ctx.fillStyle = '#cbd5e1';
     for (let bx = baseX + 20; bx < baseX + baseW - 10; bx += 45) {
       ctx.beginPath();
       ctx.arc(bx, 246, 6, 0, Math.PI * 2);
       ctx.fill();
     }
-    drawLabel(ctx, 'AI 반도체 패키징 보호 캡 & 솔더 범프 완성!', w / 2, 72, '#34d399');
+    drawLabel(ctx, 'AI 반도체 HBM 패키징 & 솔더 범프 완성!', w / 2, 72, '#34d399');
   }
 }
 
@@ -407,14 +471,13 @@ function drawLabel(ctx, text, x, y, color, size = '13px') {
 }
 
 // ============================================================================
-// PROJECT 2: AI 웨이퍼 불량 패턴 검출기 (공간 수학 특징 추출 + 분류기)
+// PROJECT 2: AI 웨이퍼 불량 패턴 검출기
 // ============================================================================
 function initWaferAI() {
   const GRID = 21;
   const CENTER = (GRID - 1) / 2;
   const RADIUS = 9.7;
 
-  // -1: 웨이퍼 밖, 0: 정상 칩(Pass), 1: 불량 칩(Fail)
   const wafer = Array.from({ length: GRID }, () => Array(GRID).fill(-1));
   const validDies = [];
 
@@ -447,7 +510,6 @@ function initWaferAI() {
       return;
     }
 
-    // 실제 공정처럼 약간의 랜덤 노이즈 불량(1~2%) 기본 추가
     validDies.forEach((d) => {
       if (Math.random() < 0.018) wafer[d.r][d.c] = 1;
     });
@@ -485,7 +547,6 @@ function initWaferAI() {
   function renderWafer() {
     ctx.clearRect(0, 0, canvas.width, canvas.height);
 
-    // 웨이퍼 외곽 원형 실루엣
     ctx.beginPath();
     ctx.arc(canvas.width / 2, canvas.height / 2, RADIUS * cellSize + 4, 0, Math.PI * 2);
     ctx.strokeStyle = '#334155';
@@ -509,16 +570,20 @@ function initWaferAI() {
     statsEl.textContent = `총 칩: ${validDies.length}개 | 불량: ${failCount}개 (${((failCount / validDies.length) * 100).toFixed(1)}%)`;
   }
 
-  // 마우스 클릭 & 드래그로 직접 불량 그리기
   let isDrawing = false;
   let drawMode = 1;
 
-  function paintCell(e) {
+  function getCellFromPoint(clientX, clientY) {
     const rect = canvas.getBoundingClientRect();
     const scaleX = canvas.width / rect.width;
     const scaleY = canvas.height / rect.height;
-    const c = Math.floor(((e.clientX - rect.left) * scaleX) / cellSize);
-    const r = Math.floor(((e.clientY - rect.top) * scaleY) / cellSize);
+    const c = Math.floor(((clientX - rect.left) * scaleX) / cellSize);
+    const r = Math.floor(((clientY - rect.top) * scaleY) / cellSize);
+    return { r, c };
+  }
+
+  function paintAt(clientX, clientY) {
+    const { r, c } = getCellFromPoint(clientX, clientY);
     if (r >= 0 && r < GRID && c >= 0 && c < GRID && wafer[r][c] !== -1) {
       wafer[r][c] = drawMode;
       renderWafer();
@@ -526,17 +591,37 @@ function initWaferAI() {
   }
 
   canvas.addEventListener('mousedown', (e) => {
-    const rect = canvas.getBoundingClientRect();
-    const c = Math.floor(((e.clientX - rect.left) * (canvas.width / rect.width)) / cellSize);
-    const r = Math.floor(((e.clientY - rect.top) * (canvas.height / rect.height)) / cellSize);
+    const { r, c } = getCellFromPoint(e.clientX, e.clientY);
     if (r >= 0 && r < GRID && c >= 0 && c < GRID && wafer[r][c] !== -1) {
       isDrawing = true;
       drawMode = wafer[r][c] === 1 ? 0 : 1;
-      paintCell(e);
+      paintAt(e.clientX, e.clientY);
     }
   });
-  canvas.addEventListener('mousemove', (e) => { if (isDrawing) paintCell(e); });
+  canvas.addEventListener('mousemove', (e) => { if (isDrawing) paintAt(e.clientX, e.clientY); });
   window.addEventListener('mouseup', () => { isDrawing = false; });
+
+  // 스마트폰 모바일 터치 드로잉 지원
+  canvas.addEventListener('touchstart', (e) => {
+    const t = e.touches[0];
+    if (!t) return;
+    const { r, c } = getCellFromPoint(t.clientX, t.clientY);
+    if (r >= 0 && r < GRID && c >= 0 && c < GRID && wafer[r][c] !== -1) {
+      e.preventDefault();
+      isDrawing = true;
+      drawMode = wafer[r][c] === 1 ? 0 : 1;
+      paintAt(t.clientX, t.clientY);
+    }
+  }, { passive: false });
+  canvas.addEventListener('touchmove', (e) => {
+    if (!isDrawing) return;
+    const t = e.touches[0];
+    if (t) {
+      e.preventDefault();
+      paintAt(t.clientX, t.clientY);
+    }
+  }, { passive: false });
+  window.addEventListener('touchend', () => { isDrawing = false; });
 
   document.querySelectorAll('.preset-bar .chip-btn').forEach((btn) => {
     btn.addEventListener('click', () => applyPattern(btn.dataset.pattern));
@@ -544,7 +629,6 @@ function initWaferAI() {
 
   document.getElementById('ai-analyze-btn').addEventListener('click', runAIClassifier);
 
-  // 공간 특징 추출 & 소프트맥스 분류 알고리즘
   function runAIClassifier() {
     const defects = validDies.filter((d) => wafer[d.r][d.c] === 1);
     const total = validDies.length;
@@ -559,7 +643,6 @@ function initWaferAI() {
       centerRatio = defects.filter((d) => d.nd < 0.42).length / defects.length;
       edgeRatio = defects.filter((d) => d.nd > 0.74).length / defects.length;
 
-      // PCA(주성분 공분산 행렬) 고유값 비율로 직선(스크래치) 형태 측정
       const meanR = defects.reduce((s, d) => s + d.nr, 0) / defects.length;
       const meanC = defects.reduce((s, d) => s + d.nc, 0) / defects.length;
       let srr = 0, scc = 0, src = 0;
@@ -579,7 +662,6 @@ function initWaferAI() {
         linearity = (l1 - l2) / (l1 + l2);
       }
 
-      // 8방향 이웃 불량 밀집도 (군집성)
       let neighborHits = 0;
       defects.forEach((d) => {
         let localHits = 0;
@@ -597,7 +679,6 @@ function initWaferAI() {
       clusterScore = Math.min(1, (neighborHits / defects.length) * 1.6);
     }
 
-    // 특징 바 렌더링
     const featuresUI = [
       { label: '전체 불량 밀도', val: Math.min(1, density * 3.5), raw: `${(density * 100).toFixed(1)}%` },
       { label: '중심부 집중도 (Center)', val: centerRatio, raw: `${Math.round(centerRatio * 100)}%` },
@@ -614,7 +695,6 @@ function initWaferAI() {
       </div>
     `).join('');
 
-    // 클래스별 로짓(Logit) 점수 계산
     const scores = {
       Normal: density < 0.045 ? 5.2 - density * 50 : -1.5,
       Center: centerRatio * 5.2 + clusterScore * 1.4 - edgeRatio * 2.0,
@@ -623,11 +703,8 @@ function initWaferAI() {
       Local: clusterScore * 4.2 + (1 - centerRatio) * 1.3 + (1 - edgeRatio) * 1.3 - linearity * 1.6
     };
 
-    if (density < 0.035) {
-      scores.Normal += 3.0;
-    }
+    if (density < 0.035) scores.Normal += 3.0;
 
-    // Softmax 확률 변환
     const keys = Object.keys(scores);
     const maxS = Math.max(...Object.values(scores));
     const exps = keys.map((k) => Math.exp(scores[k] - maxS));
@@ -638,13 +715,13 @@ function initWaferAI() {
     const DIAG_DB = {
       Normal: {
         ko: '✅ 정상 웨이퍼 (Normal / High Yield)',
-        cause: '특정 공정에 치우친 공간적 불량 패턴이 없습니다 (미세한 랜덤 결함 수준).',
+        cause: '특정 공정에 치우친 공간적 불량 패턴이 없습니다.',
         action: '현재 클린룸 장비 세팅을 유지하고 바로 패키징 공정으로 이송합니다.'
       },
       Center: {
         ko: '🎯 중앙 집중형 불량 (Center Defect)',
         cause: '화학기상증착(CVD) 가스 분사 노즐 중앙부 유량 과다 또는 스핀 코팅 중앙 두께 불균일.',
-        action: '증착 챔버 샤워헤드 유량 분포와 히터 중앙부 온도 센서를 즉시 보정하세요.'
+        action: '증착 챔버 샤워헤드 유량 분포와 히터 중앙부 온도 센서를 보정하세요.'
       },
       'Edge-Ring': {
         ko: '⭕ 테두리 링 불량 (Edge-Ring Defect)',
@@ -653,13 +730,13 @@ function initWaferAI() {
       },
       Scratch: {
         ko: '⚡ 선형 스크래치 불량 (Scratch Defect)',
-        cause: 'CMP(화학적 기계적 연마) 패드 내 거대 입자(Slurry 응집) 또는 웨이퍼 이송 로봇 암 접촉.',
+        cause: 'CMP(화학적 기계적 연마) 패드 내 거대 입자 응집 또는 웨이퍼 이송 로봇 암 접촉.',
         action: 'CMP 슬러리 필터 교체 및 웨이퍼 핸들링 로봇 정렬 상태를 긴급 점검하세요.'
       },
       Local: {
         ko: '🦠 국소 군집 오염 (Local Cluster Defect)',
         cause: '특정 부위에 미세 먼지(Particle) 낙하 또는 세정액 물방울 잔류(Watermark) 발생.',
-        action: '클린룸 HEPA 필터 파티클 카운터와 건조(Spin Dry) 장비 오염 여부를 점검하세요.'
+        action: '클린룸 HEPA 필터 파티클 카운터와 스핀 건조 장비를 점검하세요.'
       }
     };
 
@@ -673,15 +750,13 @@ function initWaferAI() {
     actionEl.textContent = info.action;
   }
 
-  // 초기 샘플로 Center 불량 로드
   applyPattern('center');
 }
 
 // ============================================================================
-// PROJECT 3: 0과 1 미니 CPU 연산기 (논리 게이트 & 4-bit ALU + Verilog HDL)
+// PROJECT 3: 0과 1 미니 CPU 연산기
 // ============================================================================
 function initCpuDesigner() {
-  // --- Part A: 1-bit Logic Gate Playground ---
   let gateType = 'AND';
   let inX = 0;
   let inY = 0;
@@ -695,19 +770,19 @@ function initCpuDesigner() {
   const GATE_INFO = {
     AND: {
       fn: (x, y) => x & y,
-      desc: '<strong>AND (논리곱)</strong>: 입력 X와 Y가 <strong>둘 다 1일 때만 1</strong>이 출력됩니다. 직렬로 연결된 2개의 트랜지스터 스위치로 만듭니다.'
+      desc: '<strong>AND (논리곱)</strong>: 입력 X와 Y가 <strong>둘 다 1일 때만 1</strong>이 출력됩니다. 직렬 연결된 2개의 트랜지스터 스위치 구조입니다.'
     },
     OR: {
       fn: (x, y) => x | y,
-      desc: '<strong>OR (논리합)</strong>: 둘 중 <strong>하나라도 1이면 1</strong>이 출력됩니다. 병렬로 연결된 트랜지스터 스위치 구조입니다.'
+      desc: '<strong>OR (논리합)</strong>: 둘 중 <strong>하나라도 1이면 1</strong>이 출력됩니다. 병렬 연결된 트랜지스터 스위치 구조입니다.'
     },
     XOR: {
       fn: (x, y) => x ^ y,
-      desc: '<strong>XOR (배타적 논리합)</strong>: 두 입력이 <strong>서로 다를 때만 1</strong>이 됩니다. 이진수 덧셈(1+1=10₂의 일의 자리 0)을 계산하는 <strong>CPU 가산기의 핵심 게이트</strong>입니다!'
+      desc: '<strong>XOR (배타적 논리합)</strong>: 두 입력이 <strong>서로 다를 때만 1</strong>이 됩니다. 이진수 덧셈을 수행하는 <strong>CPU 가산기의 핵심 게이트</strong>입니다!'
     },
     NAND: {
       fn: (x, y) => (x & y) ^ 1,
-      desc: '<strong>NAND (NOT + AND)</strong>: 이 게이트 하나만 수십억 개 조합하면 세상의 모든 컴퓨터 회로와 <strong>삼성·SK하이닉스의 NAND 플래시 메모리(SSD)</strong>를 다 만들 수 있습니다!'
+      desc: '<strong>NAND (NOT + AND)</strong>: 이 게이트 조합만으로 세상의 모든 CPU 회로와 <strong>삼성·SK하이닉스의 NAND 플래시 메모리</strong>를 만들 수 있습니다!'
     }
   };
 
@@ -720,38 +795,36 @@ function initCpuDesigner() {
     const out = GATE_INFO[gateType].fn(inX, inY);
     gateExplainEl.innerHTML = `${GATE_INFO[gateType].desc}<br><br>현재 연산: <code style="color:#22d3ee;font-weight:700;">${inX} ${gateType} ${inY} = ${out}</code>`;
 
-    // 회로 캔버스 렌더링
     const w = gateCanvas.width;
     const h = gateCanvas.height;
     gCtx.clearRect(0, 0, w, h);
 
-    // 입력 배선 X
     gCtx.lineWidth = 4;
     gCtx.strokeStyle = inX ? '#22d3ee' : '#334155';
     gCtx.beginPath(); gCtx.moveTo(30, 48); gCtx.lineTo(165, 48); gCtx.stroke();
     drawLabel(gCtx, `X = ${inX}`, 60, 36, inX ? '#22d3ee' : '#64748b');
 
-    // 입력 배선 Y
     gCtx.strokeStyle = inY ? '#22d3ee' : '#334155';
     gCtx.beginPath(); gCtx.moveTo(30, 102); gCtx.lineTo(165, 102); gCtx.stroke();
     drawLabel(gCtx, `Y = ${inY}`, 60, 125, inY ? '#22d3ee' : '#64748b');
 
-    // 게이트 본체 박스
     gCtx.fillStyle = '#16213a';
     gCtx.strokeStyle = out ? '#34d399' : '#475569';
     gCtx.lineWidth = 2.5;
     gCtx.beginPath();
-    gCtx.roundRect(165, 28, 110, 94, 16);
+    if (gCtx.roundRect) {
+      gCtx.roundRect(165, 28, 110, 94, 16);
+    } else {
+      gCtx.rect(165, 28, 110, 94);
+    }
     gCtx.fill();
     gCtx.stroke();
     drawLabel(gCtx, `${gateType} GATE`, 220, 80, '#f8fafc', '15px');
 
-    // 출력 배선
     gCtx.lineWidth = 4;
     gCtx.strokeStyle = out ? '#34d399' : '#334155';
     gCtx.beginPath(); gCtx.moveTo(275, 75); gCtx.lineTo(395, 75); gCtx.stroke();
 
-    // 출력 LED 원
     gCtx.beginPath();
     gCtx.arc(402, 75, 14, 0, Math.PI * 2);
     gCtx.fillStyle = out ? '#34d399' : '#1e293b';
@@ -773,9 +846,8 @@ function initCpuDesigner() {
     });
   });
 
-  // --- Part B: 4-bit ALU & Real-Time Verilog ---
-  const bitsA = [0, 1, 0, 1]; // [A3, A2, A1, A0] = 5
-  const bitsB = [0, 0, 1, 1]; // [B3, B2, B1, B0] = 3
+  const bitsA = [0, 1, 0, 1];
+  const bitsB = [0, 0, 1, 1];
   let opcode = 'ADD';
 
   const rowAEl = document.getElementById('alu-bits-a');
@@ -787,7 +859,6 @@ function initCpuDesigner() {
   const flagsEl = document.getElementById('alu-flags');
   const verilogEl = document.getElementById('verilog-code');
 
-  // 실제 논리 게이트 조합으로 만든 1비트 전가산기(Full Adder) 회로!
   function fullAdder(a, b, cin) {
     const axb = a ^ b;
     const sum = axb ^ cin;
@@ -827,12 +898,10 @@ function initCpuDesigner() {
     decAEl.textContent = `십진수: ${numA} (${binA}₂)`;
     decBEl.textContent = `십진수: ${numB} (${binB}₂)`;
 
-    // 4-bit Ripple-Carry ALU 실제 게이트 연산
     const outBits = [0, 0, 0, 0];
     let carry = 0;
 
     if (opcode === 'ADD' || opcode === 'SUB') {
-      // 뺄셈(A - B)은 2의 보수 원리로 B 비트를 반전(~B)하고 초기 Carry-in에 1을 넣어 같은 가산기 회로로 계산!
       let cin = opcode === 'SUB' ? 1 : 0;
       for (let i = 3; i >= 0; i--) {
         const bInput = opcode === 'SUB' ? (bitsB[i] ^ 1) : bitsB[i];
@@ -850,7 +919,6 @@ function initCpuDesigner() {
     const out4Val = bitsToNum(outBits);
     const zeroFlag = out4Val === 0 && (opcode !== 'ADD' || carry === 0) ? 1 : 0;
 
-    // 5개 출력 LED 렌더링 (Carry + Out3..Out0)
     const ledData = [
       { label: 'Cout(16)', val: opcode === 'ADD' ? carry : 0, isCarry: true },
       { label: 'Y3 (8)', val: outBits[0] },
@@ -868,27 +936,26 @@ function initCpuDesigner() {
     `).join('');
 
     let eqText = '';
-    let opCodeBin = '2\'b00';
+    let opCodeBin = "2'b00";
     if (opcode === 'ADD') {
       const fullSum = (carry << 4) | out4Val;
       eqText = `${numA} + ${numB} = ${fullSum} (${carry}${outBits.join('')}₂)`;
-      opCodeBin = '2\'b00';
+      opCodeBin = "2'b00";
     } else if (opcode === 'SUB') {
       const signedRes = numA - numB;
       eqText = `${numA} - ${numB} = ${signedRes} (4비트 출력: ${outBits.join('')}₂)`;
-      opCodeBin = '2\'b01';
+      opCodeBin = "2'b01";
     } else if (opcode === 'AND') {
       eqText = `${binA}₂ & ${binB}₂ = ${outBits.join('')}₂ (십진수 ${out4Val})`;
-      opCodeBin = '2\'b10';
+      opCodeBin = "2'b10";
     } else {
       eqText = `${binA}₂ ^ ${binB}₂ = ${outBits.join('')}₂ (십진수 ${out4Val})`;
-      opCodeBin = '2\'b11';
+      opCodeBin = "2'b11";
     }
 
     eqEl.textContent = eqText;
     flagsEl.textContent = `Carry(올림/빌림): ${carry} | Zero(결과 0 플래그): ${zeroFlag}`;
 
-    // 실시간 Verilog HDL 코드 생성
     verilogEl.textContent =
 `// 엔비디아·삼성 시스템반도체 설계 표준 언어 (Verilog HDL)
 module mini_alu_4bit (

@@ -1,17 +1,45 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0">
   <channel>
-    <title>SemiLab | 반도체 공정 · AI 불량 검출 · 미니 CPU 연구소</title>
+    <title>SemiLab 2.0 | 반도체 시뮬레이터 · 밸류체인 지도 · 공학 계산기 · 백과사전</title>
     <link>https://kimsihoo110214-eng.github.io/</link>
-    <description>반도체 8대 공정 수율 시뮬레이터, AI 웨이퍼 불량 패턴 검출기, 0과 1 미니 CPU(4-bit ALU) 및 Verilog 하드웨어 설계 체험 플랫폼</description>
+    <description>반도체 8대 공정 수율 게임, AI 웨이퍼 불량 패턴 검출기, 4-bit 미니 CPU 설계, HBM·EUV 밸류체인 지도, 진리표 Verilog 자동 생성기 및 반도체 백과사전 포털</description>
     <language>ko</language>
-    <pubDate>Sat, 19 Dec 2026 19:45:00 +0900</pubDate>
+    <pubDate>Sat, 19 Dec 2026 20:35:00 +0900</pubDate>
     <item>
-      <title>SemiLab 반도체 8대 공정 시뮬레이터 &amp; AI 웨이퍼 불량 검출기 &amp; 4-bit 미니 CPU</title>
+      <title>SemiLab 반도체 8대 공정 공장장(Fab CEO) 수율 챌린지 &amp; AI 불량 검출 &amp; 미니 CPU</title>
       <link>https://kimsihoo110214-eng.github.io/</link>
-      <description>웨이퍼 제조부터 EUV 노광, 식각, HBM 패키징까지 8대 공정 수율 시뮬레이션과 PCA 기반 AI 웨이퍼 불량 진단, 전가산기 4비트 ALU 및 실시간 Verilog 코드를 브라우저에서 직접 실험해 보세요.</description>
-      <guid>https://kimsihoo110214-eng.github.io/#main</guid>
-      <pubDate>Sat, 19 Dec 2026 19:45:00 +0900</pubDate>
+      <description>클린룸 돌발 이벤트를 극복하며 8대 공정 수율을 높이고, PCA 기반 AI 웨이퍼 불량 진단과 4비트 ALU Verilog 하드웨어 설계를 직접 체험하세요.</description>
+      <guid>https://kimsihoo110214-eng.github.io/#simulator</guid>
+      <pubDate>Sat, 19 Dec 2026 20:35:00 +0900</pubDate>
+    </item>
+    <item>
+      <title>인터랙티브 반도체 밸류체인 &amp; 글로벌·한국 소부장 생태계 지도 (HBM·EUV·파운드리·유리기판)</title>
+      <link>https://kimsihoo110214-eng.github.io/valuechain.html</link>
+      <description>엔비디아, TSMC, SK하이닉스, 삼성전자, ASML, 한미반도체, 리노공업 등 설계부터 전공정·제조·패키징까지 4단계 반도체 공급망을 테마별로 탐색하세요.</description>
+      <guid>https://kimsihoo110214-eng.github.io/valuechain.html</guid>
+      <pubDate>Sat, 19 Dec 2026 20:35:00 +0900</pubDate>
+    </item>
+    <item>
+      <title>클릭형 진리표 → 논리식·Verilog 자동 생성기 &amp; 이진수·웨이퍼 원가 계산기</title>
+      <link>https://kimsihoo110214-eng.github.io/tools.html</link>
+      <description>진리표 출력만 클릭하면 부울 논리식(SOP)과 Verilog HDL 코드를 자동으로 완성해주며, 8비트 2의 보수 변환기와 300mm 웨이퍼 DPW 원가 계산기를 제공합니다.</description>
+      <guid>https://kimsihoo110214-eng.github.io/tools.html</guid>
+      <pubDate>Sat, 19 Dec 2026 20:35:00 +0900</pubDate>
+    </item>
+    <item>
+      <title>초간단 반도체 핵심 백과사전 12선 (도핑·트랜지스터·HBM·EUV·2나노 GAA·수율 완벽 정리)</title>
+      <link>https://kimsihoo110214-eng.github.io/guide.html</link>
+      <description>누구나 3분 만에 이해할 수 있는 비유로 정리한 반도체 전공·산업 필수 핵심 아티클 12선입니다.</description>
+      <guid>https://kimsihoo110214-eng.github.io/guide.html</guid>
+      <pubDate>Sat, 19 Dec 2026 20:35:00 +0900</pubDate>
+    </item>
+    <item>
+      <title>반도체 상식·면접 서바이벌 12문제 티어 테스트</title>
+      <link>https://kimsihoo110214-eng.github.io/quiz.html</link>
+      <description>기초 상식부터 AI 반도체·공정 심화까지 12문제로 나의 반도체 티어를 진단하고 친구에게 도전장을 공유해 보세요.</description>
+      <guid>https://kimsihoo110214-eng.github.io/quiz.html</guid>
+      <pubDate>Sat, 19 Dec 2026 20:35:00 +0900</pubDate>
     </item>
   </channel>
 </rss>

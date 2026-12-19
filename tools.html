@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>이진수·16진수 변환기 & 진리표 Verilog 자동 생성기 & 웨이퍼 수율 계산기 | SemiLab</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 rx=%2222%22 fill=%22%230b1329%22/><text x=%2250%22 y=%2268%22 font-size=%2262%22 text-anchor=%22middle%22 fill=%22%2322d3ee%22>◈</text></svg>" />
+  <meta name="google-site-verification" content="Ur_g23JDniR6DGO3N0t6eEWRQArmHTQAu9gILkPvXSY" />
+  <meta name="naver-site-verification" content="cd387622ad7636a2475b2f17da3a3381791ca767" />
+  <meta name="description" content="2진수·10진수·16진수·2의 보수 실시간 변환기, 진리표(Truth Table) 클릭만으로 논리식(SOP)과 Verilog HDL 코드를 짜주는 자동 생성기, 300mm 웨이퍼 칩 개수(DPW) 및 원가 계산기" />
+  <meta name="keywords" content="이진수 변환기, 16진수 변환기, 2의 보수 계산기, 진리표 논리식 변환, 진리표 Verilog 변환기, 디지털 논리회로 계산기, 웨이퍼 다이 계산기, DPW 계산기, 반도체 수율 계산기" />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://kimsihoo110214-eng.github.io/tools.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="반도체·컴퓨터공학 필수 3종 계산기 (진수 변환 · 진리표→Verilog · 웨이퍼 원가) | SemiLab" />
+  <meta property="og:description" content="진리표 출력만 클릭하면 논리회로 수식과 Verilog 코드를 1초 만에 자동 완성해 주는 학생·엔지니어용 무료 도구함" />
+  <meta property="og:url" content="https://kimsihoo110214-eng.github.io/tools.html" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="index.html" class="brand">
+        <span class="chip-icon">◈</span>
+        <div>
+          <h1>SemiLab <span class="badge">Portal 2.0</span></h1>
+          <p>반도체 시뮬레이터 · 밸류체인 지도 · 공학 계산기 · 백과사전</p>
+        </div>
+      </a>
+      <nav class="portal-nav" aria-label="메인 메뉴">
+        <a href="index.html" class="nav-link">🧪 3대 시뮬레이터</a>
+        <a href="valuechain.html" class="nav-link">🗺️ 밸류체인 지도</a>
+        <a href="tools.html" class="nav-link active">🧮 진리표·공학 계산기</a>
+        <a href="quiz.html" class="nav-link">🎮 티어 테스트</a>
+        <a href="guide.html" class="nav-link">📘 초간단 백과사전</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="panel-header">
+      <div>
+        <span class="tag tag-amber">ENGINEERING TOOLS · 정보·디지털논리회로·반도체 공학 필수 도구함</span>
+        <h2>진리표 → Verilog 자동 생성기 & 이진수·웨이퍼 공학 계산기</h2>
+        <p>중·고등학교 정보 수업부터 대학교 디지털논리회로, 반도체 공정 원가 계산까지 자주 쓰이는 3가지 핵심 계산기를 무료로 사용하세요.</p>
+      </div>
+    </div>
+
+    <!-- TOOL 1: 진리표 -> 논리식 & Verilog 자동 생성기 -->
+    <section class="card mb-20">
+      <div class="card-title-row">
+        <div>
+          <span class="tag tag-cyan">TOOL 01 · 디지털 논리회로 치트키</span>
+          <h3 style="margin-top:6px;">클릭형 진리표(Truth Table) → 논리식 & Verilog 코드 자동 생성기</h3>
+        </div>
+        <div class="preset-bar" style="margin-bottom:0;">
+          <button class="chip-btn" id="tt-mode-2">2입력 (A, B)</button>
+          <button class="chip-btn active" id="tt-mode-3">3입력 (A, B, C)</button>
+          <button class="chip-btn" id="tt-preset-maj">예시: 3인 다수결 투표 회로</button>
+          <button class="chip-btn" id="tt-preset-xor">예시: 홀수 패리티(XOR)</button>
+          <button class="chip-btn chip-clear" id="tt-clear">모두 0으로</button>
+        </div>
+      </div>
+      <p class="muted">오른쪽 출력 <strong>Y 버튼(0 또는 1)</strong>을 클릭해 원하는 진리표를 만들면, 논리 대수식(SOP)과 실제 합성 가능한 <strong>Verilog HDL</strong> 하드웨어 코드가 실시간으로 완성됩니다!</p>
+
+      <div class="grid-2">
+        <div>
+          <table class="tt-table" id="tt-table"></table>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:12px;">
+          <div class="control-box" style="margin-bottom:0;">
+            <div style="font-size:0.8rem;color:#93a6c9;margin-bottom:4px;">자동 도출된 부울 논리식 (Sum of Products)</div>
+            <div id="tt-expr" class="mono-val" style="font-size:0.95rem;word-break:break-all;">Y = 0</div>
+          </div>
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <span style="font-size:0.85rem;font-weight:700;">자동 생성된 Verilog HDL 모듈</span>
+            <button id="tt-copy-btn" class="btn btn-secondary" style="padding:6px 12px;font-size:0.8rem;">📋 Verilog 코드 복사</button>
+          </div>
+          <pre class="code-block" id="tt-verilog" style="flex:1;"></pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- TOOL 2 & TOOL 3 -->
+    <div class="grid-2">
+      <!-- TOOL 2: 8비트 진수 & 2의 보수 변환기 -->
+      <section class="card">
+        <span class="tag tag-purple">TOOL 02 · 정보·컴퓨터구조 필수</span>
+        <h3 style="margin:6px 0 8px;">8비트 2진수 · 10진수 · 16진수 · 2의 보수 변환기</h3>
+        <p class="muted">아래 비트 스위치를 직접 누르거나 10진수(0~255) 또는 16진수를 입력하면 모든 진법과 부호 있는 음수(2의 보수) 값을 즉시 계산합니다.</p>
+
+        <div id="bin-switches" style="display:grid;grid-template-columns:repeat(8,1fr);gap:6px;margin-bottom:16px;"></div>
+
+        <div class="control-box" style="display:flex;flex-direction:column;gap:10px;">
+          <div>
+            <label style="font-size:0.8rem;color:#93a6c9;">10진수 (Unsigned, 0 ~ 255)</label>
+            <input type="number" id="conv-dec" class="text-input" min="0" max="255" value="42" />
+          </div>
+          <div>
+            <label style="font-size:0.8rem;color:#93a6c9;">2진수 (8-bit Binary)</label>
+            <input type="text" id="conv-bin" class="text-input mono-val" maxlength="8" value="00101010" />
+          </div>
+          <div>
+            <label style="font-size:0.8rem;color:#93a6c9;">16진수 (Hexadecimal)</label>
+            <input type="text" id="conv-hex" class="text-input mono-val" maxlength="4" value="0x2A" />
+          </div>
+        </div>
+
+        <div class="info-callout" id="conv-twos"></div>
+      </section>
+
+      <!-- TOOL 3: 웨이퍼 당 칩 개수(DPW) & 원가 계산기 -->
+      <section class="card">
+        <span class="tag tag-green">TOOL 03 · 반도체 경제성 & 수율 공학</span>
+        <h3 style="margin:6px 0 8px;">웨이퍼 칩 생산량(DPW) & 칩 1개당 원가 계산기</h3>
+        <p class="muted">엔비디아의 대형 AI GPU가 왜 스마트폰 칩보다 비쌀까요? 칩 면적이 커질수록 웨이퍼 1장에서 나오는 칩 개수가 급격히 줄어들기 때문입니다.</p>
+
+        <div class="preset-bar">
+          <button class="chip-btn" data-chip="7,8,6000,92">예시: D램 메모리 (7×8mm)</button>
+          <button class="chip-btn" data-chip="10,11,16000,85">예시: 스마트폰 AP (10×11mm)</button>
+          <button class="chip-btn" data-chip="28,29,20000,72">예시: 대형 AI GPU (28×29mm)</button>
+        </div>
+
+        <div class="control-box" style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+          <div>
+            <label style="font-size:0.78rem;color:#93a6c9;">웨이퍼 지름 (mm)</label>
+            <input type="number" id="dpw-dia" class="text-input" value="300" min="100" max="450" />
+          </div>
+          <div>
+            <label style="font-size:0.78rem;color:#93a6c9;">공정 수율 (%)</label>
+            <input type="number" id="dpw-yield" class="text-input" value="85" min="1" max="100" />
+          </div>
+          <div>
+            <label style="font-size:0.78rem;color:#93a6c9;">칩 가로 크기 (mm)</label>
+            <input type="number" id="dpw-w" class="text-input" value="10" min="1" max="60" />
+          </div>
+          <div>
+            <label style="font-size:0.78rem;color:#93a6c9;">칩 세로 크기 (mm)</label>
+            <input type="number" id="dpw-h" class="text-input" value="11" min="1" max="60" />
+          </div>
+          <div style="grid-column:span 2;">
+            <label style="font-size:0.78rem;color:#93a6c9;">웨이퍼 1장 파운드리 가공 단가 ($ USD)</label>
+            <input type="number" id="dpw-cost" class="text-input" value="16000" min="500" max="50000" />
+          </div>
+        </div>
+
+        <div class="diagnosis-box" id="dpw-result"></div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <p><strong>SemiLab Portal 2.0</strong> · 직접 만지며 배우는 반도체 공정 · AI · 칩 설계 오픈 연구소</p>
+    <p style="margin-top:6px;">
+      <a href="index.html">3대 시뮬레이터</a> ·
+      <a href="valuechain.html">반도체 밸류체인 지도</a> ·
+      <a href="tools.html">진리표·Verilog 계산기</a> ·
+      <a href="quiz.html">반도체 티어 테스트</a> ·
+      <a href="guide.html">초간단 반도체 백과사전</a>
+    </p>
+  </footer>
+
+  <script>
+    // ---------------- TOOL 1: 진리표 -> Verilog 자동 생성기 ----------------
+    (function initTruthTable() {
+      let numVars = 3;
+      let outputs = [0, 0, 0, 1, 0, 1, 1, 1]; // 기본값: 3인 다수결 투표 회로
+
+      const tableEl = document.getElementById('tt-table');
+      const exprEl = document.getElementById('tt-expr');
+      const verilogEl = document.getElementById('tt-verilog');
+      const copyBtn = document.getElementById('tt-copy-btn');
+
+      function renderTT() {
+        const vars = numVars === 2 ? ['A', 'B'] : ['A', 'B', 'C'];
+        const rows = 1 << numVars;
+        if (outputs.length !== rows) outputs = Array(rows).fill(0);
+
+        let html = `<thead><tr>${vars.map((v) => `<th>${v}</th>`).join('')}<th>출력 Y (클릭)</th></tr></thead><tbody>`;
+        const minterms = [];
+        const verilogTerms = [];
+
+        for (let r = 0; r < rows; r++) {
+          const bits = vars.map((_, idx) => (r >> (numVars - 1 - idx)) & 1);
+          const y = outputs[r];
+          if (y === 1) {
+            minterms.push('(' + bits.map((b, i) => (b ? vars[i] : `~${vars[i]}`)).join(' & ') + ')');
+            verilogTerms.push(`(${numVars}'b${bits.join('')})`);
+          }
+          html += `<tr>${bits.map((b) => `<td>${b}</td>`).join('')}<td><button class="tt-out-btn ${y ? 'one' : ''}" data-row="${r}">${y}</button></td></tr>`;
+        }
+        html += '</tbody>';
+        tableEl.innerHTML = html;
+
+        tableEl.querySelectorAll('.tt-out-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const idx = Number(btn.dataset.row);
+            outputs[idx] ^= 1;
+            renderTT();
+          });
+        });
+
+        const sop = minterms.length === 0 ? "1'b0" : (minterms.length === rows ? "1'b1" : minterms.join(' | '));
+        exprEl.textContent = `Y = ${sop}`;
+
+        const portList = vars.map((v) => `    input  wire ${v},`).join('\n');
+        const concatVars = `{${vars.join(', ')}}`;
+        const caseLines = Array.from({ length: rows }, (_, r) => {
+          const bits = vars.map((_, idx) => (r >> (numVars - 1 - idx)) & 1).join('');
+          return `            ${numVars}'b${bits}: Y_case = 1'b${outputs[r]};`;
+        }).join('\n');
+
+        verilogEl.textContent =
+`// SemiLab 자동 생성 디지털 논리회로 (Verilog HDL)
+module custom_logic_${numVars}in (
+${portList}
+    output wire Y
+);
+    // 방법 1: 부울 논리식(SOP) 게이트 레벨 구현
+    assign Y = ${sop};
+
+    /* 방법 2: 진리표 Case문 구현 (참고용)
+    reg Y_case;
+    always @(*) begin
+        case (${concatVars})
+${caseLines}
+            default: Y_case = 1'b0;
+        endcase
+    end */
+endmodule`;
+      }
+
+      document.getElementById('tt-mode-2').addEventListener('click', (e) => {
+        numVars = 2; outputs = [0, 1, 1, 0];
+        document.getElementById('tt-mode-2').classList.add('active');
+        document.getElementById('tt-mode-3').classList.remove('active');
+        renderTT();
+      });
+      document.getElementById('tt-mode-3').addEventListener('click', () => {
+        numVars = 3; outputs = [0, 0, 0, 1, 0, 1, 1, 1];
+        document.getElementById('tt-mode-3').classList.add('active');
+        document.getElementById('tt-mode-2').classList.remove('active');
+        renderTT();
+      });
+      document.getElementById('tt-preset-maj').addEventListener('click', () => {
+        numVars = 3; outputs = [0, 0, 0, 1, 0, 1, 1, 1];
+        document.getElementById('tt-mode-3').classList.add('active');
+        document.getElementById('tt-mode-2').classList.remove('active');
+        renderTT();
+      });
+      document.getElementById('tt-preset-xor').addEventListener('click', () => {
+        outputs = Array.from({ length: 1 << numVars }, (_, r) => {
+          let ones = 0, tmp = r;
+          while (tmp) { ones ^= (tmp & 1); tmp >>= 1; }
+          return ones;
+        });
+        renderTT();
+      });
+      document.getElementById('tt-clear').addEventListener('click', () => {
+        outputs = Array(1 << numVars).fill(0);
+        renderTT();
+      });
+
+      copyBtn.addEventListener('click', () => {
+        const txt = verilogEl.textContent;
+        const done = () => {
+          copyBtn.textContent = '✅ 복사 완료!';
+          setTimeout(() => { copyBtn.textContent = '📋 Verilog 코드 복사'; }, 2000);
+        };
+        if (navigator.clipboard && window.isSecureContext) {
+          navigator.clipboard.writeText(txt).then(done).catch(() => {
+            const ta = document.createElement('textarea');
+            ta.value = txt; ta.style.position = 'fixed'; ta.style.left = '-9999px';
+            document.body.appendChild(ta); ta.select();
+            try { document.execCommand('copy'); done(); } catch (_) {}
+            document.body.removeChild(ta);
+          });
+        } else {
+          const ta = document.createElement('textarea');
+          ta.value = txt; ta.style.position = 'fixed'; ta.style.left = '-9999px';
+          document.body.appendChild(ta); ta.select();
+          try { document.execCommand('copy'); done(); } catch (_) {}
+          document.body.removeChild(ta);
+        }
+      });
+
+      renderTT();
+    })();
+
+    // ---------------- TOOL 2: 8-bit 진수 변환기 ----------------
+    (function initBaseConverter() {
+      let val = 42;
+      const swBox = document.getElementById('bin-switches');
+      const decIn = document.getElementById('conv-dec');
+      const binIn = document.getElementById('conv-bin');
+      const hexIn = document.getElementById('conv-hex');
+      const twosEl = document.getElementById('conv-twos');
+
+      function updateAll(source) {
+        val = Math.max(0, Math.min(255, Math.floor(val || 0)));
+        const binStr = val.toString(2).padStart(8, '0');
+        const hexStr = '0x' + val.toString(16).toUpperCase().padStart(2, '0');
+        const signedVal = val >= 128 ? val - 256 : val;
+
+        if (source !== 'dec') decIn.value = val;
+        if (source !== 'bin') binIn.value = binStr;
+        if (source !== 'hex') hexIn.value = hexStr;
+
+        swBox.innerHTML = '';
+        for (let i = 0; i < 8; i++) {
+          const bit = (val >> (7 - i)) & 1;
+          const btn = document.createElement('button');
+          btn.className = 'bit-cell' + (bit ? ' on' : '');
+          btn.style.padding = '8px 2px';
+          btn.innerHTML = `<span class="b-val" style="font-size:1.05rem;">${bit}</span><span class="b-pos">2^${7 - i}</span>`;
+          btn.addEventListener('click', () => {
+            val ^= (1 << (7 - i));
+            updateAll('sw');
+          });
+          swBox.appendChild(btn);
+        }
+
+        twosEl.innerHTML = `
+          <strong>부호 없는 정수(Unsigned):</strong> ${val} &nbsp;|&nbsp;
+          <strong>8비트 2의 보수(Signed):</strong> <span style="color:#34d399;font-weight:700;">${signedVal}</span><br>
+          <span style="font-size:0.8rem;color:#93a6c9;">4비트 니블 표기: ${binStr.slice(0, 4)} ${binStr.slice(4)}₂ (${hexStr})</span>
+        `;
+      }
+
+      decIn.addEventListener('input', () => { val = Number(decIn.value); updateAll('dec'); });
+      decIn.addEventListener('blur', () => { decIn.value = val; });
+      binIn.addEventListener('input', () => {
+        const clean = binIn.value.replace(/[^01]/g, '');
+        if (clean) { val = parseInt(clean, 2); updateAll('bin'); }
+      });
+      hexIn.addEventListener('input', () => {
+        const clean = hexIn.value.replace(/^0x/i, '').replace(/[^0-9a-f]/gi, '');
+        if (clean) { val = parseInt(clean, 16); updateAll('hex'); }
+      });
+
+      updateAll();
+    })();
+
+    // ---------------- TOOL 3: 웨이퍼 DPW & 원가 계산기 ----------------
+    (function initDpwCalc() {
+      const diaEl = document.getElementById('dpw-dia');
+      const yieldEl = document.getElementById('dpw-yield');
+      const wEl = document.getElementById('dpw-w');
+      const hEl = document.getElementById('dpw-h');
+      const costEl = document.getElementById('dpw-cost');
+      const resEl = document.getElementById('dpw-result');
+
+      function calc() {
+        const d = Math.max(50, Number(diaEl.value) || 300);
+        const y = Math.min(100, Math.max(1, Number(yieldEl.value) || 85)) / 100;
+        const w = Math.max(1, Number(wEl.value) || 10);
+        const h = Math.max(1, Number(hEl.value) || 10);
+        const cost = Math.max(100, Number(costEl.value) || 16000);
+
+        const area = w * h;
+        const waferArea = Math.PI * (d / 2) * (d / 2);
+        const edgeLoss = Math.PI * d / Math.sqrt(2 * area);
+        const rawGross = Math.floor((waferArea / area) - edgeLoss);
+        if (Math.hypot(w, h) >= d || rawGross <= 0) {
+          resEl.innerHTML = `<p style="color:#fb7185;font-weight:700;">⚠️ 칩 크기가 웨이퍼 지름보다 커서 생산할 수 없습니다. 칩 가로·세로 크기를 줄여 주세요.</p>`;
+          return;
+        }
+        const grossDie = rawGross;
+        const goodDie = Math.max(0, Math.floor(grossDie * y));
+        const costPerGoodDie = goodDie > 0 ? (cost / goodDie) : cost;
+
+        resEl.innerHTML = `
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px;">
+            <div>
+              <span class="muted" style="font-size:0.76rem;">총 생산 칩 개수 (Gross Die)</span>
+              <div class="mono-val" style="font-size:1.25rem;">${grossDie.toLocaleString()} 개</div>
+            </div>
+            <div>
+              <span class="muted" style="font-size:0.76rem;">정상 양품 칩 개수 (Good Die)</span>
+              <div class="mono-val" style="font-size:1.25rem;color:#34d399;">${goodDie.toLocaleString()} 개</div>
+            </div>
+          </div>
+          <div style="border-top:1px solid #233357;padding-top:10px;">
+            <span class="muted" style="font-size:0.8rem;">양품 칩 1개당 순수 웨이퍼 제조원가:</span>
+            <strong style="font-size:1.35rem;color:#fbbf24;display:block;">$${costPerGoodDie.toFixed(2)} / 칩 1개</strong>
+            <span style="font-size:0.78rem;color:#93a6c9;">칩 면적: ${area.toFixed(1)} mm² (수율이 10% 오르면 개당 원가가 크게 낮아집니다!)</span>
+          </div>
+        `;
+      }
+
+      [diaEl, yieldEl, wEl, hEl, costEl].forEach((el) => el.addEventListener('input', calc));
+      document.querySelectorAll('[data-chip]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const [w, h, c, y] = btn.dataset.chip.split(',');
+          wEl.value = w; hEl.value = h; costEl.value = c; yieldEl.value = y;
+          calc();
+        });
+      });
+
+      calc();
+    })();
+  </script>
+</body>
+</html>

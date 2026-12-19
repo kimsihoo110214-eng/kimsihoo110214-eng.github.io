@@ -1,23 +1,26 @@
-# ◈ SemiLab (나만의 반도체 & AI 3대 프로젝트 연구소)
+# ◈ SemiLab Portal 2.0 (반도체 & AI 통합 오픈 포털)
 
-반도체 8대 제조 공정 시뮬레이션, AI 기반 웨이퍼 불량 패턴(Wafer Bin Map) 진단, 그리고 논리 게이트 및 4비트 미니 CPU(ALU) + Verilog HDL 설계를 웹 브라우저에서 직접 체험하고 학습할 수 있는 인터랙티브 플랫폼입니다.
+🔗 **공식 웹사이트**: https://kimsihoo110214-eng.github.io/
 
-## 🚀 주요 기능 (3대 핵심 모듈)
+반도체 8대 공정 시뮬레이션, AI 웨이퍼 불량 패턴 검출, 4비트 미니 CPU 설계부터 글로벌·한국 반도체 밸류체인 지도, 진리표→Verilog 자동 생성 공학 계산기, 티어 테스트 및 백과사전을 아우르는 인터랙티브 반도체 포털입니다.
 
-1. **반도체 8대 공정 & 수율(Yield) 시뮬레이터**
-   - 웨이퍼 제조 → 산화 → 포토(EUV 노광) → 식각 → 증착·이온주입 → 금속 배선 → EDS 검사 → HBM 패키징까지 8단계 장비 파라미터 제어 및 단면 시각화
-   - 공정 오차에 따른 누적 수율(%) 및 웨이퍼 매출 시뮬레이션
+## 🌐 포털 5대 서비스 구성
 
-2. **AI 웨이퍼 불량 패턴 검출기 (Wafer Defect Analyzer)**
-   - 300mm 실리콘 웨이퍼 다이 맵 시뮬레이션 및 마우스 드로잉 불량 생성 지원
-   - 공간 수학 특징 벡터(불량 밀도, 중심 집중도, 외곽 링 밀집도, PCA 주성분 선형성, 이웃 군집도) 추출 및 Softmax 분류를 통한 공정 원인 자동 진단
+1. **[메인 3대 시뮬레이터 (`index.html`)](https://kimsihoo110214-eng.github.io/)**
+   - 8대 공정 공장장(Fab CEO) 수율 챌린지 (돌발 클린룸 변수, 최고 수율 기록 저장, 연봉 티어 인증서 & 공유)
+   - PCA 공간 특징 추출 기반 AI 웨이퍼 불량 패턴 검출기
+   - 0과 1 논리 게이트 및 전가산기 기반 4-bit ALU + 실시간 Verilog HDL
 
-3. **0과 1 미니 CPU 연산기 (Logic Gate & 4-bit ALU)**
-   - `AND`, `OR`, `XOR`, `NAND` 트랜지스터 논리 게이트 실시간 배선 시뮬레이터
-   - 전가산기(Full Adder) 및 2의 보수 회로를 이용한 4-bit 산술논리연산장치(ADD, SUB, AND, XOR)와 실시간 **Verilog HDL** 하드웨어 코드 연동
+2. **[반도체 밸류체인 생태계 지도 (`valuechain.html`)](https://kimsihoo110214-eng.github.io/valuechain.html)**
+   - AI 칩 & HBM, EUV 전공정, 팹리스·파운드리, 유리기판·NPU, 첨단 패키징·테스트 4단계 공급망 인터랙티브 탐색
 
-## 📂 파일 구성
-- `index.html` : 웹 애플리케이션 레이아웃
-- `style.css` : 클린룸 다크모드 UI 스타일시트
-- `app.js` : 공정 물리 시뮬레이션 · AI 특징 추출 분류기 · 4비트 ALU 연산 엔진
-- `ROADMAP.md` : 프로젝트 확장 및 학습 로드맵
+3. **[진리표·이진수·웨이퍼 공학 계산기 (`tools.html`)](https://kimsihoo110214-eng.github.io/tools.html)**
+   - 클릭형 진리표(Truth Table) → 부울 논리식(SOP) 및 합성 가능한 Verilog HDL 코드 자동 생성기
+   - 8비트 2진수 · 10진수 · 16진수 · 2의 보수 양방향 변환기
+   - 300mm 웨이퍼 칩 생산 개수(DPW) 및 양품 칩 단가 계산기
+
+4. **[반도체 상식·면접 티어 테스트 (`quiz.html`)](https://kimsihoo110214-eng.github.io/quiz.html)**
+   - 12문제 즉시 해설 서바이벌 퀴즈 및 카톡 도전장 공유 기능
+
+5. **[초간단 반도체 백과사전 12선 (`guide.html`)](https://kimsihoo110214-eng.github.io/guide.html)**
+   - 도핑, 트랜지스터, DRAM/NAND, HBM, 파운드리, EUV, 2나노 GAA, 수율, 유리기판 핵심 가이드

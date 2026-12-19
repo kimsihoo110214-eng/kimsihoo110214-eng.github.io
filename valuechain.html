@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>반도체 밸류체인 생태계 지도 (HBM · EUV · 파운드리 · 소부장 정리) | SemiLab</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 rx=%2222%22 fill=%22%230b1329%22/><text x=%2250%22 y=%2268%22 font-size=%2262%22 text-anchor=%22middle%22 fill=%22%2322d3ee%22>◈</text></svg>" />
+  <meta name="google-site-verification" content="Ur_g23JDniR6DGO3N0t6eEWRQArmHTQAu9gILkPvXSY" />
+  <meta name="naver-site-verification" content="cd387622ad7636a2475b2f17da3a3381791ca767" />
+  <meta name="description" content="엔비디아, TSMC, SK하이닉스, 삼성전자부터 ASML, 한미반도체, 리노공업, 유리기판·NPU 기업까지 글로벌 및 한국 반도체 소부장 밸류체인을 한눈에 검색하는 인터랙티브 생태계 지도" />
+  <meta name="keywords" content="반도체 밸류체인, HBM 관련주 생태계, 반도체 소부장 정리, 엔비디아 공급망, TSMC 파운드리, EUV 노광장비, 유리기판 반도체, NPU 팹리스, 한미반도체, 리노공업" />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://kimsihoo110214-eng.github.io/valuechain.html" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="인터랙티브 반도체 밸류체인 & 글로벌·한국 기업 생태계 지도 | SemiLab" />
+  <meta property="og:description" content="설계(팹리스) → 전공정 장비·소재 → 제조(파운드리·메모리) → 후공정(HBM 패키징·테스트)까지 돈이 흐르는 반도체 공급망을 클릭하며 탐색하세요." />
+  <meta property="og:url" content="https://kimsihoo110214-eng.github.io/valuechain.html" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="index.html" class="brand">
+        <span class="chip-icon">◈</span>
+        <div>
+          <h1>SemiLab <span class="badge">Portal 2.0</span></h1>
+          <p>반도체 시뮬레이터 · 밸류체인 지도 · 공학 계산기 · 백과사전</p>
+        </div>
+      </a>
+      <nav class="portal-nav" aria-label="메인 메뉴">
+        <a href="index.html" class="nav-link">🧪 3대 시뮬레이터</a>
+        <a href="valuechain.html" class="nav-link active">🗺️ 밸류체인 지도</a>
+        <a href="tools.html" class="nav-link">🧮 진리표·공학 계산기</a>
+        <a href="quiz.html" class="nav-link">🎮 티어 테스트</a>
+        <a href="guide.html" class="nav-link">📘 초간단 백과사전</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="panel-header">
+      <div>
+        <span class="tag tag-green">VALUE CHAIN MAP · 산업 구조 & 공급망 탐색기</span>
+        <h2>반도체 밸류체인 & 글로벌·한국 소부장 생태계 지도</h2>
+        <p>반도체 칩 하나가 완성되기까지 <strong>설계(팹리스) → 전공정 소재·장비 → 제조(파운드리·IDM) → 후공정 패키징·테스트</strong>의 분업 생태계가 작동합니다. 테마를 고르거나 기업명을 검색해 보세요.</p>
+      </div>
+    </div>
+
+    <div class="card mb-20">
+      <div class="grid-2" style="align-items:center;margin-bottom:14px;">
+        <div class="preset-bar" id="vc-theme-bar" style="margin-bottom:0;">
+          <button class="chip-btn active" data-theme="ALL">전체 생태계</button>
+          <button class="chip-btn" data-theme="HBM">🔥 AI 칩 & HBM</button>
+          <button class="chip-btn" data-theme="EUV">⚡ EUV & 전공정</button>
+          <button class="chip-btn" data-theme="FOUNDRY">🏭 팹리스·파운드리</button>
+          <button class="chip-btn" data-theme="NEXT">🚀 유리기판·NPU·CXL</button>
+          <button class="chip-btn" data-theme="OSAT">📦 패키징·테스트</button>
+        </div>
+        <div>
+          <input type="text" id="vc-search" class="text-input" placeholder="🔍 기업명·기술 검색 (예: 한미반도체, ASML, HBM, 한국, 노광, 소켓...)" />
+        </div>
+      </div>
+
+      <div id="vc-theme-summary" class="info-callout">
+        💡 <strong>전체 반도체 공급망 보기</strong>: 초록색 <strong>KR</strong> 배지는 대한민국 핵심 반도체·소부장 기업입니다.
+      </div>
+
+      <div class="vc-flow" id="vc-grid"></div>
+    </div>
+
+    <!-- 검색엔진 및 입문자 학습용 핵심 밸류체인 구조 해설 -->
+    <section class="grid-2">
+      <article class="card">
+        <h3>1. 왜 반도체는 한 회사가 혼자 다 못 만들까요?</h3>
+        <p class="muted" style="margin-top:8px;">
+          최첨단 AI 반도체(예: 엔비디아 GPU) 하나를 만들려면 1대당 4,000억 원이 넘는 네덜란드 <strong>ASML</strong>의 EUV 노광기, 일본·한국의 초고순도 웨이퍼와 감광액, 대만 <strong>TSMC</strong>의 2~3나노 파운드리 공장, 그리고 <strong>SK하이닉스·삼성전자</strong>의 초고속 메모리(HBM)가 하나로 합쳐져야 합니다.
+        </p>
+        <p class="muted">
+          그래서 반도체 산업을 공부하거나 투자·취업을 준비할 때는 대표 대기업 하나만 보는 것이 아니라, 그 기업에 독점 장비와 부품을 공급하는 <strong>소부장(소재·부품·장비) 밸류체인</strong>을 함께 이해하는 것이 핵심입니다.
+        </p>
+      </article>
+
+      <article class="card">
+        <h3>2. 전공정(Front-End) vs 후공정(Back-End) 핵심 차이</h3>
+        <p class="muted" style="margin-top:8px;">
+          <strong>전공정</strong>은 둥근 실리콘 웨이퍼 위에 빛으로 회로를 그리고(포토), 깎고(식각), 박막을 씌워(증착) 수십억 개의 트랜지스터를 새기는 과정입니다. 기술 장벽이 극도로 높아 글로벌 장비 5대 천왕(ASML, 어플라이드 머티어리얼즈, 램리서치, 도쿄일렉트론, KLA)과 국내 증착·세정 강자들이 활약합니다.
+        </p>
+        <p class="muted">
+          <strong>후공정</strong>은 완성된 웨이퍼의 불량을 검사(EDS·파이널 테스트)하고 칩을 잘라 포장(패키징)하는 단계입니다. 최근 회로 미세화가 물리적 한계에 가까워지면서, 여러 칩을 아파트처럼 수직으로 쌓거나(HBM) 한 기판 위에 묶는 <strong>첨단 패키징(CoWoS, 유리기판)</strong>이 새로운 게임체인저로 떠올랐습니다.
+        </p>
+      </article>
+    </section>
+
+    <p class="muted center-text" style="margin-top:18px;font-size:0.78rem;">
+      ※ 본 밸류체인 지도는 반도체 산업 생태계 및 공학 학습을 위한 교육 자료이며, 특정 종목에 대한 주식 매수·매도 추천(투자 권유)이 아닙니다.
+    </p>
+  </main>
+
+  <footer class="site-footer">
+    <p><strong>SemiLab Portal 2.0</strong> · 직접 만지며 배우는 반도체 공정 · AI · 칩 설계 오픈 연구소</p>
+    <p style="margin-top:6px;">
+      <a href="index.html">3대 시뮬레이터</a> ·
+      <a href="valuechain.html">반도체 밸류체인 지도</a> ·
+      <a href="tools.html">진리표·Verilog 계산기</a> ·
+      <a href="quiz.html">반도체 티어 테스트</a> ·
+      <a href="guide.html">초간단 반도체 백과사전</a>
+    </p>
+  </footer>
+
+  <script>
+    const VC_DATA = [
+      // Stage 1: 설계 & IP (Fabless / IP / Design House)
+      { stage: 1, name: 'NVIDIA (엔비디아)', country: 'US', themes: ['HBM', 'FOUNDRY'], role: '전 세계 AI 학습·추론용 GPU 시장 압도적 1위 팹리스. HBM 메모리의 최대 수요처.' },
+      { stage: 1, name: 'AMD & Broadcom', country: 'US', themes: ['HBM', 'FOUNDRY'], role: 'AI 가속기(Instinct) 및 구글·메타 맞춤형 AI 칩(ASIC) 설계 강자.' },
+      { stage: 1, name: 'Apple & Qualcomm', country: 'US', themes: ['FOUNDRY'], role: '스마트폰 두뇌(AP) 설계. TSMC 최첨단 2나노·3나노 공정의 1순위 고객.' },
+      { stage: 1, name: 'ARM & Synopsys', country: 'UK/US', themes: ['FOUNDRY'], role: '칩 설계 기본 도면(IP)과 반도체 설계용 소프트웨어(EDA) 독과점 기업.' },
+      { stage: 1, name: '리벨리온 · 퓨리오사AI · 딥엑스', country: 'KR', themes: ['NEXT', 'FOUNDRY'], role: '전성비 높은 추론 전용 AI 반도체(NPU)를 설계하는 대한민국 대표 AI 팹리스.' },
+      { stage: 1, name: '가온칩스 · 에이디테크놀로지', country: 'KR', themes: ['FOUNDRY'], role: '팹리스의 논리 설계도를 파운드리 공정용 물리 도면으로 변환해주는 디자인하우스(DSP).' },
+
+      // Stage 2: 전공정 장비 & 핵심 소재
+      { stage: 2, name: 'ASML', country: 'NL', themes: ['EUV', 'FOUNDRY'], role: '초미세 회로를 찍는 EUV(극자외선) 노광장비 전 세계 100% 독점 공급사.' },
+      { stage: 2, name: 'Applied Materials · Lam Research · TEL', country: 'US/JP', themes: ['EUV'], role: '박막 증착, 플라즈마 식각, 트랙(코터/디벨로퍼) 분야 세계 3대 전공정 장비사.' },
+      { stage: 2, name: '주성엔지니어링 · 유진테크 · 원익IPS', country: 'KR', themes: ['EUV'], role: '원자층 증착(ALD) 및 플라즈마 화학기상증착(CVD) 국산화를 이끄는 전공정 장비 대표주자.' },
+      { stage: 2, name: '동진쎄미켐 · 솔브레인', country: 'KR', themes: ['EUV'], role: 'EUV용 감광액(포토레지스트) 국산화 및 초고순도 식각액·세정액 핵심 소재 기업.' },
+      { stage: 2, name: '에스앤에스텍 · 파크시스템스', country: 'KR', themes: ['EUV'], role: 'EUV 블랭크마스크 소재 및 나노 회로를 측정하는 원자현미경(AFM) 글로벌 강자.' },
+      { stage: 2, name: 'SK실트론 · 신에츠 · SUMCO', country: 'KR/JP', themes: ['EUV'], role: '반도체의 도화지가 되는 초고순도 300mm 실리콘 웨이퍼 원판 제조.' },
+
+      // Stage 3: 파운드리 & 메모리 제조 (Foundry & IDM)
+      { stage: 3, name: 'TSMC', country: 'TW', themes: ['HBM', 'FOUNDRY', 'EUV', 'OSAT'], role: '세계 1위 파운드리(위탁생산). 엔비디아·애플 칩 생산 및 CoWoS 패키징 주도.' },
+      { stage: 3, name: 'SK하이닉스', country: 'KR', themes: ['HBM', 'NEXT'], role: 'MR-MUF 패키징 기술을 앞세워 AI 서버용 HBM3E·HBM4 시장을 선도하는 메모리 강자.' },
+      { stage: 3, name: '삼성전자 (DS부문)', country: 'KR', themes: ['HBM', 'FOUNDRY', 'EUV', 'NEXT'], role: '메모리(DRAM·NAND·HBM), 시스템LSI(설계), GAA 파운드리를 모두 보유한 종합반도체(IDM) 기업.' },
+      { stage: 3, name: 'Micron (마이크론)', country: 'US', themes: ['HBM'], role: '미국 유일의 첨단 D램·HBM 메모리 제조사.' },
+
+      // Stage 4: 첨단 패키징 · 테스트 · 차세대 기판
+      { stage: 4, name: '한미반도체', country: 'KR', themes: ['HBM', 'OSAT'], role: 'D램을 수직으로 정밀하게 쌓아 열압착하는 HBM 필수 장비 TC 본더 글로벌 선두.' },
+      { stage: 4, name: '리노공업 · ISC', country: 'KR', themes: ['HBM', 'OSAT', 'NEXT'], role: '완성된 AI 칩과 모바일 AP의 불량을 검사하는 초정밀 테스트 핀(리노핀) 및 실리콘 러버 소켓.' },
+      { stage: 4, name: '이오테크닉스 · 피에스케이홀딩스', country: 'KR', themes: ['HBM', 'OSAT'], role: '반도체 레이저 커팅·어닐링 장비 및 후공정 리플로우·디스컴 장비 공급.' },
+      { stage: 4, name: 'SKC(앱솔릭스) · 삼성전기 · 필옵틱스', country: 'KR', themes: ['NEXT', 'OSAT'], role: '플라스틱 대신 유리를 써서 휘어짐과 발열을 잡는 차세대 AI 반도체 유리기판 생태계.' },
+      { stage: 4, name: '하나마이크론 · 두산테스나 · ASE', country: 'KR/TW', themes: ['OSAT'], role: '웨이퍼 테스트 및 칩 패키징을 전문으로 대행하는 후공정 외주(OSAT) 기업.' }
+    ];
+
+    const STAGE_TITLES = {
+      1: '① 칩 설계 · IP (Fabless)',
+      2: '② 전공정 장비 · 핵심 소재',
+      3: '③ 웨이퍼 제조 (Foundry·IDM)',
+      4: '④ 첨단 패키징 · 테스트'
+    };
+
+    const THEME_DESC = {
+      ALL: '💡 <strong>전체 반도체 공급망 보기</strong>: 설계부터 장비·소재, 제조, 패키징까지 반도체 4단계 분업 구조입니다.',
+      HBM: '🔥 <strong>AI 칩 & HBM 밸류체인</strong>: 엔비디아 GPU 옆에 SK하이닉스·삼성의 HBM을 붙이고 TSMC CoWoS와 한미반도체 본더로 연결하는 현재 가장 돈이 몰리는 핵심 라인입니다.',
+      EUV: '⚡ <strong>EUV 초미세 노광 & 전공정</strong>: 2나노·3나노 회로를 그리는 ASML 노광기와 증착·식각·감광액 소부장 생태계입니다.',
+      FOUNDRY: '🏭 <strong>팹리스 & 파운드리 생태계</strong>: 공장 없이 설계만 하는 빅테크(애플·엔비디아)와 이를 대신 생산하는 TSMC·삼성 파운드리·디자인하우스 연결망입니다.',
+      NEXT: '🚀 <strong>차세대 게임체인저 (유리기판 · NPU · CXL)</strong>: 플라스틱 기판을 대체할 유리기판과 저전력 추론용 국산 NPU 팹리스 생태계입니다.',
+      OSAT: '📦 <strong>후공정 패키징 & 불량 테스트</strong>: 칩을 수직 적층하고 미세 탐침 소켓으로 전기적 양품을 선별하는 고수익 알짜 후공정 영역입니다.'
+    };
+
+    let currentTheme = 'ALL';
+    const gridEl = document.getElementById('vc-grid');
+    const searchEl = document.getElementById('vc-search');
+    const summaryEl = document.getElementById('vc-theme-summary');
+
+    function renderVC() {
+      const q = searchEl.value.trim().toLowerCase();
+      summaryEl.innerHTML = THEME_DESC[currentTheme];
+
+      const filtered = VC_DATA.filter((item) => {
+        const matchTheme = currentTheme === 'ALL' || item.themes.includes(currentTheme);
+        const matchQuery = !q ||
+          item.name.toLowerCase().includes(q) ||
+          item.role.toLowerCase().includes(q) ||
+          (q === '한국' && item.country === 'KR') ||
+          item.country.toLowerCase().includes(q);
+        return matchTheme && matchQuery;
+      });
+
+      gridEl.innerHTML = [1, 2, 3, 4].map((st) => {
+        const list = filtered.filter((x) => x.stage === st);
+        const cards = list.length
+          ? list.map((c) => `
+              <div class="company-card">
+                <div class="c-head">
+                  <span>${c.name}</span>
+                  <span class="country-tag ${c.country === 'KR' ? 'kr' : ''}">${c.country}</span>
+                </div>
+                <p>${c.role}</p>
+              </div>
+            `).join('')
+          : `<p class="muted" style="font-size:0.8rem;">조건에 맞는 항목이 없습니다.</p>`;
+
+        return `
+          <div class="vc-stage">
+            <h4><span>${STAGE_TITLES[st]}</span><span class="mono-val">${list.length}</span></h4>
+            ${cards}
+          </div>
+        `;
+      }).join('');
+    }
+
+    document.querySelectorAll('#vc-theme-bar .chip-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#vc-theme-bar .chip-btn').forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        currentTheme = btn.dataset.theme;
+        renderVC();
+      });
+    });
+
+    searchEl.addEventListener('input', renderVC);
+    renderVC();
+  </script>
+</body>
+</html>

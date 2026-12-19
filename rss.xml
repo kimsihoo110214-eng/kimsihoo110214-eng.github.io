@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0">
+  <channel>
+    <title>SemiLab | 반도체 공정 · AI 불량 검출 · 미니 CPU 연구소</title>
+    <link>https://kimsihoo110214-eng.github.io/</link>
+    <description>반도체 8대 공정 수율 시뮬레이터, AI 웨이퍼 불량 패턴 검출기, 0과 1 미니 CPU(4-bit ALU) 및 Verilog 하드웨어 설계 체험 플랫폼</description>
+    <language>ko</language>
+    <pubDate>Sat, 19 Dec 2026 19:45:00 +0900</pubDate>
+    <item>
+      <title>SemiLab 반도체 8대 공정 시뮬레이터 &amp; AI 웨이퍼 불량 검출기 &amp; 4-bit 미니 CPU</title>
+      <link>https://kimsihoo110214-eng.github.io/</link>
+      <description>웨이퍼 제조부터 EUV 노광, 식각, HBM 패키징까지 8대 공정 수율 시뮬레이션과 PCA 기반 AI 웨이퍼 불량 진단, 전가산기 4비트 ALU 및 실시간 Verilog 코드를 브라우저에서 직접 실험해 보세요.</description>
+      <guid>https://kimsihoo110214-eng.github.io/#main</guid>
+      <pubDate>Sat, 19 Dec 2026 19:45:00 +0900</pubDate>
+    </item>
+  </channel>
+</rss>

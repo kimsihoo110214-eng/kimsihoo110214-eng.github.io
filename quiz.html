@@ -3,17 +3,19 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>반도체 상식·면접 티어 테스트 (12문제 실력 진단) | SemiLab</title>
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 rx=%2222%22 fill=%22%230b1329%22/><text x=%2250%22 y=%2268%22 font-size=%2262%22 text-anchor=%22middle%22 fill=%22%2322d3ee%22>◈</text></svg>" />
+  <title>반도체 핵심 역량 진단 (12문항 테스트) | SemiLab</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 rx=%2220%22 fill=%22%232563eb%22/><rect x=%2226%22 y=%2226%22 width=%2248%22 height=%2248%22 rx=%226%22 fill=%22none%22 stroke=%22%23ffffff%22 stroke-width=%228%22/><rect x=%2240%22 y=%2240%22 width=%2220%22 height=%2220%22 fill=%22%23ffffff%22/></svg>" />
+  <script>try{if(localStorage.getItem('semilab_theme')==='dark')document.documentElement.classList.add('dark');}catch(_){}</script>
+
   <meta name="google-site-verification" content="Ur_g23JDniR6DGO3N0t6eEWRQArmHTQAu9gILkPvXSY" />
   <meta name="naver-site-verification" content="cd387622ad7636a2475b2f17da3a3381791ca767" />
-  <meta name="description" content="HBM, EUV 노광, 파운드리·팹리스, DRAM·NAND, 논리 게이트까지 12문제로 알아보는 나의 반도체 상식·취업 면접 티어 테스트! 결과를 친구들과 공유해 보세요." />
-  <meta name="keywords" content="반도체 퀴즈, 반도체 상식 테스트, 반도체 면접 질문, HBM 퀴즈, 파운드리 팹리스 퀴즈, 공대 상식 테스트, SemiLab" />
+  <meta name="description" content="소자 물리, DRAM·NAND 메모리, HBM, EUV 노광, 파운드리·팹리스, 디지털 논리회로까지 12문항으로 점검하는 반도체 핵심 역량 진단 테스트" />
+  <meta name="keywords" content="반도체 퀴즈, 반도체 상식 테스트, 반도체 면접 기초, HBM, 파운드리 팹리스, 공정 엔지니어 기초, SemiLab" />
   <meta name="robots" content="index, follow" />
   <link rel="canonical" href="https://kimsihoo110214-eng.github.io/quiz.html" />
   <meta property="og:type" content="website" />
-  <meta property="og:title" content="🏆 나의 반도체 티어는? 반도체 상식·면접 12문제 티어 테스트 | SemiLab" />
-  <meta property="og:description" content="브론즈부터 챌린저(젠슨 황 스카우트 등급)까지! 3분 만에 내 반도체 지식을 테스트하고 친구에게 도전장을 보내보세요." />
+  <meta property="og:title" content="반도체 핵심 역량 진단 (12문항) | SemiLab" />
+  <meta property="og:description" content="소자 · 공정 · 회로 · 산업 구조를 다루는 12문항 실력 점검 및 해설" />
   <meta property="og:url" content="https://kimsihoo110214-eng.github.io/quiz.html" />
   <link rel="stylesheet" href="style.css" />
 </head>
@@ -21,153 +23,156 @@
   <header class="topbar">
     <div class="topbar-inner">
       <a href="index.html" class="brand">
-        <span class="chip-icon">◈</span>
+        <span class="brand-mark">SL</span>
         <div>
-          <h1>SemiLab <span class="badge">Portal 2.0</span></h1>
-          <p>반도체 시뮬레이터 · 밸류체인 지도 · 공학 계산기 · 백과사전</p>
+          <span class="brand-name">SemiLab</span>
+          <span class="brand-sub">반도체 공정 · 회로 · 산업 데이터랩</span>
         </div>
       </a>
-      <nav class="portal-nav" aria-label="메인 메뉴">
-        <a href="index.html" class="nav-link">🧪 3대 시뮬레이터</a>
-        <a href="valuechain.html" class="nav-link">🗺️ 밸류체인 지도</a>
-        <a href="tools.html" class="nav-link">🧮 진리표·공학 계산기</a>
-        <a href="quiz.html" class="nav-link active">🎮 티어 테스트</a>
-        <a href="guide.html" class="nav-link">📘 초간단 백과사전</a>
-      </nav>
+      <div class="nav-wrap">
+        <nav class="portal-nav" aria-label="주요 메뉴">
+          <a href="index.html" class="nav-link">시뮬레이터</a>
+          <a href="valuechain.html" class="nav-link">밸류체인</a>
+          <a href="tools.html" class="nav-link">공학 계산기</a>
+          <a href="quiz.html" class="nav-link active">실력 진단</a>
+          <a href="guide.html" class="nav-link">개념 가이드</a>
+        </nav>
+        <button id="theme-toggle" class="theme-toggle" type="button">다크 모드</button>
+      </div>
     </div>
   </header>
 
-  <main class="container" style="max-width:780px;">
+  <main class="container" style="max-width:740px;">
     <div class="panel-header">
       <div>
-        <span class="tag tag-purple">TIER CHALLENGE · 기초 상식부터 AI 반도체·면접 필수 개념까지</span>
-        <h2>반도체 상식 · 면접 서바이벌 티어 테스트</h2>
-        <p>총 12문제로 측정하는 나의 반도체 내공! 문제를 풀 때마다 핵심 해설이 제공되며, 마지막에 <strong>공식 티어 성적표</strong>를 친구에게 공유할 수 있습니다.</p>
+        <span class="section-kicker">COMPETENCY ASSESSMENT</span>
+        <h2>반도체 핵심 역량 진단</h2>
+        <p>소자 원리, 8대 제조 공정, 메모리·논리회로, 글로벌 분업 생태계를 다루는 12문항입니다. 문항마다 상세 해설이 함께 제공됩니다.</p>
       </div>
     </div>
 
     <div class="card" id="quiz-box">
       <div class="card-title-row">
-        <span id="q-progress" class="step-pill">문제 1 / 12</span>
-        <span id="q-score" class="mono-val">현재 점수: 0점 | 🔥 0연속 정답</span>
+        <span id="q-progress" class="pill pill-primary">문항 1 / 12</span>
+        <span id="q-score" class="mono-val">정답 0 / 12</span>
       </div>
 
-      <div class="f-track" style="margin-bottom:20px;height:10px;">
+      <div class="f-track" style="margin-bottom:20px;height:6px;">
         <div id="q-bar" class="f-fill" style="width:8%;"></div>
       </div>
 
-      <h3 id="q-title" style="font-size:1.22rem;margin-bottom:18px;line-height:1.5;"></h3>
+      <h3 id="q-title" style="font-size:1.14rem;margin-bottom:18px;line-height:1.55;"></h3>
 
       <div id="q-options"></div>
 
-      <div id="q-explain" class="info-callout hidden" style="margin-bottom:16px;"></div>
+      <div id="q-explain" class="note-box hidden" style="margin-bottom:16px;"></div>
 
-      <button id="q-next-btn" class="btn btn-primary full-btn hidden">다음 문제로 →</button>
+      <button id="q-next-btn" class="btn btn-primary full-btn hidden" type="button">다음 문항 →</button>
     </div>
 
-    <!-- 결과 화면 -->
-    <div class="card hidden" id="quiz-result" style="text-align:center;padding:32px 22px;">
-      <span class="tag tag-cyan">🏆 반도체 티어 판정 완료</span>
-      <h2 id="res-tier" style="font-size:1.75rem;margin:12px 0 8px;"></h2>
-      <p id="res-score" class="mono-val" style="font-size:1.15rem;margin-bottom:12px;"></p>
-      <p id="res-desc" class="muted" style="max-width:540px;margin:0 auto 22px;font-size:0.95rem;"></p>
+    <div class="card hidden" id="quiz-result" style="text-align:center;padding:34px 24px;">
+      <span class="section-kicker">ASSESSMENT RESULT</span>
+      <h2 id="res-tier" style="font-size:1.55rem;margin:8px 0;"></h2>
+      <p id="res-score" class="mono-val" style="font-size:1.05rem;margin-bottom:12px;"></p>
+      <p id="res-desc" class="muted" style="max-width:520px;margin:0 auto 24px;font-size:0.92rem;"></p>
 
-      <div class="btn-row" style="justify-content:center;">
-        <button id="res-share-btn" class="btn btn-amber">🔗 내 티어 성적표 복사해서 친구한테 도전장 보내기</button>
-        <button id="res-retry-btn" class="btn btn-primary">🔄 다시 도전하기</button>
-        <a href="guide.html" class="btn btn-secondary">📘 틀린 개념 백과사전에서 3분 복습</a>
+      <div class="btn-row" style="justify-content:center;margin-bottom:0;">
+        <button id="res-share-btn" class="btn btn-primary" type="button">결과 링크 복사하기</button>
+        <button id="res-retry-btn" class="btn btn-secondary" type="button">다시 응시하기</button>
+        <a href="guide.html" class="btn btn-ghost">핵심 개념 가이드 보기</a>
       </div>
     </div>
   </main>
 
   <footer class="site-footer">
-    <p><strong>SemiLab Portal 2.0</strong> · 직접 만지며 배우는 반도체 공정 · AI · 칩 설계 오픈 연구소</p>
-    <p style="margin-top:6px;">
-      <a href="index.html">3대 시뮬레이터</a> ·
-      <a href="valuechain.html">반도체 밸류체인 지도</a> ·
-      <a href="tools.html">진리표·Verilog 계산기</a> ·
-      <a href="quiz.html">반도체 티어 테스트</a> ·
-      <a href="guide.html">초간단 반도체 백과사전</a>
-    </p>
+    <p><strong>SemiLab</strong> · 반도체 공정 · 회로 · 산업 오픈 데이터랩</p>
+    <div class="footer-links">
+      <a href="index.html">시뮬레이터</a>
+      <a href="valuechain.html">밸류체인</a>
+      <a href="tools.html">공학 계산기</a>
+      <a href="quiz.html">실력 진단</a>
+      <a href="guide.html">개념 가이드</a>
+    </div>
   </footer>
 
+  <script src="app.js"></script>
   <script>
     const QUESTIONS = [
       {
-        q: '1. 반도체의 주원료로, 모래(규사)에서 추출해 둥근 원판(웨이퍼)을 만드는 원소는?',
+        q: '01. 반도체의 주원료로, 규사에서 추출·정제하여 단결정 웨이퍼 기판을 만드는 원소는?',
         opts: ['구리 (Cu)', '실리콘 / 규소 (Si)', '리튬 (Li)', '알루미늄 (Al)'],
         ans: 1,
-        exp: '정답은 실리콘(규소, Si)입니다! 지구 지각에서 산소 다음으로 흔한 원소로, 정제하여 단결정 웨이퍼를 만듭니다.'
+        exp: '실리콘(규소, Si)은 지각에서 산소 다음으로 풍부한 원소로, 고순도로 정제해 단결정 잉곳과 웨이퍼를 제작합니다.'
       },
       {
-        q: '2. 컴퓨터 전원을 꺼도 사진과 파일이 지워지지 않고 영구 저장되는 비휘발성 메모리 반도체는?',
-        opts: ['DRAM (디램)', 'SRAM (에스램)', 'NAND 플래시 (낸드)', 'CPU 레지스터'],
+        q: '02. 전원이 차단되어도 저장된 데이터가 유지되는 비휘발성(Non-volatile) 메모리 반도체는?',
+        opts: ['DRAM', 'SRAM', 'NAND 플래시', 'CPU 레지스터'],
         ans: 2,
-        exp: 'DRAM은 작업 중 데이터를 빠르게 처리하지만 전원이 꺼지면 사라지고(휘발성), 스마트폰 저장공간이나 SSD에 쓰이는 NAND 플래시는 전원이 꺼져도 데이터가 남습니다.'
+        exp: 'DRAM과 SRAM은 전원이 꺼지면 데이터가 소멸하는 휘발성 메모리이며, SSD와 스마트폰 저장장치에 쓰이는 NAND 플래시는 비휘발성 메모리입니다.'
       },
       {
-        q: '3. 공장(Fab) 없이 반도체의 두뇌 회로 "설계"만 전문으로 하는 기업(예: 엔비디아, 애플, 퀄컴)을 부르는 말은?',
-        opts: ['파운드리 (Foundry)', '팹리스 (Fabless)', 'OSAT (패키징 외주)', '소부장'],
+        q: '03. 생산 라인(Fab)을 직접 보유하지 않고 반도체 아키텍처와 회로 설계만을 전문으로 수행하는 기업 형태는?',
+        opts: ['파운드리 (Foundry)', '팹리스 (Fabless)', '후공정 외주 (OSAT)', '종합반도체기업 (IDM)'],
         ans: 1,
-        exp: '공장(Fab)이 없다(Less)는 뜻의 팹리스(Fabless)입니다! 반대로 설계도를 받아 대신 생산해 주는 TSMC 같은 회사는 파운드리(Foundry)라고 부릅니다.'
+        exp: '설계 전문 기업을 팹리스(Fabless), 위탁 생산 전문 기업을 파운드리(Foundry), 설계와 생산을 모두 수행하는 기업을 IDM이라 합니다.'
       },
       {
-        q: '4. AI 시대에 엔비디아 GPU 옆에 붙어 데이터를 초고속으로 주고받기 위해 D램 여러 개를 아파트처럼 수직으로 쌓아 구멍(TSV)으로 연결한 메모리는?',
-        opts: ['HBM (고대역폭 메모리)', 'HDD (하드디스크)', 'USB 메모리', 'VGA 카드'],
+        q: '04. 복수의 DRAM 다이를 수직 적층하고 실리콘 관통 전극(TSV)으로 연결해 데이터 전송 대역폭을 극대화한 메모리는?',
+        opts: ['HBM (High Bandwidth Memory)', 'HDD', 'EEPROM', 'NOR 플래시'],
         ans: 0,
-        exp: 'HBM(High Bandwidth Memory)은 D램을 수직 적층해 데이터 통로(대역폭)를 획기적으로 넓힌 AI 서버 필수 메모리입니다.'
+        exp: 'HBM은 수직 적층과 TSV 미세 전극 기술을 통해 입출력 통로(I/O)를 대폭 확장한 고대역폭 메모리입니다.'
       },
       {
-        q: '5. 반도체 8대 공정 중 회로 도면이 그려진 마스크에 빛을 쏘아 웨이퍼 위 감광액에 나노 회로를 찍어내는 사진 인화 원리의 공정은?',
-        opts: ['패키징 공정', '이온주입 공정', '포토(노광) 공정', 'EDS 테스트'],
+        q: '05. 반도체 8대 공정 중 마스크의 회로 패턴에 빛을 조사하여 웨이퍼 위 감광액(PR)에 미세 회로를 전사하는 공정은?',
+        opts: ['패키징 공정', '이온주입 공정', '포토(노광) 공정', '금속배선 공정'],
         ans: 2,
-        exp: '포토 공정(Photolithography, 노광)입니다! 초미세 공정에서는 극자외선(EUV) 빛을 사용합니다.'
+        exp: '포토 공정(Photolithography)은 빛을 이용해 마스크의 회로 도면을 웨이퍼 표면에 축소 투영하는 핵심 전공정입니다.'
       },
       {
-        q: '6. 1대에 3,000억~5,000억 원이 넘는 초미세 EUV(극자외선) 노광장비를 전 세계에서 유일하게 100% 독점 생산하는 네덜란드 기업은?',
-        opts: ['ASML', 'TSMC', '인텔 (Intel)', 'ARM'],
+        q: '06. 13.5nm 파장의 극자외선(EUV) 노광 장비를 전 세계에서 유일하게 독점 공급하는 기업은?',
+        opts: ['ASML', 'TSMC', 'Applied Materials', 'ARM'],
         ans: 0,
-        exp: '네덜란드의 ASML이 EUV 노광장비를 전 세계 독점 공급하고 있어 "슈퍼 을(乙)"이라고도 불립니다.'
+        exp: '네덜란드의 ASML은 7나노 이하 초미세 공정에 필수적인 EUV 리소그래피 장비를 독점 생산하고 있습니다.'
       },
       {
-        q: '7. 웨이퍼 1장에 설계된 전체 칩 개수 중에서 불량 없이 정상 작동하는 양품 칩의 비율(%)을 뜻하는 반도체 핵심 지표는?',
-        opts: ['클럭 (Clock)', '수율 (Yield)', '대역폭 (Bandwidth)', '해상도'],
+        q: '07. 웨이퍼 1장 내 전체 설계 칩(Gross Die) 대비 전기적 검사를 통과한 정상 양품 칩(Good Die)의 비율을 뜻하는 지표는?',
+        opts: ['클럭 주파수 (Clock)', '수율 (Yield)', '대역폭 (Bandwidth)', '전력효율'],
         ans: 1,
-        exp: '수율(Yield)은 반도체 공장의 수익성을 결정짓는 생명줄입니다! 수율이 60%에서 90%로 오르면 같은 비용으로 팔 수 있는 칩이 1.5배로 늘어납니다.'
+        exp: '수율(Yield)은 제조 공정의 완성도와 칩 1개당 생산 원가를 결정하는 핵심 지표입니다.'
       },
       {
-        q: '8. 디지털 논리 게이트 중 두 입력이 서로 다를 때만(0과 1, 또는 1과 0) 1을 출력하여 CPU의 이진수 덧셈기(가산기)를 만드는 핵심 게이트는?',
-        opts: ['AND 게이트', 'OR 게이트', 'NOT 게이트', 'XOR 게이트'],
+        q: '08. 두 입력 비트가 서로 다를 때만 1을 출력하여 이진수 반가산기·전가산기의 합(Sum) 연산을 구성하는 논리 게이트는?',
+        opts: ['AND', 'OR', 'NOT', 'XOR'],
         ans: 3,
-        exp: '배타적 논리합인 XOR 게이트는 0+1=1, 1+0=1, 1+1=0(자리올림 발생)을 정확히 표현해 반가산기·전가산기의 핵심이 됩니다.'
+        exp: '배타적 논리합(XOR) 게이트는 0⊕1=1, 1⊕0=1, 1⊕1=0 특성을 가져 디지털 덧셈 회로의 기본 연산 소자로 사용됩니다.'
       },
       {
-        q: '9. 순수한 실리콘 결정에 인(P)이나 붕소(B) 같은 미량의 불순물을 일부러 섞어 전기가 잘 통하는 N형·P형 반도체 성질을 만드는 과정은?',
-        opts: ['도핑 / 이온주입 (Doping)', '다이싱 (절단)', '솔더링', '언패킹'],
+        q: '09. 진성(순수) 실리콘 결정에 인(P)이나 붕소(B) 같은 불순물을 미량 주입해 전자 또는 정공 농도를 조절하는 공정은?',
+        opts: ['도핑 / 이온주입 (Doping)', '다이싱 (Dicing)', '와이어 본딩', '베이크 (Bake)'],
         ans: 0,
-        exp: '불순물을 미세하게 주입해 자유전자나 정공(양공)을 늘려주는 도핑(이온주입) 덕분에 반도체가 스위치 역할을 할 수 있습니다.'
+        exp: '도핑(이온주입)을 통해 N형 및 P형 반도체 영역을 형성함으로써 트랜지스터의 스위칭 특성을 구현합니다.'
       },
       {
-        q: '10. 3나노·2나노 이하 초미세 공정에서 누설 전류를 막기 위해 전류가 흐르는 채널의 4면을 게이트가 사방으로 완전히 감싸는 차세대 트랜지스터 구조는?',
-        opts: ['진공관', 'GAA (Gate-All-Around)', '다이오드', '브라운관'],
+        q: '10. 3나노 이하 선단 공정에서 단채널 효과와 누설 전류를 줄이기 위해 전류 채널의 4면을 게이트가 모두 감싸는 트랜지스터 구조는?',
+        opts: ['평면형 MOSFET', 'GAA (Gate-All-Around)', '진공관', '제너 다이오드'],
         ans: 1,
-        exp: '기존 FinFET(3면 접촉)의 한계를 넘어 4면을 모두 감싸 전류 제어력을 극대화한 GAA(게이트올어라운드) 기술입니다.'
+        exp: 'GAA(나노시트) 구조는 3면 접촉 방식인 FinFET 대비 게이트의 전류 제어력을 높여 저전력·고성능 구현에 유리합니다.'
       },
       {
-        q: '11. 실제 엔비디아나 삼성전자의 칩 설계 엔지니어들이 수십억 개의 논리회로를 그림 대신 텍스트 코드로 설계할 때 쓰는 하드웨어 기술 언어(HDL)는?',
-        opts: ['HTML', 'Verilog (베릴로그)', 'CSS', '엑셀 매크로'],
+        q: '11. 디지털 논리회로와 프로세서 아키텍처를 텍스트 코드로 설계하고 검증할 때 사용하는 표준 하드웨어 기술 언어(HDL)는?',
+        opts: ['HTML', 'Verilog HDL', 'CSS', 'SQL'],
         ans: 1,
-        exp: '반도체 디지털 회로는 Verilog(또는 SystemVerilog, VHDL)라는 하드웨어 설계 언어로 코딩하여 합성합니다!'
+        exp: '시스템 반도체 디지털 설계에서는 Verilog(SystemVerilog) 또는 VHDL을 사용해 RTL 회로를 작성하고 논리 합성을 수행합니다.'
       },
       {
-        q: '12. 차세대 AI 반도체 패키징에서 기존 플라스틱 유기기판 대신 열에 의해 휘어지지 않고 초미세 배선이 가능해 주목받는 차세대 기판 소재는?',
-        opts: ['나무 기판', '종이 기판', '유리기판 (Glass Substrate)', '고무 기판'],
-        ans: 2,
-        exp: '초대형 AI 칩의 발열과 휨(Warpage) 현상을 해결할 차세대 게임체인저로 반도체 유리기판이 활발히 개발되고 있습니다!'
+        q: '12. 대면적 멀티칩 패키징에서 기존 플라스틱 유기기판의 열 휨(Warpage) 현상을 개선하고 미세 배선 집적도를 높이는 차세대 기판 소재는?',
+        opts: ['종이 페놀 기판', '반도체 유리기판 (Glass Substrate)', '목재 기판', '고무 기판'],
+        ans: 1,
+        exp: '유리기판은 표면 평탄도와 열적 안정성이 뛰어나 초미세 패키징 인터포저를 대체할 차세대 기판 기술로 개발되고 있습니다.'
       }
     ];
 
-    let idx = 0, score = 0, streak = 0;
+    let idx = 0, score = 0;
     const progEl = document.getElementById('q-progress');
     const scoreEl = document.getElementById('q-score');
     const barEl = document.getElementById('q-bar');
@@ -178,18 +183,18 @@
     const quizBox = document.getElementById('quiz-box');
     const resBox = document.getElementById('quiz-result');
 
-    function getTier(s) {
-      if (s === 12) return { name: '👑 챌린저 : 젠슨 황이 탐내는 반도체 천재', desc: '12문제 만점!! 공정·소자·회로·산업 생태계까지 완벽하게 꿰뚫고 있습니다. 반도체 계약학과나 칩 아키텍트에 꼭 도전하세요!' };
-      if (s >= 10) return { name: '💎 다이아몬드 : 삼성·SK하이닉스 프리패스급', desc: '상위 5% 수준의 탄탄한 반도체 내공입니다! 현업 뉴스나 기술 리포트도 거뜬히 이해할 실력이네요.' };
-      if (s >= 7) return { name: '🥇 골드 : 촉망받는 반도체 공학 우등생', desc: '핵심 기초가 아주 잘 잡혀 있습니다! 틀린 몇 문제만 백과사전 탭에서 복습하면 바로 다이아 등급입니다.' };
-      if (s >= 4) return { name: '🥈 실버 : 클린룸 입문 유망주', desc: '반도체와 친해지는 단계군요! SemiLab의 8대 공정 시뮬레이터와 백과사전을 한 바퀴 돌고 오면 점수가 2배로 뜁니다.' };
-      return { name: '🌱 브론즈 : 오늘부터 반도체 첫걸음!', desc: '원래 처음엔 다 어렵습니다! 초간단 백과사전 탭에서 3분만 읽고 다시 도전해 보세요!' };
+    function getLevel(s) {
+      if (s === 12) return { name: 'Level 5 · 수석 아키텍트 수준 (만점)', desc: '소자 물리부터 선단 공정, RTL 회로 설계, 공급망 구조까지 완벽하게 이해하고 있습니다.' };
+      if (s >= 10) return { name: 'Level 4 · 선임 엔지니어 수준', desc: '반도체 공학 및 산업 전반의 핵심 개념이 매우 탄탄하게 정립되어 있습니다.' };
+      if (s >= 7) return { name: 'Level 3 · 전공 기초 확립 단계', desc: '주요 공정과 메모리·시스템 반도체 개념을 잘 파악하고 있습니다. 오답 문항만 가이드에서 보완해 보세요.' };
+      if (s >= 4) return { name: 'Level 2 · 입문 심화 단계', desc: '기본 용어에 익숙해지는 단계입니다. 8대 공정 시뮬레이터와 개념 가이드를 함께 살펴보시길 권장합니다.' };
+      return { name: 'Level 1 · 반도체 기초 입문', desc: '핵심 개념 가이드 12선을 순서대로 읽고 다시 응시하면 이해도가 빠르게 향상됩니다.' };
     }
 
     function loadQ() {
       const item = QUESTIONS[idx];
-      progEl.textContent = `문제 ${idx + 1} / ${QUESTIONS.length}`;
-      scoreEl.textContent = `맞힌 개수: ${score}개 | 🔥 ${streak}연속 정답`;
+      progEl.textContent = `문항 ${idx + 1} / ${QUESTIONS.length}`;
+      scoreEl.textContent = `정답 ${score} / ${QUESTIONS.length}`;
       barEl.style.width = `${Math.round(((idx + 1) / QUESTIONS.length) * 100)}%`;
       titleEl.textContent = item.q;
       expEl.classList.add('hidden');
@@ -198,6 +203,7 @@
       optsEl.innerHTML = '';
       item.opts.forEach((txt, i) => {
         const btn = document.createElement('button');
+        btn.type = 'button';
         btn.className = 'quiz-opt';
         btn.textContent = `${i + 1}. ${txt}`;
         btn.addEventListener('click', () => selectAns(i, btn));
@@ -212,19 +218,17 @@
 
       if (choice === item.ans) {
         score++;
-        streak++;
         clickedBtn.classList.add('correct');
-        expEl.innerHTML = `✅ <strong>정답입니다!</strong> ${item.exp}`;
+        expEl.innerHTML = `<strong>정답입니다.</strong> ${item.exp}`;
       } else {
-        streak = 0;
         clickedBtn.classList.add('wrong');
         allBtns[item.ans].classList.add('correct');
-        expEl.innerHTML = `❌ <strong>아쉽네요!</strong> ${item.exp}`;
+        expEl.innerHTML = `<strong>오답입니다.</strong> ${item.exp}`;
       }
 
-      scoreEl.textContent = `맞힌 개수: ${score}개 | 🔥 ${streak}연속 정답`;
+      scoreEl.textContent = `정답 ${score} / ${QUESTIONS.length}`;
       expEl.classList.remove('hidden');
-      nextBtn.textContent = idx === QUESTIONS.length - 1 ? '🏆 내 최종 티어 확인하기' : '다음 문제로 →';
+      nextBtn.textContent = idx === QUESTIONS.length - 1 ? '진단 결과 확인' : '다음 문항 →';
       nextBtn.classList.remove('hidden');
     }
 
@@ -235,15 +239,15 @@
       } else {
         quizBox.classList.add('hidden');
         resBox.classList.remove('hidden');
-        const tier = getTier(score);
-        document.getElementById('res-tier').textContent = tier.name;
-        document.getElementById('res-score').textContent = `최종 성적: 12문제 중 ${score}문제 정답 (정답률 ${Math.round((score / 12) * 100)}%)`;
-        document.getElementById('res-desc').textContent = tier.desc;
+        const lv = getLevel(score);
+        document.getElementById('res-tier').textContent = lv.name;
+        document.getElementById('res-score').textContent = `12문항 중 ${score}문항 정답 (정답률 ${Math.round((score / 12) * 100)}%)`;
+        document.getElementById('res-desc').textContent = lv.desc;
       }
     });
 
     document.getElementById('res-retry-btn').addEventListener('click', () => {
-      idx = 0; score = 0; streak = 0;
+      idx = 0; score = 0;
       resBox.classList.add('hidden');
       quizBox.classList.remove('hidden');
       loadQ();
@@ -251,27 +255,12 @@
 
     const shareBtn = document.getElementById('res-share-btn');
     shareBtn.addEventListener('click', () => {
-      const tier = getTier(score);
-      const text = `[SemiLab 반도체 상식·면접 티어 테스트]\n내 점수: 12문제 중 ${score}점!\n판정 티어: ${tier.name}\n너는 몇 등급 나오는지 3분 만에 테스트해 봐 👉 https://kimsihoo110214-eng.github.io/quiz.html`;
-      const done = () => {
-        shareBtn.textContent = '✅ 복사 완료! 카톡이나 친구에게 붙여넣기(Ctrl+V) 하세요!';
-        setTimeout(() => { shareBtn.textContent = '🔗 내 티어 성적표 복사해서 친구한테 도전장 보내기'; }, 3000);
-      };
-      if (navigator.clipboard && window.isSecureContext) {
-        navigator.clipboard.writeText(text).then(done).catch(() => {
-          const ta = document.createElement('textarea');
-          ta.value = text; ta.style.position = 'fixed'; ta.style.left = '-9999px';
-          document.body.appendChild(ta); ta.select();
-          try { document.execCommand('copy'); done(); } catch (_) {}
-          document.body.removeChild(ta);
-        });
-      } else {
-        const ta = document.createElement('textarea');
-        ta.value = text; ta.style.position = 'fixed'; ta.style.left = '-9999px';
-        document.body.appendChild(ta); ta.select();
-        try { document.execCommand('copy'); done(); } catch (_) {}
-        document.body.removeChild(ta);
-      }
+      const lv = getLevel(score);
+      const text = `[SemiLab 반도체 핵심 역량 진단]\n점수: 12문항 중 ${score}문항 정답\n결과: ${lv.name}\n진단 바로가기: https://kimsihoo110214-eng.github.io/quiz.html`;
+      copyTextSafe(text, () => {
+        shareBtn.textContent = '클립보드에 복사되었습니다';
+        setTimeout(() => { shareBtn.textContent = '결과 링크 복사하기'; }, 2500);
+      });
     });
 
     loadQ();

@@ -1,26 +1,26 @@
-# ◈ SemiLab Portal 2.0 (반도체 & AI 통합 오픈 포털)
+# SemiLab — 반도체 공정 · 회로 · 산업 데이터랩
 
-🔗 **공식 웹사이트**: https://kimsihoo110214-eng.github.io/
+공식 웹사이트: https://kimsihoo110214-eng.github.io/
 
-반도체 8대 공정 시뮬레이션, AI 웨이퍼 불량 패턴 검출, 4비트 미니 CPU 설계부터 글로벌·한국 반도체 밸류체인 지도, 진리표→Verilog 자동 생성 공학 계산기, 티어 테스트 및 백과사전을 아우르는 인터랙티브 반도체 포털입니다.
+반도체 8대 제조 공정 수율 시뮬레이션, EDS 웨이퍼 빈 맵(Bin Map) 공간 패턴 분석, 디지털 논리회로(4-bit ALU) 및 Verilog HDL 설계, 글로벌·국내 반도체 밸류체인 디렉터리, 공학 계산기 및 개념 가이드를 제공하는 오픈 웹 플랫폼입니다.
 
-## 🌐 포털 5대 서비스 구성
+## 서비스 구성
 
-1. **[메인 3대 시뮬레이터 (`index.html`)](https://kimsihoo110214-eng.github.io/)**
-   - 8대 공정 공장장(Fab CEO) 수율 챌린지 (돌발 클린룸 변수, 최고 수율 기록 저장, 연봉 티어 인증서 & 공유)
-   - PCA 공간 특징 추출 기반 AI 웨이퍼 불량 패턴 검출기
-   - 0과 1 논리 게이트 및 전가산기 기반 4-bit ALU + 실시간 Verilog HDL
+1. **시뮬레이터 (`index.html`)**
+   - 8대 공정 수율 시뮬레이터 (장비 파라미터 제어, 공정 단면 시각화, 누적 수율 리포트)
+   - EDS 웨이퍼 빈 맵 불량 패턴 분석기 (중심·외곽 밀집도, 주성분 선형성 PCA, 인접 군집도 기반 원인 공정 진단)
+   - 논리 게이트 및 전가산기 기반 4-bit ALU + 실시간 Verilog HDL 코드 연동
 
-2. **[반도체 밸류체인 생태계 지도 (`valuechain.html`)](https://kimsihoo110214-eng.github.io/valuechain.html)**
-   - AI 칩 & HBM, EUV 전공정, 팹리스·파운드리, 유리기판·NPU, 첨단 패키징·테스트 4단계 공급망 인터랙티브 탐색
+2. **밸류체인 디렉터리 (`valuechain.html`)**
+   - 설계(팹리스·IP) → 전공정 장비·소재 → 제조(파운드리·IDM) → 패키징·테스트 4단계 공급망 탐색
 
-3. **[진리표·이진수·웨이퍼 공학 계산기 (`tools.html`)](https://kimsihoo110214-eng.github.io/tools.html)**
-   - 클릭형 진리표(Truth Table) → 부울 논리식(SOP) 및 합성 가능한 Verilog HDL 코드 자동 생성기
+3. **공학 계산기 (`tools.html`)**
+   - 진리표(Truth Table) → 부울 논리식(SOP) 및 Verilog HDL 모듈 자동 변환기
    - 8비트 2진수 · 10진수 · 16진수 · 2의 보수 양방향 변환기
-   - 300mm 웨이퍼 칩 생산 개수(DPW) 및 양품 칩 단가 계산기
+   - 웨이퍼 당 칩 개수(DPW) 및 양품 다이 제조원가 계산기
 
-4. **[반도체 상식·면접 티어 테스트 (`quiz.html`)](https://kimsihoo110214-eng.github.io/quiz.html)**
-   - 12문제 즉시 해설 서바이벌 퀴즈 및 카톡 도전장 공유 기능
+4. **핵심 역량 진단 (`quiz.html`)**
+   - 소자, 공정, 회로, 산업 구조를 다루는 12문항 진단 테스트 및 해설
 
-5. **[초간단 반도체 백과사전 12선 (`guide.html`)](https://kimsihoo110214-eng.github.io/guide.html)**
-   - 도핑, 트랜지스터, DRAM/NAND, HBM, 파운드리, EUV, 2나노 GAA, 수율, 유리기판 핵심 가이드
+5. **핵심 개념 가이드 (`guide.html`)**
+   - 도핑, MOSFET, DRAM/NAND, HBM, 파운드리, EUV, GAA, 수율, 유리기판 등 12개 핵심 주제 정리

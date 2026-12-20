@@ -87,9 +87,10 @@ function getFundTier(totalKrw) {
 }
 
 function initSemiconductorInvestGame() {
-  const CW = 520, CH = 225;
+  const CW = 560, CH = 215;
   const chartCanvas = document.getElementById('inv-price-canvas');
   const cCtx = setupHiDPICanvas(chartCanvas, CW, CH);
+  const invCoachMsgEl = document.getElementById('inv-coach-msg');
 
   // DOM 참조
   const sfTotalEl = document.getElementById('inv-sf-total');
@@ -571,22 +572,14 @@ function initSemiconductorInvestGame() {
       const chg = getActiveChangePct(s);
       const cls = chg > 0 ? 'up' : (chg < 0 ? 'down' : 'flat');
       const held = getHeldQty(s.symbol);
-      const series = mode === 'LIVE' ? s.baseSpark : s.simHistory;
 
       return `
-        <button type="button" class="watch-card ${s.symbol === selectedSym ? 'active' : ''}" data-watch-sym="${s.symbol}">
-          <div style="display:flex;justify-content:space-between;align-items:center;gap:4px;">
-            <strong style="font-size:0.88rem;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${escInvHtml(s.name)}</strong>
-            <span class="pill" style="font-size:0.68rem;padding:2px 6px;flex-shrink:0;">${held > 0 ? `보유 ${held}주` : s.market}</span>
+        <button type="button" class="compact-stock-btn ${s.symbol === selectedSym ? 'active' : ''}" data-watch-sym="${s.symbol}">
+          <div style="min-width:0;">
+            <strong style="display:block;font-size:0.81rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${escInvHtml(s.name)}${held > 0 ? ` · ${held}주` : ''}</strong>
+            <span style="font-size:0.75rem;color:var(--text-sub);">${fmtNative(pNative, s.currency)}</span>
           </div>
-          <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;">
-            <span style="font-size:0.72rem;color:var(--text-muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${escInvHtml(s.sector)}</span>
-            ${buildMiniSpark(series, cls)}
-          </div>
-          <div class="ticker-price-row">
-            <span class="ticker-price" style="font-size:0.88rem;">${fmtNative(pNative, s.currency)}</span>
-            <span class="ticker-chg ${cls}">${chg > 0 ? '+' : ''}${chg.toFixed(2)}%</span>
-          </div>
+          <span class="ticker-chg ${cls}" style="font-size:0.74rem;flex-shrink:0;">${chg > 0 ? '+' : ''}${chg.toFixed(1)}%</span>
         </button>
       `;
     }).join('');
@@ -753,11 +746,31 @@ function initSemiconductorInvestGame() {
     ordTotalEl.style.color = orderSide === 'BUY' ? 'var(--primary)' : 'var(--danger)';
 
     submitOrderBtn.textContent = orderSide === 'BUY'
-      ? `${st.name} ${qty.toLocaleString()}주 현물 매수`
-      : `${st.name} ${qty.toLocaleString()}주 현물 매도`;
+      ? `${st.name} ${qty.toLocaleString()}주 사기 (매수)`
+      : `${st.name} ${qty.toLocaleString()}주 팔기 (매도)`;
     submitOrderBtn.style.background = orderSide === 'BUY' ? 'var(--primary)' : 'var(--danger)';
     submitOrderBtn.style.borderColor = submitOrderBtn.style.background;
     submitOrderBtn.disabled = orderSide === 'BUY' ? (qty > maxBuy || maxAllowed <= 0) : (qty > maxSell || maxAllowed <= 0);
+
+    // 초보자 눈높이 실시간 종목 코치 메시지
+    if (invCoachMsgEl) {
+      if (hold && hold.qty > 0) {
+        const curVal = unitKrw * hold.qty;
+        const costVal = hold.avgCostKrw * hold.qty;
+        const diff = curVal - costVal;
+        if (diff >= 0) {
+          invCoachMsgEl.textContent = `현재 [${st.name}] ${hold.qty}주 보유 중! 차트 파란 점선(내 평단가)보다 주가가 높아서 지금 팔면 +${fmtKrw(diff)} 이익이에요.`;
+        } else {
+          invCoachMsgEl.textContent = `현재 [${st.name}] ${hold.qty}주 보유 중! 내 평단가보다 ${fmtKrw(Math.abs(diff))} 낮아요. 기다리거나 쌀 때 추가 매수해 평단가를 낮출 수 있어요.`;
+        }
+      } else if (Object.keys(portfolio.holdings).length === 0) {
+        invCoachMsgEl.textContent = mode === 'LIVE'
+          ? '통장에 5,000만 원이 있어요! 왼쪽에서 회사를 고르고 오른쪽 [25%] → [사기]를 눌러보세요. 주말·밤엔 맨 위 [속보 게임]을 켜면 주가가 실시간으로 움직입니다!'
+          : '속보 게임 가동 중! 화면에 뜨는 반도체 뉴스 호재를 보고 수혜 종목을 재빠르게 사서 수익을 내보세요.';
+      } else {
+        invCoachMsgEl.textContent = `[${st.name}]은(는) ${st.sector} 대표 기업이에요. ${st.currency === 'USD' ? '미국 주식이라 달러 환율이 오르면 원화 보너스 수익도 함께 생깁니다!' : '국내 상장 종목이라 환전 없이 원화로 바로 거래됩니다.'}`;
+      }
+    }
   }
 
   function renderHoldingsAndSticky() {
@@ -779,9 +792,9 @@ function initSemiconductorInvestGame() {
     const usdPct = Math.max(0, (usdEval / totalKrw) * 100);
 
     allocLabelsEl.innerHTML = `
-      <span>원화 현금 ${cashPct.toFixed(1)}%</span>
-      <span style="color:var(--primary);font-weight:700;">국내 반도체 ${krxPct.toFixed(1)}%</span>
-      <span style="color:var(--success);font-weight:700;">미국 반도체(달러) ${usdPct.toFixed(1)}%</span>
+      <span>현금 ${cashPct.toFixed(0)}%</span>
+      <span style="color:var(--primary);font-weight:700;">국내 ${krxPct.toFixed(0)}%</span>
+      <span style="color:var(--success);font-weight:700;">미국 ${usdPct.toFixed(0)}%</span>
     `;
     allocBarEl.innerHTML = `
       <div style="width:${cashPct}%;background:var(--border-strong);"></div>
@@ -793,7 +806,7 @@ function initSemiconductorInvestGame() {
     posCountEl.textContent = `보유 ${heldSyms.length}종목`;
 
     if (!heldSyms.length) {
-      holdingsBodyEl.innerHTML = `<tr><td colspan="6" style="padding:18px;color:var(--text-muted);">보유 중인 반도체 주식이 없습니다. 상단 종목을 골라 포트폴리오를 구성해 보세요.</td></tr>`;
+      holdingsBodyEl.innerHTML = `<tr><td colspan="5" style="padding:14px;color:var(--text-muted);">아직 산 주식이 없어요. 위에서 첫 종목을 매수해 보세요!</td></tr>`;
     } else {
       holdingsBodyEl.innerHTML = heldSyms.map((sym) => {
         const h = portfolio.holdings[sym];
@@ -806,16 +819,15 @@ function initSemiconductorInvestGame() {
         return `
           <tr>
             <td style="text-align:left;">
-              <button type="button" class="btn btn-ghost" data-jump-sym="${st.symbol}" style="padding:2px 6px;font-size:0.8rem;font-weight:700;">${escInvHtml(st.name)}</button>
+              <button type="button" class="btn btn-ghost" data-jump-sym="${st.symbol}" style="padding:2px 5px;font-size:0.77rem;font-weight:700;">${escInvHtml(st.name)}</button>
             </td>
-            <td>${h.qty.toLocaleString()}주</td>
-            <td>${fmtNative(h.avgNative, st.currency)}</td>
+            <td>${h.qty.toLocaleString()}</td>
             <td><strong>${fmtKrw(evalKrw)}</strong></td>
-            <td style="font-weight:700;color:${rPct >= 0 ? 'var(--success)' : 'var(--danger)'};">${rPct >= 0 ? '+' : ''}${rPct.toFixed(2)}%</td>
+            <td style="font-weight:700;color:${rPct >= 0 ? 'var(--success)' : 'var(--danger)'};">${rPct >= 0 ? '+' : ''}${rPct.toFixed(1)}%</td>
             <td>
-              <div style="display:inline-flex;gap:4px;">
-                <button type="button" class="chip-btn" data-quick-half="${st.symbol}" style="padding:3px 7px;font-size:0.72rem;">50%</button>
-                <button type="button" class="chip-btn chip-clear" data-quick-all="${st.symbol}" style="padding:3px 7px;font-size:0.72rem;">전량</button>
+              <div style="display:inline-flex;gap:3px;">
+                <button type="button" class="chip-btn" data-quick-half="${st.symbol}" style="padding:2px 6px;font-size:0.7rem;">절반</button>
+                <button type="button" class="chip-btn chip-clear" data-quick-all="${st.symbol}" style="padding:2px 6px;font-size:0.7rem;">전량</button>
               </div>
             </td>
           </tr>
@@ -903,6 +915,17 @@ function initSemiconductorInvestGame() {
   modeGameBtn.addEventListener('click', () => setMode('GAME'));
   syncBtn.addEventListener('click', () => syncRealMarketQuotes(true));
   nextCatalystBtn.addEventListener('click', triggerIndustryCatalyst);
+
+  document.querySelectorAll('[data-invpane]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('[data-invpane]').forEach((b) => b.classList.remove('active'));
+      btn.classList.add('active');
+      const target = btn.dataset.invpane;
+      ['inv-pane-hold', 'inv-pane-rank', 'inv-pane-log'].forEach((pid) => {
+        document.getElementById(pid).classList.toggle('hidden', pid !== target);
+      });
+    });
+  });
 
   document.querySelectorAll('#inv-market-filter .chip-btn').forEach((btn) => {
     btn.addEventListener('click', () => {

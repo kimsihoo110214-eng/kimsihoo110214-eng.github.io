@@ -7,6 +7,7 @@ const redrawHooks = [];
 document.addEventListener('DOMContentLoaded', () => {
   initTopbarObserver();
   initMobileBottomNav();
+  initGlobalHelpSystem();
   initThemeToggle();
   initTabs();
   if (document.getElementById('fab-canvas')) initFabSimulator();
@@ -66,6 +67,190 @@ function initTopbarObserver() {
   } else {
     window.addEventListener('resize', sync);
   }
+}
+
+// ============================================================================
+// 전 페이지 공통 '쉬운 도움말 · 비유 용어사전(?)' 슬라이드 패널 & 인라인 툴팁
+// ============================================================================
+const PAGE_EASY_GUIDES = {
+  'index.html': {
+    title: '홈 · 실시간 시황 & 3대 시뮬레이터',
+    summary: '오늘 실제 반도체 주가·뉴스·1분 퀴즈를 한눈에 보고, 아래에서 반도체 공정과 논리회로를 직접 만져보는 메인 화면입니다.',
+    steps: [
+      '① 상단 전광판에서 오늘 반도체 주가와 환율을 확인하고, 1분 챌린지 3문제를 풀어보세요.',
+      '② 게임을 하고 싶다면 [파운드리 타이쿤]이나 [반도체 실전 모의투자] 카드를 누르세요.',
+      '③ 화면 아래 슬라이더와 버튼을 움직여 반도체 8대 공정 수율과 이진수 덧셈기를 직접 조작해 보세요.'
+    ]
+  },
+  'tycoon.html': {
+    title: '파운드리 타이쿤 (반도체 공장 경영 게임)',
+    summary: '둥근 실리콘 원판을 사서 4단계 기계로 칩을 만들어 팔고, 세계 1위 반도체 공장으로 키우는 경영 게임입니다.',
+    steps: [
+      '① 화면 위 [실시간 운영 코치]가 알려주는 추천 버튼을 따라 누르면 절대 파산하지 않아요!',
+      '② 원판 시세가 쌀 때 [+원판 구매]로 재고를 채우고, 기계 컨디션이 떨어지면 [장비 정비]를 누르세요.',
+      '③ 돈이 모이면 좌측에서 [식각 정밀 제어(수율)]와 [변전소(전력)]를 올린 뒤 우측 [수주 계약]으로 큰 보너스를 받으세요!'
+    ]
+  },
+  'invest.html': {
+    title: '반도체 실전 모의투자 리그 (5,000만 원)',
+    summary: '실제 삼성전자·SK하이닉스·엔비디아·TSMC 주가와 원/달러 환율을 그대로 반영해 가상 5,000만 원을 굴리는 주식 게임입니다.',
+    steps: [
+      '① 왼쪽 위 12개 종목 버튼 중 사고 싶은 회사를 클릭하면 바로 아래에 14일 실제 차트가 뜹니다.',
+      '② 오른쪽 주문창에서 [25%] 또는 [50%] 버튼을 누르고 [매수]를 누르면 내 지갑에 주식이 들어옵니다.',
+      '③ 장이 닫힌 주말·밤에는 맨 위 [속보 게임] 버튼을 켜보세요! 2초마다 업황 뉴스가 터지며 주가가 실시간으로 움직입니다.'
+    ]
+  },
+  'market.html': {
+    title: '반도체 시가총액 히트맵 & 12대 기업 분석',
+    summary: '어떤 반도체 회사가 덩치가 크고 장사 마진(영업이익률)이 높은지 색깔 네모 지도와 그래프로 비교하는 곳입니다.',
+    steps: [
+      '① 맨 위 컬러 네모(히트맵)에서 칸이 클수록 회사 몸값이 크고, 초록색일수록 주가가 오른 회사입니다.',
+      '② 궁금한 회사 타일을 클릭하면 아래 1:1 기업 비교표가 자동으로 바뀝니다.',
+      '③ 아래 슬라이더를 움직여 메모리 가격이 오를 때 어느 회사 이익이 제일 크게 뛰는지 실험해 보세요.'
+    ]
+  },
+  'circuit.html': {
+    title: '단계별 논리회로 조립 퍼즐 (NAND → 전가산기)',
+    summary: '0과 1 전기 신호가 흐르는 기본 스위치(게이트)들을 선으로 연결해 컴퓨터 두뇌(덧셈기)를 직접 조립하는 퍼즐입니다.',
+    steps: [
+      '① 각 게이트 카드에서 [소자 종류]와 [입력 단자 1, 2]를 골라 전선을 연결하세요.',
+      '② 막히면 언제든 [설계 힌트 보기]나 [예시 정답 배선 채우기] 버튼을 눌러 원리를 먼저 확인해도 됩니다!',
+      '③ [전체 진리표 검증 실행]을 눌러 모든 줄이 초록색 [일치]가 뜨면 스테이지 클리어!'
+    ]
+  },
+  'chips.html': {
+    title: '나노미터 현미경 줌 & 실제 칩 크기 비교',
+    summary: '머리카락보다 수만 배 작은 2나노와 실리콘 원자의 크기를 체감하고, 실제 출시된 유명 칩들의 진짜 넓이를 손톱과 비교합니다.',
+    steps: [
+      '① 위쪽 슬라이더를 오른쪽으로 쭉 밀면 머리카락 → 바이러스 → 2나노 → 실리콘 원자까지 현미경처럼 확대됩니다.',
+      '② 아래쪽에서 Apple M4, RTX 4090, HBM3E 카드를 클릭해 내 검지 손톱(132mm²)보다 큰지 작은지 1:1로 비교해 보세요.'
+    ]
+  },
+  'tools.html': {
+    title: '디지털 회로 · 웨이퍼 공학 계산기',
+    summary: '복잡한 진리표 코드 변환, 이진수 음수(2의 보수) 계산, 웨이퍼 한 판당 칩 생산 개수를 자동으로 계산해 주는 도구입니다.',
+    steps: [
+      '① 1번 도구에서 출력(Y) 칸의 0을 클릭해 1로 바꾸면 논리식과 하드웨어 코드(Verilog)가 자동 완성됩니다.',
+      '② 3번 도구에서 칩 가로·세로 크기를 바꾸면 둥근 웨이퍼 한 판에서 정상 칩이 몇 개 나오는지 바로 그려줍니다.'
+    ]
+  }
+};
+
+const EASY_GLOSSARY = [
+  { term: '웨이퍼 (Wafer)', easy: '반도체 칩 수백 개를 한꺼번에 찍어내는 둥근 실리콘 원판이에요. 피자를 만들기 전의 둥근 도우 판이라고 생각하면 쉬워요!' },
+  { term: '수율 (Yield)', easy: '붕어빵 100개를 구웠을 때 터지지 않고 완벽하게 잘 구워진 정상 제품 비율(%)이에요. 수율이 높을수록 불량 손해가 줄고 돈을 많이 법니다.' },
+  { term: '나노 (nm · 나노미터)', easy: '10억 분의 1미터예요. 사람 머리카락 두께가 약 80,000나노니까, 2나노 회로는 머리카락을 4만 가닥으로 쪼갠 것만큼 가는 선이에요.' },
+  { term: '노광 (Photolithography · EUV)', easy: '빛을 쏘아서 실리콘 원판 위에 아주 미세한 회로 설계도를 사진 인화하듯 찍어내는 핵심 공정이에요. EUV는 7나노 이하에서 쓰는 초미세 빛입니다.' },
+  { term: '식각 (Etching) & 증착', easy: '증착은 웨이퍼 위에 얇은 막을 겹겹이 바르는 것이고, 식각은 회로 모양대로 필요 없는 부분을 조각칼처럼 깎아내는 과정이에요.' },
+  { term: '팹리스 vs 파운드리 vs IDM', easy: '팹리스(엔비디아·애플)는 칩 설계도만 그리는 건축가, 파운드리(TSMC)는 설계도를 받아 공장에서 대신 만들어주는 시공사, IDM(삼성 메모리·SK하이닉스)은 설계와 공장을 둘 다 하는 회사예요.' },
+  { term: '소부장 (소재 · 부품 · 장비)', easy: '반도체 공장이 돌아가게 해주는 특수 약품(소재), 정밀 검사 바늘(부품), 노광기·본더 기계(장비)를 만드는 알짜 기술 기업들이에요.' },
+  { term: 'DRAM vs 낸드플래시 (NAND)', easy: 'DRAM은 책상 위처럼 작업 속도가 엄청 빠르지만 전원을 끄면 내용이 지워지고, 낸드플래시는 책장(SSD·스마트폰 용량)처럼 전원을 꺼도 사진·파일이 그대로 저장돼요.' },
+  { term: 'HBM & TSV (고대역폭 메모리)', easy: 'HBM은 D램 여러 장을 아파트처럼 위로 높게 쌓고, 칩 한가운데에 수천 개의 수직 고속 엘리베이터 구멍(TSV)을 뚫어 데이터를 한 번에 왕창 주고받는 초고속 메모리예요.' },
+  { term: 'FinFET vs GAA (트랜지스터)', easy: '전기를 켜고 끄는 나노 수도꼭지예요. 너무 작아져서 물(전기)이 새자, 통로 3면을 감싼 게 FinFET이고 위·아래·양옆 4면을 전부 꽉 감싸 누설을 막은 최신 기술이 GAA예요.' },
+  { term: '칩렛 (Chiplet) & 레티클 한계', easy: '노광기가 한 번에 찍을 수 있는 최대 크기(858mm²)를 레티클 한계라고 해요. 큰 칩을 통째로 만들면 불량이 잘 나서 레고 블록처럼 작은 칩(칩렛)으로 나눠 만든 뒤 합칩니다.' },
+  { term: '예수금 (모의투자)', easy: '주식을 사기 위해 내 계좌에 넣어둔 ‘아직 안 쓰고 남아 있는 현금’이에요. 주식을 사면 예수금이 줄고, 팔면 다시 예수금으로 들어와요.' },
+  { term: '평단가 (평균 매수가)', easy: '내가 산 주식의 ‘1주당 평균 본전 가격’이에요. 차트의 파란 점선(내 평단가)보다 현재 주가가 위에 있으면 수익(+) 상태입니다!' },
+  { term: '환차손익 (미국 주식 환율 효과)', easy: '미국 주식은 달러로 사기 때문에, 주가가 그대로여도 원/달러 환율이 오르면(예: 1,340원→1,380원) 나중에 원화로 바꿀 때 보너스 수익이 생기는 효과예요.' },
+  { term: '시가총액 (시총) & 히트맵', easy: '그 회사의 주식 전체를 합친 ‘회사 몸값’이에요. 시총 히트맵에서 네모 칸 면적이 넓을수록 세계적인 초대형 기업입니다.' },
+  { term: '영업이익률 (OPM) & CapEx', easy: '영업이익률은 100원어치 팔아 비용 빼고 남는 순수 장사 마진(%)이고, CapEx(설비투자)는 번 돈을 새 공장과 기계 사는 데 다시 쏟아붓는 비율이에요.' },
+  { term: 'NAND · XOR 게이트 & 전가산기(ALU)', easy: '0과 1 신호를 조합하는 논리 스위치예요. 이 스위치 몇 개만 선으로 잘 이으면 이진수 덧셈을 계산하는 컴퓨터 두뇌(전가산기·ALU)가 만들어집니다.' },
+  { term: 'Verilog (베릴로그 HDL)', easy: '손으로 전선을 납땜하는 대신, 코딩 글자로 반도체 회로를 설계할 때 전 세계 엔지니어들이 쓰는 하드웨어 설계 언어예요.' }
+];
+
+function initGlobalHelpSystem() {
+  const themeBtn = document.getElementById('theme-toggle');
+  if (!themeBtn || document.getElementById('global-help-btn')) return;
+
+  const helpBtn = document.createElement('button');
+  helpBtn.id = 'global-help-btn';
+  helpBtn.type = 'button';
+  helpBtn.className = 'help-trigger-btn';
+  helpBtn.textContent = '쉬운 도움말 ?';
+  themeBtn.parentNode.insertBefore(helpBtn, themeBtn);
+
+  const path = (window.location.pathname.split('/').pop() || 'index.html').toLowerCase();
+  const guide = PAGE_EASY_GUIDES[path] || {
+    title: '반도체 핵심 개념 & 심화 학습',
+    summary: '어려운 반도체 원리와 용어를 표와 요약을 통해 차근차근 이해할 수 있는 페이지입니다.',
+    steps: [
+      '① 맨 위 요약 카드의 핵심 숫자 4개만 먼저 가볍게 읽어보세요.',
+      '② 모르는 단어가 나오면 아래 용어 검색창에 단어를 쳐서 쉬운 비유 설명을 확인하세요!'
+    ]
+  };
+
+  const backdrop = document.createElement('div');
+  backdrop.id = 'global-help-backdrop';
+  backdrop.className = 'help-backdrop hidden';
+  backdrop.innerHTML = `
+    <aside class="help-drawer" role="dialog" aria-label="쉬운 도움말 및 용어사전">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+        <div>
+          <span class="section-kicker">중학생도 바로 이해하는 가이드</span>
+          <h3 style="font-size:1.1rem;margin:0;">쉬운 화면 설명 &amp; 비유 용어사전</h3>
+        </div>
+        <button id="global-help-close" type="button" class="btn btn-secondary" style="padding:6px 11px;font-size:0.8rem;">닫기</button>
+      </div>
+
+      <div class="control-box" style="padding:13px 14px;border-color:var(--primary-border);background:var(--primary-soft);">
+        <strong style="font-size:0.92rem;display:block;margin-bottom:5px;color:var(--primary);">현재 화면: ${guide.title}</strong>
+        <p style="font-size:0.83rem;color:var(--text);margin-bottom:8px;line-height:1.52;">${guide.summary}</p>
+        <div style="display:flex;flex-direction:column;gap:5px;font-size:0.8rem;color:var(--text-sub);">
+          ${guide.steps.map((st) => `<div>${st}</div>`).join('')}
+        </div>
+      </div>
+
+      <div>
+        <label for="global-glossary-search" style="font-size:0.83rem;font-weight:700;display:block;margin-bottom:6px;">모르는 반도체 · 주식 단어 검색</label>
+        <input id="global-glossary-search" type="text" class="text-input" placeholder="예: 수율, 노광, HBM, 평단가, 예수금, 환차손익, 파운드리..." style="padding:8px 11px;font-size:0.84rem;" />
+      </div>
+
+      <div id="global-glossary-list" class="glossary-list"></div>
+    </aside>
+  `;
+  document.body.appendChild(backdrop);
+
+  const searchIn = document.getElementById('global-glossary-search');
+  const listEl = document.getElementById('global-glossary-list');
+
+  function renderGlossary(q = '') {
+    const kw = q.trim().toLowerCase();
+    const matched = EASY_GLOSSARY.filter((g) => !kw || g.term.toLowerCase().includes(kw) || g.easy.toLowerCase().includes(kw));
+    if (!matched.length) {
+      listEl.innerHTML = `<div class="muted" style="padding:10px;">검색 결과가 없습니다. '수율', '평단가', 'HBM' 등으로 검색해 보세요.</div>`;
+      return;
+    }
+    listEl.innerHTML = matched.map((g) => `
+      <div class="glossary-item">
+        <strong>${g.term}</strong>
+        <p>${g.easy}</p>
+      </div>
+    `).join('');
+  }
+
+  window.openSemiHelp = (termQuery = '') => {
+    backdrop.classList.remove('hidden');
+    searchIn.value = termQuery;
+    renderGlossary(termQuery);
+    if (termQuery) searchIn.focus();
+  };
+
+  helpBtn.addEventListener('click', () => window.openSemiHelp(''));
+  document.getElementById('global-help-close').addEventListener('click', () => backdrop.classList.add('hidden'));
+  backdrop.addEventListener('click', (e) => {
+    if (e.target === backdrop) backdrop.classList.add('hidden');
+  });
+  searchIn.addEventListener('input', () => renderGlossary(searchIn.value));
+
+  // 페이지 내 [data-help-term] 배지 클릭 시 즉시 해당 용어 설명 오픈
+  document.addEventListener('click', (e) => {
+    const badge = e.target.closest('[data-help-term]');
+    if (badge) {
+      e.preventDefault();
+      window.openSemiHelp(badge.dataset.helpTerm || '');
+    }
+  });
+
+  renderGlossary('');
 }
 
 // 다크 모드 / 라이트 모드 전환 (전 페이지 공통)

@@ -249,6 +249,10 @@ function initFoundryTycoon() {
   const eventDescEl = document.getElementById('ty-event-desc');
   const eventActionBtn = document.getElementById('ty-event-action');
   const eventCloseBtn = document.getElementById('ty-event-close');
+  const coachBarEl = document.getElementById('ty-coach-bar');
+  const coachMsgEl = document.getElementById('ty-coach-msg');
+  const coachBtnEl = document.getElementById('ty-coach-btn');
+  let coachActionFn = null;
 
   const BAYS = [
     { idx: 0, step: '① 노광기', sub: '빛으로 회로 찍기', x: 98, w: 198 },
@@ -968,6 +972,69 @@ function initFoundryTycoon() {
     }
 
     renderRivals();
+    updateCoachBar(usedMW, maxMW, yPct, waferCost, repCost, space);
+  }
+
+  function updateCoachBar(usedMW, maxMW, yPct, waferCost, repCost, space) {
+    if (!coachBarEl || !coachMsgEl || !coachBtnEl) return;
+    coachBarEl.className = 'coach-bar';
+    coachActionFn = null;
+
+    const powerCost = getEquipCost('power');
+    const chamberCost = getEquipCost('chamber');
+
+    if (state.waferStock <= 2 && state.cash >= waferCost && space > 0) {
+      coachBarEl.className = 'coach-bar danger';
+      coachMsgEl.textContent = '원판 재고가 거의 바닥났어요! 원판이 0장이 되면 공장이 멈추니 지금 원판을 사주세요.';
+      coachBtnEl.textContent = '+원판 10매 바로 구매';
+      coachBtnEl.classList.remove('hidden');
+      coachActionFn = () => buyWafers(10);
+    } else if (usedMW > maxMW) {
+      coachBarEl.className = 'coach-bar danger';
+      coachMsgEl.textContent = `전력이 부족해요(${usedMW}/${maxMW}MW)! 기계 속도와 수율이 떨어지고 있으니 ② 변전소 설비를 올리세요.`;
+      if (state.equips.power < EQUIP_DEFS.power.maxLv && state.cash >= powerCost) {
+        coachBtnEl.textContent = `② 변전소 증설 (${formatMoney(powerCost)})`;
+        coachBtnEl.classList.remove('hidden');
+        coachActionFn = () => {
+          state.cash -= powerCost;
+          state.equips.power += 1;
+          addLog('코치 추천으로 변전소 전력 설비를 증설했습니다.');
+          saveState();
+          renderAllPanels();
+        };
+      } else {
+        coachBtnEl.classList.add('hidden');
+      }
+    } else if (state.condition < 84 && state.cash >= repCost) {
+      coachBarEl.className = 'coach-bar warn';
+      coachMsgEl.textContent = `기계 컨디션이 ${Math.round(state.condition)}%로 낡아서 불량이 늘고 있어요. 지금 정비를 눌러주세요!`;
+      coachBtnEl.textContent = `즉시 정비 (${formatMoney(repCost)})`;
+      coachBtnEl.classList.remove('hidden');
+      coachActionFn = () => repairEquipment(false);
+    } else if (state.marketMult <= 0.86 && space >= 5 && state.cash >= waferCost * 3) {
+      coachMsgEl.textContent = `찬스! 지금 실리콘 원판 가격이 평소보다 ${Math.round((1 - state.marketMult) * 100)}% 할인 중이에요. 쌀 때 미리 사두면 큰 이득!`;
+      coachBtnEl.textContent = '할인가로 창고 채우기';
+      coachBtnEl.classList.remove('hidden');
+      coachActionFn = () => buyWafers(9999);
+    } else if (yPct < 74 && state.equips.chamber < EQUIP_DEFS.chamber.maxLv && state.cash >= chamberCost) {
+      coachBarEl.className = 'coach-bar warn';
+      coachMsgEl.textContent = `현재 수율(${yPct.toFixed(1)}%)이 조금 낮아 불량 손실이 나요. ① 식각·증착 정밀 제어를 올려 수율을 높이세요!`;
+      coachBtnEl.textContent = `① 수율 설비 증설 (${formatMoney(chamberCost)})`;
+      coachBtnEl.classList.remove('hidden');
+      coachActionFn = () => {
+        state.cash -= chamberCost;
+        state.equips.chamber += 1;
+        addLog('코치 추천으로 식각·증착 수율 설비를 증설했습니다.');
+        saveState();
+        renderAllPanels();
+      };
+    } else if (!state.activeContract && yPct >= 73) {
+      coachMsgEl.textContent = '공장이 아주 잘 돌아가고 있어요! 오른쪽 [보너스 수주 계약]에서 계약 시작을 누르면 큰 보너스 돈을 받습니다.';
+      coachBtnEl.classList.add('hidden');
+    } else {
+      coachMsgEl.textContent = '순항 중! 돈이 모이면 왼쪽에서 설비를 올리거나 [② 새 나노 칩 연구]에서 더 비싼 칩에 도전해 보세요.';
+      coachBtnEl.classList.add('hidden');
+    }
   }
 
   function renderAllPanels() {
@@ -1035,6 +1102,22 @@ function initFoundryTycoon() {
     if (state.condition < 96 && BAYS.some((b) => lx >= b.x && lx <= b.x + b.w)) {
       repairEquipment(false);
     }
+  });
+
+  if (coachBtnEl) {
+    coachBtnEl.addEventListener('click', () => {
+      if (typeof coachActionFn === 'function') coachActionFn();
+    });
+  }
+
+  document.querySelectorAll('[data-tyright]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('[data-tyright]').forEach((b) => b.classList.remove('active'));
+      btn.classList.add('active');
+      const target = btn.dataset.tyright;
+      document.getElementById('ty-right-contract').classList.toggle('hidden', target !== 'ty-right-contract');
+      document.getElementById('ty-right-rank').classList.toggle('hidden', target !== 'ty-right-rank');
+    });
   });
 
   document.querySelectorAll('[data-tytab]').forEach((btn) => {

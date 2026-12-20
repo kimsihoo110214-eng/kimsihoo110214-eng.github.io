@@ -81,25 +81,36 @@
       </div>
     </div>
 
-    <div class="panel-header">
-      <div>
-        <span class="section-kicker">클린룸 전략 경영</span>
-        <h2>파운드리 타이쿤</h2>
-        <p>원판 시세가 저렴할 때 자재를 매입하고, <strong>전력·냉각 용량(MW)</strong>과 <strong>미세공정 수율 난이도</strong>를 관리해 불량 폐기(Scrap) 손실을 막으며 글로벌 점유율 1위 파운드리로 성장하세요. <span style="color:var(--text-muted);font-size:0.82rem;">(단축키: [B] 원판 10매 구매 · [R] 장비 정비 · [Space] 수동 투입)</span></p>
+    <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px;">
+      <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+        <h2 style="font-size:1.32rem;margin:0;">파운드리 타이쿤</h2>
+        <button type="button" class="tip-badge" data-help-term="웨이퍼">원판이란 ?</button>
+        <button type="button" class="tip-badge" data-help-term="수율">수율이란 ?</button>
+        <button type="button" class="tip-badge" data-help-term="파운드리">파운드리란 ?</button>
+        <span style="font-size:0.79rem;color:var(--text-muted);">단축키: [B] 원판 구매 · [R] 정비 · [Space] 수동 투입</span>
       </div>
       <div style="display:flex;align-items:center;gap:8px;">
         <span id="ty-save-status" class="pill">자동 저장됨</span>
-        <button id="ty-reset-btn" class="btn btn-ghost" style="padding:6px 12px;font-size:0.78rem;" type="button">새 게임 초기화</button>
+        <button id="ty-reset-btn" class="btn btn-ghost" style="padding:5px 10px;font-size:0.76rem;" type="button">초기화</button>
       </div>
     </div>
 
+    <!-- 초보자도 막히지 않는 실시간 운영 코치 바 -->
+    <div id="ty-coach-bar" class="coach-bar">
+      <div style="font-size:0.84rem;">
+        <strong style="color:var(--primary);margin-right:6px;">실시간 운영 코치:</strong>
+        <span id="ty-coach-msg">원판 재고를 유지하면서 좌측 설비를 올리고 우측 수주 계약으로 보너스를 챙기세요!</span>
+      </div>
+      <button id="ty-coach-btn" class="btn btn-primary hidden" style="padding:5px 12px;font-size:0.78rem;" type="button">바로 실행</button>
+    </div>
+
     <!-- 1:1 친구 라이벌 도전장 수신 배너 (?rival= 파라미터 감지 시 자동 활성화) -->
-    <div id="ty-rival-banner" class="card mb-20 hidden" style="border-color:var(--primary);background:var(--primary-soft);padding:14px 18px;">
+    <div id="ty-rival-banner" class="card mb-20 hidden" style="border-color:var(--primary);background:var(--primary-soft);padding:12px 16px;">
       <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;">
         <div>
           <span class="section-kicker">1:1 점유율 대결</span>
-          <strong id="ty-rival-title" style="display:block;font-size:0.96rem;color:var(--text);">라이벌 도전장 도착</strong>
-          <span id="ty-rival-status" style="font-size:0.83rem;color:var(--text-sub);"></span>
+          <strong id="ty-rival-title" style="display:block;font-size:0.94rem;color:var(--text);">라이벌 도전장 도착</strong>
+          <span id="ty-rival-status" style="font-size:0.82rem;color:var(--text-sub);"></span>
         </div>
         <span id="ty-rival-badge" class="pill pill-primary">추격 중</span>
       </div>
@@ -108,156 +119,138 @@
     <!-- 시장 변동 & 긴급 이슈 알림 배너 -->
     <div id="ty-event-banner" class="event-toast hidden">
       <div>
-        <strong id="ty-event-title" style="font-size:0.94rem;display:block;">시장 이슈 발생</strong>
-        <span id="ty-event-desc" style="font-size:0.82rem;color:var(--text-sub);"></span>
+        <strong id="ty-event-title" style="font-size:0.92rem;display:block;">시장 이슈 발생</strong>
+        <span id="ty-event-desc" style="font-size:0.81rem;color:var(--text-sub);"></span>
       </div>
       <div style="display:flex;gap:8px;align-items:center;">
-        <button id="ty-event-action" class="btn btn-primary" style="padding:7px 14px;font-size:0.82rem;" type="button">대응하기</button>
-        <button id="ty-event-close" class="btn btn-ghost" style="padding:7px 10px;font-size:0.78rem;" type="button">무시</button>
+        <button id="ty-event-action" class="btn btn-primary" style="padding:6px 13px;font-size:0.8rem;" type="button">대응하기</button>
+        <button id="ty-event-close" class="btn btn-ghost" style="padding:6px 10px;font-size:0.78rem;" type="button">무시</button>
       </div>
     </div>
 
-    <!-- 실시간 클린룸 일러스트 캔버스 -->
-    <section class="card mb-20">
-      <div class="tycoon-toolbar">
-        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
-          <h3>클린룸 공정 라인</h3>
+    <!-- 상단: 클린룸 공정 캔버스 + 핵심 원판 시세/손익 요약 한줄 통합 -->
+    <section class="card" style="padding:14px 16px;margin-bottom:14px;">
+      <div class="tycoon-toolbar" style="margin-bottom:8px;">
+        <div style="display:flex;align-items:center;gap:7px;flex-wrap:wrap;">
+          <h3 style="font-size:1rem;">클린룸 가동 현황</h3>
           <span id="ty-node-pill" class="pill pill-primary">130 nm · 가전 MCU</span>
           <span id="ty-line-info" class="pill">레일 1 / 6줄</span>
-          <span id="ty-overload-pill" class="pill hidden" style="background:var(--danger-soft);color:var(--danger);border-color:var(--danger);">전력 과부하! 속도·수율 저하 중</span>
-          <span id="ty-nowafer-pill" class="pill hidden" style="background:var(--warning-soft);color:var(--warning);border-color:var(--warning);">원판 재고 부족! 원판을 구매하세요</span>
+          <span id="ty-overload-pill" class="pill hidden" style="background:var(--danger-soft);color:var(--danger);border-color:var(--danger);">전력 부족! ② 변전소를 올리세요</span>
+          <span id="ty-nowafer-pill" class="pill hidden" style="background:var(--warning-soft);color:var(--warning);border-color:var(--warning);">원판 바닥! 원판을 사주세요</span>
         </div>
-        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
-          <button id="ty-manual-btn" class="btn btn-primary" style="padding:7px 13px;font-size:0.81rem;" type="button">+ 수동 원판 1매 추가 투입 (Space)</button>
+        <div style="display:flex;align-items:center;gap:7px;flex-wrap:wrap;">
+          <button id="ty-manual-btn" class="btn btn-primary" style="padding:6px 12px;font-size:0.79rem;" type="button">+ 수동 원판 1매 투입 (Space)</button>
           <button id="ty-turbo-btn" class="turbo-btn" type="button" disabled>오버클럭 충전 (0%)</button>
         </div>
       </div>
 
       <canvas id="tycoon-canvas" width="1040" height="325"></canvas>
 
-      <div class="legend-strip">
-        <strong style="color:var(--text);">공정 흐름:</strong>
-        <span><i class="legend-dot" style="background:#94a3b8;"></i>원판 재고 소비</span>
+      <div class="legend-strip" style="margin-top:8px;padding-top:8px;border-top:1px solid var(--border);font-size:0.77rem;">
+        <strong style="color:var(--text);">쉬운 흐름:</strong>
+        <span><i class="legend-dot" style="background:#94a3b8;"></i>원판 넣기</span>
         <span>→</span>
-        <span><i class="legend-dot" style="background:#3b82f6;"></i>① 노광(회로 찍기)</span>
+        <span><i class="legend-dot" style="background:#3b82f6;"></i>① 노광(밑그림)</span>
         <span>→</span>
-        <span><i class="legend-dot" style="background:#a855f7;"></i>② 식각·증착</span>
+        <span><i class="legend-dot" style="background:#a855f7;"></i>② 식각(깎기)</span>
         <span>→</span>
-        <span><i class="legend-dot" style="background:#f59e0b;"></i>③ 구리 배선</span>
+        <span><i class="legend-dot" style="background:#f59e0b;"></i>③ 구리선 연결</span>
         <span>→</span>
-        <span><i class="legend-dot" style="background:#10b981;"></i>④ 검사 통과 시 매출 (불량 시 폐기 손실!)</span>
+        <span><i class="legend-dot" style="background:#10b981;"></i>④ 합격 시 돈 획득! (불량은 $0)</span>
       </div>
     </section>
 
-    <!-- 전략 관리 3대 패널: ① 실리콘 원판 시세 조달 | ② 전력·유지비·수율 분석 | ③ 글로벌 파운드리 점유율 경쟁 -->
-    <section class="supply-grid">
-      <!-- 1. 실리콘 원판 조달 시장 -->
-      <div class="card" style="padding:18px;">
-        <div class="card-title-row" style="margin-bottom:8px;">
-          <h3>실리콘 원판 조달 시장</h3>
-          <span id="ty-market-trend" class="pill">평시 시세</span>
-        </div>
-        <p style="font-size:0.81rem;color:var(--text-sub);margin-bottom:10px;">
-          원판 시세가 수시로 변동합니다. <strong>저점일 때 창고를 가득 채워 두면</strong> 제조 마진이 크게 높아집니다.
-        </p>
-        <div class="control-box" style="padding:12px;margin-bottom:10px;">
-          <div style="display:flex;justify-content:space-between;font-size:0.83rem;margin-bottom:4px;">
-            <span>현재 원판 1매 시세</span>
-            <strong id="ty-wafer-cost" class="mono-val">$140 / 매</strong>
+    <!-- 하단 원스크린 조종석: 좌측 [원판 구매/정비 + 설비/신공정 업그레이드] | 우측 [수주 계약 / 점유율 랭킹 / 도감·로그 탭] -->
+    <div class="cockpit-2col">
+      <!-- 좌측: 공장 키우기 통합 보드 -->
+      <div class="card" style="padding:16px;">
+        <div class="quick-supply-strip">
+          <div class="control-box" style="padding:10px 12px;margin:0;">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:5px;">
+              <strong style="font-size:0.83rem;">원판 시세 조달</strong>
+              <span id="ty-market-trend" class="pill" style="font-size:0.7rem;padding:2px 7px;">평시 시세</span>
+            </div>
+            <div style="display:flex;justify-content:space-between;font-size:0.79rem;color:var(--text-sub);margin-bottom:7px;">
+              <span>1매 <strong id="ty-wafer-cost" style="color:var(--text);">$110</strong></span>
+              <span>창고 <strong id="ty-stock-detail" style="color:var(--text);">15 / 30매</strong></span>
+            </div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:5px;">
+              <button id="ty-buy-5" class="btn btn-secondary" style="padding:6px;font-size:0.77rem;" type="button">+5매</button>
+              <button id="ty-buy-max" class="btn btn-primary" style="padding:6px;font-size:0.77rem;" type="button">창고 가득</button>
+            </div>
+            <button id="ty-emergency-grant" class="btn btn-ghost hidden" style="width:100%;margin-top:6px;padding:6px;font-size:0.75rem;color:var(--warning);border-color:var(--warning);" type="button">비상 자금 + 원판 5매 무료 지원</button>
           </div>
-          <div style="display:flex;justify-content:space-between;font-size:0.83rem;">
-            <span>보관 창고 재고</span>
-            <strong id="ty-stock-detail">15 / 30 매</strong>
-          </div>
-        </div>
-        <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;">
-          <button id="ty-buy-5" class="btn btn-secondary" style="padding:8px;font-size:0.8rem;" type="button">+5매 매입</button>
-          <button id="ty-buy-max" class="btn btn-primary" style="padding:8px;font-size:0.8rem;" type="button">창고 최대 매입</button>
-        </div>
-        <button id="ty-emergency-grant" class="btn btn-ghost hidden" style="width:100%;margin-top:8px;padding:7px;font-size:0.78rem;color:var(--warning);border-color:var(--warning);" type="button">비상 운영 자금 + 원판 5매 긴급 수혈 받기</button>
-      </div>
 
-      <!-- 2. 공장 손익 & 전력·수율 상세 -->
-      <div class="card" style="padding:18px;">
-        <div class="card-title-row" style="margin-bottom:8px;">
-          <h3>공장 손익 · 전력 · 수율</h3>
-          <span id="ty-cond-pill" class="pill">장비 컨디션 100%</span>
-        </div>
-        <div class="control-box" style="padding:12px;margin-bottom:10px;font-size:0.82rem;display:flex;flex-direction:column;gap:5px;">
-          <div style="display:flex;justify-content:space-between;">
-            <span style="color:var(--text-sub);">양품 1장 판매가 (명성 포함)</span>
-            <strong id="ty-stat-price" class="mono-val">$500</strong>
-          </div>
-          <div style="display:flex;justify-content:space-between;">
-            <span style="color:var(--text-sub);">공정 난이도 차감 후 실제 수율</span>
-            <strong id="ty-stat-yield" style="color:var(--success);">80.0%</strong>
-          </div>
-          <div style="display:flex;justify-content:space-between;">
-            <span style="color:var(--text-sub);">클린룸 시간당 고정 유지비</span>
-            <strong id="ty-stat-opex" style="color:var(--danger);">-$18/s</strong>
-          </div>
-          <div style="display:flex;justify-content:space-between;">
-            <span style="color:var(--text-sub);">누적 양품 출하 / 불량 폐기</span>
-            <strong id="ty-stat-scrap">0장 / 0장</strong>
+          <div class="control-box" style="padding:10px 12px;margin:0;">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:5px;">
+              <strong style="font-size:0.83rem;">장비 상태 · 손익</strong>
+              <span id="ty-cond-pill" class="pill" style="font-size:0.7rem;padding:2px 7px;">컨디션 100%</span>
+            </div>
+            <div style="font-size:0.77rem;color:var(--text-sub);display:grid;grid-template-columns:1fr 1fr;gap:2px 8px;margin-bottom:7px;">
+              <span>판매가 <strong id="ty-stat-price" style="color:var(--text);">$460</strong></span>
+              <span>유지비 <strong id="ty-stat-opex" style="color:var(--danger);">-$8/s</strong></span>
+              <span>수율 <strong id="ty-stat-yield" style="color:var(--success);">78%</strong></span>
+              <span id="ty-stat-scrap" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">0 / 0</span>
+            </div>
+            <button id="ty-maint-btn" class="btn btn-secondary" style="width:100%;padding:6px;font-size:0.77rem;" type="button">장비 점검 · 수리</button>
           </div>
         </div>
-        <button id="ty-maint-btn" class="btn btn-secondary" style="width:100%;padding:8px;font-size:0.81rem;" type="button">장비 정밀 점검 및 부품 교체 ($120)</button>
-      </div>
 
-      <!-- 3. 글로벌 파운드리 시장 점유율 경쟁 & 유저 라이벌 대결 -->
-      <div class="card" style="padding:18px;">
-        <div class="card-title-row" style="margin-bottom:8px;">
-          <h3>글로벌 · 유저 점유율 랭킹</h3>
-          <span id="ty-rank-pill" class="pill pill-primary">세계 5위</span>
-        </div>
-        <p style="font-size:0.79rem;color:var(--text-sub);margin-bottom:8px;">닉네임을 등록하고 친구에게 <strong>1:1 라이벌 도전 링크</strong>를 보내 점유율 승부를 겨루세요.</p>
-        <div id="ty-rivals-box"></div>
-        <div style="margin-top:10px;padding-top:10px;border-top:1px solid var(--border);display:flex;gap:6px;">
-          <input id="ty-nick-input" type="text" class="text-input" maxlength="14" placeholder="내 파운드리 닉네임" style="padding:7px 10px;font-size:0.8rem;" />
-          <button id="ty-rank-submit-btn" class="btn btn-primary" style="padding:7px 11px;font-size:0.78rem;white-space:nowrap;" type="button">랭킹 등록 · 도전장 복사</button>
-        </div>
-        <span id="ty-share-feedback" style="display:block;font-size:0.75rem;color:var(--primary);margin-top:5px;min-height:16px;"></span>
-      </div>
-    </section>
-
-    <!-- 하단 경영 컨트롤: 좌측 모든 업그레이드 & R&D / 우측 납기 제한 계약 & 칩 도감 -->
-    <div class="grid-2">
-      <div class="card">
-        <div class="segmented-tabs" style="margin-bottom:14px;width:100%;display:flex;">
-          <button class="tab-btn active" data-tytab="ty-equip-pane" style="flex:1;" type="button">설비 · 전력 · 물류 증설</button>
-          <button class="tab-btn" data-tytab="ty-rnd-pane" style="flex:1;" type="button">미세 공정 R&amp;D (수익성 미리보기)</button>
+        <div class="segmented-tabs" style="margin-bottom:10px;width:100%;display:flex;">
+          <button class="tab-btn active" data-tytab="ty-equip-pane" style="flex:1;" type="button">① 기계 · 전력 업그레이드</button>
+          <button class="tab-btn" data-tytab="ty-rnd-pane" style="flex:1;" type="button">② 새 나노 칩 연구 (R&amp;D)</button>
         </div>
 
         <div id="ty-equip-pane">
-          <p class="muted">고급 장비와 레일을 늘릴수록 <strong>전력 소비(MW)와 유지비</strong>가 증가하므로 변전소·초순수 설비와 균형 있게 투자하세요.</p>
           <div id="ty-equip-list" class="upgrade-list"></div>
         </div>
 
         <div id="ty-rnd-pane" class="hidden">
-          <p class="muted">주의: 나노 선폭이 작아질수록 <strong>공정 난이도가 급상승해 수율이 떨어집니다!</strong> 식각·증착 정밀도를 충분히 올린 뒤 전환해야 불량 적자를 피할 수 있습니다.</p>
+          <p class="muted" style="font-size:0.79rem;margin-bottom:8px;">팁: 예상 수율이 <strong>70% 이상(초록색)</strong>일 때 다음 나노 칩으로 넘어가야 불량 손해를 안 봅니다!</p>
           <div id="ty-rnd-list" class="upgrade-list"></div>
         </div>
       </div>
 
-      <div class="card">
-        <div class="card-title-row">
-          <h3>납기 제한 팹리스 수주 계약</h3>
-          <span id="ty-contract-badge" class="pill">계약 대기 중</span>
+      <!-- 우측: 수주 계약 · 라이벌 랭킹 · 칩 도감 한눈에 보기 -->
+      <div class="card" style="padding:16px;">
+        <div class="segmented-tabs" style="margin-bottom:12px;width:100%;display:flex;">
+          <button class="tab-btn active" data-tyright="ty-right-contract" style="flex:1;" type="button">보너스 수주 계약</button>
+          <button class="tab-btn" data-tyright="ty-right-rank" style="flex:1;" type="button">점유율 랭킹 · 친구 대결</button>
         </div>
-        <p class="muted">각 계약에는 <strong>납기 제한 시간(초)</strong>과 <strong>최소 요구 수율(%)</strong>이 있습니다. 기한 내 양품 출하 목표를 달성하면 고액 보너스와 명성을 얻지만, 기한 초과 시 위약금이 발생합니다!</p>
 
-        <div id="ty-contracts-box"></div>
-
-        <div style="margin-top:18px;border-top:1px solid var(--border);padding-top:14px;">
+        <div id="ty-right-contract">
           <div class="card-title-row" style="margin-bottom:6px;">
-            <h4 style="font-size:0.95rem;">개발 완료 반도체 칩 도감 (클릭 시 라인 즉시 전환)</h4>
-            <span id="ty-collection-count" class="pill">1 / 7</span>
+            <strong style="font-size:0.93rem;">제한 시간 안에 납품하고 큰 보너스 받기</strong>
+            <span id="ty-contract-badge" class="pill">계약 대기 중</span>
           </div>
-          <div id="ty-chip-museum" class="chip-museum"></div>
+          <p class="muted" style="font-size:0.79rem;margin-bottom:10px;">내 현재 수율보다 요구 수율이 낮은 계약을 고르면 쉽게 성공합니다!</p>
+          <div id="ty-contracts-box"></div>
+
+          <div style="margin-top:14px;border-top:1px solid var(--border);padding-top:12px;">
+            <div class="card-title-row" style="margin-bottom:6px;">
+              <strong style="font-size:0.88rem;">개발한 반도체 칩 도감 (클릭 시 즉시 생산 전환)</strong>
+              <span id="ty-collection-count" class="pill">1 / 7</span>
+            </div>
+            <div id="ty-chip-museum" class="chip-museum"></div>
+          </div>
         </div>
 
-        <div class="log-box" style="margin-top:14px;max-height:130px;">
-          <h4>파운드리 운영 로그</h4>
+        <div id="ty-right-rank" class="hidden">
+          <div class="card-title-row" style="margin-bottom:6px;">
+            <strong style="font-size:0.93rem;">세계 파운드리 점유율 순위</strong>
+            <span id="ty-rank-pill" class="pill pill-primary">통합 순위</span>
+          </div>
+          <p style="font-size:0.79rem;color:var(--text-sub);margin-bottom:8px;">새 나노 공정을 뚫고 계약을 성공시킬수록 점유율이 오릅니다. 친구에게 1:1 대결 링크를 보내보세요!</p>
+          <div id="ty-rivals-box"></div>
+          <div style="margin-top:10px;padding-top:10px;border-top:1px solid var(--border);display:flex;gap:6px;">
+            <input id="ty-nick-input" type="text" class="text-input" maxlength="14" placeholder="내 파운드리 닉네임" style="padding:7px 10px;font-size:0.8rem;" />
+            <button id="ty-rank-submit-btn" class="btn btn-primary" style="padding:7px 11px;font-size:0.78rem;white-space:nowrap;" type="button">랭킹 등록 · 도전장 복사</button>
+          </div>
+          <span id="ty-share-feedback" style="display:block;font-size:0.75rem;color:var(--primary);margin-top:5px;min-height:16px;"></span>
+        </div>
+
+        <div class="log-box" style="margin-top:12px;max-height:110px;">
+          <h4>실시간 알림 기록</h4>
           <ul id="ty-log-list"></ul>
         </div>
       </div>

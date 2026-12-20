@@ -2311,3 +2311,224 @@ input[type="number"] {
   }
 }
 
+/* ==========================================================================
+   Beginner Help Drawer, Analogy Glossary, Inline Tips & One-Screen Cockpits
+   ========================================================================== */
+.help-trigger-btn {
+  padding: 6px 11px;
+  border-radius: 8px;
+  border: 1px solid var(--primary-border);
+  background: var(--primary-soft);
+  color: var(--primary);
+  font-size: 0.78rem;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.15s, border-color 0.15s;
+}
+
+.help-trigger-btn:hover {
+  border-color: var(--primary);
+}
+
+.tip-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 1px 7px;
+  border-radius: 999px;
+  border: 1px solid var(--primary-border);
+  background: var(--primary-soft);
+  color: var(--primary);
+  font-size: 0.71rem;
+  font-weight: 700;
+  cursor: pointer;
+  vertical-align: middle;
+}
+
+.tip-badge:hover {
+  border-color: var(--primary);
+}
+
+.easy-guide-strip {
+  background: var(--surface);
+  border: 1px solid var(--primary-border);
+  border-left: 4px solid var(--primary);
+  border-radius: 12px;
+  padding: 12px 16px;
+  margin-bottom: 16px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.84rem;
+}
+
+.easy-steps-inline {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  color: var(--text-sub);
+}
+
+.easy-step-chip {
+  background: var(--surface-sub);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 4px 9px;
+  font-size: 0.8rem;
+  color: var(--text);
+}
+
+.coach-bar {
+  background: var(--primary-soft);
+  border: 1.5px solid var(--primary-border);
+  border-radius: 12px;
+  padding: 10px 14px;
+  margin-bottom: 12px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+
+.coach-bar.warn {
+  background: var(--warning-soft);
+  border-color: var(--warning);
+}
+
+.coach-bar.danger {
+  background: var(--danger-soft);
+  border-color: var(--danger);
+}
+
+.help-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 120;
+  background: rgba(15, 23, 42, 0.48);
+  display: flex;
+  justify-content: flex-end;
+}
+
+.help-backdrop.hidden {
+  display: none;
+}
+
+.help-drawer {
+  width: min(460px, 94vw);
+  height: 100%;
+  background: var(--surface);
+  border-left: 1px solid var(--border);
+  padding: 20px 18px 28px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  box-shadow: -8px 0 28px rgba(15, 23, 42, 0.16);
+}
+
+.glossary-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.glossary-item {
+  background: var(--surface-sub);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 10px 12px;
+}
+
+.glossary-item strong {
+  display: block;
+  font-size: 0.87rem;
+  color: var(--primary);
+  margin-bottom: 3px;
+}
+
+.glossary-item p {
+  margin: 0;
+  font-size: 0.82rem;
+  color: var(--text-sub);
+  line-height: 1.52;
+}
+
+/* One-Screen Game Cockpit Grids */
+.cockpit-2col {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 14px;
+  align-items: start;
+}
+
+.invest-cockpit {
+  display: grid;
+  grid-template-columns: 1.2fr 0.8fr;
+  gap: 14px;
+  align-items: start;
+}
+
+@media (max-width: 960px) {
+  .cockpit-2col,
+  .invest-cockpit {
+    grid-template-columns: 1fr;
+  }
+}
+
+.compact-stock-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+  margin-bottom: 12px;
+}
+
+@media (max-width: 640px) {
+  .compact-stock-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.compact-stock-btn {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 4px;
+  padding: 7px 9px;
+  border-radius: 9px;
+  border: 1px solid var(--border);
+  background: var(--surface-sub);
+  color: var(--text);
+  cursor: pointer;
+  text-align: left;
+  font-variant-numeric: tabular-nums;
+  transition: border-color 0.12s, background 0.12s;
+}
+
+.compact-stock-btn:hover {
+  border-color: var(--primary);
+}
+
+.compact-stock-btn.active {
+  border-color: var(--primary);
+  background: var(--primary-soft);
+}
+
+.quick-supply-strip {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+@media (max-width: 560px) {
+  .quick-supply-strip {
+    grid-template-columns: 1fr;
+  }
+}
+
+

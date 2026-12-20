@@ -86,25 +86,35 @@
       <a href="valuechain.html" class="subhub-link">글로벌 · 소부장 밸류체인 디렉토리</a>
     </nav>
 
-    <div class="panel-header">
-      <div>
-        <span class="section-kicker">실시간 주가 · 환율 포트폴리오</span>
-        <h2>반도체 실전 모의투자 리그</h2>
-        <p>초기 시드 <strong>5,000만 원</strong>으로 국내외 12대 반도체 실제 시세에 투자하거나, <strong>속보 게임 모드</strong>로 업황 공시 트레이딩을 즐겨 보세요.</p>
+    <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px;">
+      <div style="display:flex;align-items:center;gap:7px;flex-wrap:wrap;">
+        <h2 style="font-size:1.32rem;margin:0;">반도체 실전 모의투자</h2>
+        <button type="button" class="tip-badge" data-help-term="예수금">예수금이란 ?</button>
+        <button type="button" class="tip-badge" data-help-term="평단가">평단가란 ?</button>
+        <button type="button" class="tip-badge" data-help-term="환차손익">환차손익이란 ?</button>
+        <span id="inv-soxx-pill" class="pill" style="font-size:0.74rem;">SOXX $148.74</span>
       </div>
       <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
         <span id="inv-sync-status" class="pill"><i class="live-dot"></i>실제 시세 연동됨</span>
-        <button id="inv-reset-btn" class="btn btn-ghost" style="padding:6px 12px;font-size:0.78rem;" type="button">계좌 초기화</button>
+        <button id="inv-reset-btn" class="btn btn-ghost" style="padding:5px 10px;font-size:0.76rem;" type="button">계좌 초기화</button>
+      </div>
+    </div>
+
+    <!-- 초보자 실시간 투자 길잡이 바 -->
+    <div id="inv-coach-bar" class="coach-bar">
+      <div style="font-size:0.83rem;">
+        <strong style="color:var(--primary);margin-right:6px;">쉬운 투자 가이드:</strong>
+        <span id="inv-coach-msg">왼쪽에서 회사를 고르고 오른쪽 [25%] → [매수]를 눌러보세요! 주말·밤엔 맨 위 [속보 게임]을 켜면 주가가 실시간으로 움직입니다.</span>
       </div>
     </div>
 
     <!-- 1:1 친구 수익률 도전장 수신 배너 (?rival= 감지 시 표시) -->
-    <div id="inv-rival-banner" class="card mb-20 hidden" style="border-color:var(--primary);background:var(--primary-soft);padding:14px 18px;">
+    <div id="inv-rival-banner" class="card mb-20 hidden" style="border-color:var(--primary);background:var(--primary-soft);padding:12px 16px;">
       <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;">
         <div>
           <span class="section-kicker">1:1 수익률 대결</span>
-          <strong id="inv-rival-title" style="display:block;font-size:0.96rem;color:var(--text);">친구 수익률 도전장 도착</strong>
-          <span id="inv-rival-desc" style="font-size:0.83rem;color:var(--text-sub);"></span>
+          <strong id="inv-rival-title" style="display:block;font-size:0.94rem;color:var(--text);">친구 수익률 도전장 도착</strong>
+          <span id="inv-rival-desc" style="font-size:0.82rem;color:var(--text-sub);"></span>
         </div>
         <span id="inv-rival-badge" class="pill pill-primary">수익률 대결 중</span>
       </div>
@@ -113,162 +123,159 @@
     <!-- GAME 모드 업황 속보 · 공시 토스트 배너 -->
     <div id="inv-news-toast" class="event-toast hidden">
       <div>
-        <strong id="inv-toast-title" style="font-size:0.93rem;display:block;">업황 공시 속보</strong>
-        <span id="inv-toast-desc" style="font-size:0.82rem;color:var(--text-sub);"></span>
+        <strong id="inv-toast-title" style="font-size:0.91rem;display:block;">업황 공시 속보</strong>
+        <span id="inv-toast-desc" style="font-size:0.8rem;color:var(--text-sub);"></span>
       </div>
       <div style="display:flex;gap:8px;align-items:center;">
-        <button id="inv-next-catalyst" class="btn btn-secondary" style="padding:6px 12px;font-size:0.79rem;" type="button">다음 업황 이슈 발생</button>
+        <button id="inv-next-catalyst" class="btn btn-secondary" style="padding:6px 12px;font-size:0.78rem;" type="button">다음 뉴스 바로 보기</button>
       </div>
     </div>
 
-    <!-- 1. 국내 · 글로벌 12대 반도체 실시간 시세 워치리스트 -->
-    <section class="card mb-20">
-      <div class="card-title-row" style="margin-bottom:10px;">
-        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
-          <h3>실시간 거래 종목 (12선)</h3>
-          <span id="inv-soxx-pill" class="pill">벤치마크 SOXX $148.74</span>
-        </div>
-        <div class="preset-bar" id="inv-market-filter" style="margin-bottom:0;">
-          <button class="chip-btn active" data-mfilter="ALL" type="button">전체 (12)</button>
-          <button class="chip-btn" data-mfilter="KRW" type="button">국내 상장 (KRX 6)</button>
-          <button class="chip-btn" data-mfilter="USD" type="button">미국 상장 (USD 6)</button>
-          <button class="chip-btn" data-mfilter="HELD" type="button">보유 종목만</button>
-        </div>
-      </div>
-      <div id="inv-watchlist" class="watch-grid"></div>
-    </section>
-
-    <!-- 2. 메인 트레이딩 터미널: 좌측 14거래일 실데이터 차트 & 종목 분석 | 우측 원클릭 매수·매도 주문창 -->
-    <div class="grid-2 mb-20">
-      <section class="card">
-        <div class="card-title-row" style="margin-bottom:6px;">
-          <div>
-            <span id="inv-sel-meta" class="section-kicker">KOSPI · 메모리 · 파운드리 IDM</span>
-            <h3 id="inv-sel-name" style="font-size:1.22rem;">삼성전자 (005930.KS)</h3>
-          </div>
-          <div style="text-align:right;">
-            <strong id="inv-sel-price" style="font-size:1.26rem;display:block;font-variant-numeric:tabular-nums;">178,100원</strong>
-            <span id="inv-sel-chg" style="font-size:0.82rem;font-weight:700;">-0.50%</span>
+    <!-- 원스크린 통합 매매판: 좌측 [12종목 빠른 선택 + 차트] | 우측 [바로 매수/매도 + 내 보유 주식/랭킹 탭] -->
+    <div class="invest-cockpit">
+      <!-- 좌측: 종목 선택 + 14일 실데이터 차트 한눈에 -->
+      <section class="card" style="padding:16px;">
+        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;">
+          <strong style="font-size:0.92rem;">① 종목 선택 (클릭 시 아래 차트 전환)</strong>
+          <div class="preset-bar" id="inv-market-filter" style="margin-bottom:0;">
+            <button class="chip-btn active" data-mfilter="ALL" type="button">전체 12</button>
+            <button class="chip-btn" data-mfilter="KRW" type="button">국내 6</button>
+            <button class="chip-btn" data-mfilter="USD" type="button">미국 6</button>
+            <button class="chip-btn" data-mfilter="HELD" type="button">내 보유</button>
           </div>
         </div>
 
-        <canvas id="inv-price-canvas" width="520" height="225"></canvas>
+        <div id="inv-watchlist" class="compact-stock-grid"></div>
 
-        <div class="control-box" style="margin-top:10px;padding:11px 13px;font-size:0.81rem;display:flex;flex-direction:column;gap:6px;">
-          <div style="display:flex;justify-content:space-between;gap:8px;">
-            <span style="color:var(--text-sub);">52주 실제 최저 ~ 최고 범위</span>
-            <strong id="inv-sel-52w" class="mono-val">109,300원 ~ 374,500원</strong>
+        <div style="border-top:1px solid var(--border);padding-top:12px;">
+          <div class="card-title-row" style="margin-bottom:6px;">
+            <div>
+              <span id="inv-sel-meta" class="section-kicker">KOSPI · 메모리 · 파운드리 IDM</span>
+              <h3 id="inv-sel-name" style="font-size:1.15rem;">삼성전자 (005930.KS)</h3>
+            </div>
+            <div style="text-align:right;">
+              <strong id="inv-sel-price" style="font-size:1.2rem;display:block;font-variant-numeric:tabular-nums;">178,100원</strong>
+              <span id="inv-sel-chg" style="font-size:0.8rem;font-weight:700;">-0.50%</span>
+            </div>
           </div>
-          <div class="f-track" style="height:6px;">
-            <div id="inv-sel-52w-bar" class="f-fill" style="width:50%;"></div>
-          </div>
-          <div style="display:flex;justify-content:space-between;gap:8px;margin-top:2px;">
-            <span style="color:var(--text-sub);">내 보유 수량 · 평균 매수가</span>
-            <strong id="inv-sel-holding">미보유 (0주)</strong>
-          </div>
-          <div style="display:flex;justify-content:space-between;gap:8px;">
-            <span style="color:var(--text-sub);">종목 평가손익 (환차손익 포함)</span>
-            <strong id="inv-sel-pnl">0원 (0.00%)</strong>
+
+          <canvas id="inv-price-canvas" width="560" height="215"></canvas>
+
+          <div class="control-box" style="margin-top:8px;padding:10px 12px;font-size:0.8rem;display:flex;flex-direction:column;gap:5px;">
+            <div style="display:flex;justify-content:space-between;gap:8px;">
+              <span style="color:var(--text-sub);">1년 중 최저 ~ 최고가 위치</span>
+              <strong id="inv-sel-52w" class="mono-val">109,300원 ~ 374,500원</strong>
+            </div>
+            <div class="f-track" style="height:6px;">
+              <div id="inv-sel-52w-bar" class="f-fill" style="width:50%;"></div>
+            </div>
+            <div style="display:flex;justify-content:space-between;gap:8px;margin-top:2px;">
+              <span style="color:var(--text-sub);">내 보유량 · 평균 산 가격(평단가)</span>
+              <strong id="inv-sel-holding">미보유 (0주)</strong>
+            </div>
+            <div style="display:flex;justify-content:space-between;gap:8px;">
+              <span style="color:var(--text-sub);">이 종목 수익금 (환율 효과 포함)</span>
+              <strong id="inv-sel-pnl">0원 (0.00%)</strong>
+            </div>
           </div>
         </div>
       </section>
 
-      <section class="card">
+      <!-- 우측: 바로 매수·매도 + 바로 아래 내 보유 잔고 / 랭킹 탭 -->
+      <section class="card" style="padding:16px;">
         <div class="order-tabs">
-          <button id="inv-tab-buy" class="order-tab-btn buy-active" type="button">매수</button>
-          <button id="inv-tab-sell" class="order-tab-btn" type="button">매도</button>
+          <button id="inv-tab-buy" class="order-tab-btn buy-active" type="button">② 사기 (매수)</button>
+          <button id="inv-tab-sell" class="order-tab-btn" type="button">팔기 (매도)</button>
         </div>
 
-        <div class="control-box" style="padding:13px 14px;margin-bottom:12px;">
-          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
-            <label for="inv-qty-input" style="font-size:0.84rem;font-weight:700;">주문 수량 (주)</label>
-            <span id="inv-max-avail" style="font-size:0.78rem;color:var(--text-sub);">최대 가능: 0주</span>
+        <div class="control-box" style="padding:11px 12px;margin-bottom:10px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+            <label for="inv-qty-input" style="font-size:0.82rem;font-weight:700;">몇 주 주문할까요?</label>
+            <span id="inv-max-avail" style="font-size:0.76rem;color:var(--text-sub);">최대 가능: 0주</span>
           </div>
 
-          <div style="display:flex;gap:6px;align-items:center;">
-            <button id="inv-qty-minus" class="btn btn-secondary" style="padding:7px 12px;" type="button">-1</button>
-            <input id="inv-qty-input" type="number" min="1" step="1" value="1" class="text-input" style="text-align:center;font-weight:800;font-size:0.98rem;" />
-            <button id="inv-qty-plus" class="btn btn-secondary" style="padding:7px 12px;" type="button">+1</button>
-            <button id="inv-qty-plus10" class="btn btn-secondary" style="padding:7px 11px;" type="button">+10</button>
+          <div style="display:flex;gap:5px;align-items:center;">
+            <button id="inv-qty-minus" class="btn btn-secondary" style="padding:6px 10px;" type="button">-1</button>
+            <input id="inv-qty-input" type="number" min="1" step="1" value="1" class="text-input" style="text-align:center;font-weight:800;font-size:0.95rem;padding:6px;" />
+            <button id="inv-qty-plus" class="btn btn-secondary" style="padding:6px 10px;" type="button">+1</button>
+            <button id="inv-qty-plus10" class="btn btn-secondary" style="padding:6px 9px;" type="button">+10</button>
           </div>
 
           <div class="pct-btn-row">
-            <button class="chip-btn" data-order-pct="0.1" type="button">10%</button>
+            <button class="chip-btn" data-order-pct="0.1" type="button">현금 10%</button>
             <button class="chip-btn" data-order-pct="0.25" type="button">25%</button>
             <button class="chip-btn" data-order-pct="0.5" type="button">50%</button>
-            <button class="chip-btn" data-order-pct="1" type="button">최대 (100%)</button>
+            <button class="chip-btn" data-order-pct="1" type="button">최대</button>
           </div>
         </div>
 
-        <div class="control-box" style="padding:12px 14px;margin-bottom:12px;font-size:0.82rem;display:flex;flex-direction:column;gap:6px;">
+        <div class="control-box" style="padding:10px 12px;margin-bottom:10px;font-size:0.8rem;display:flex;flex-direction:column;gap:4px;">
           <div style="display:flex;justify-content:space-between;">
-            <span style="color:var(--text-sub);">1주 체결 단가 (원화 환산)</span>
+            <span style="color:var(--text-sub);">1주 가격 (원화 기준)</span>
             <strong id="inv-ord-unit" class="mono-val">178,100원</strong>
           </div>
           <div style="display:flex;justify-content:space-between;">
-            <span style="color:var(--text-sub);">예상 수수료 · 증권거래세</span>
+            <span style="color:var(--text-sub);">수수료 · 세금</span>
             <span id="inv-ord-fee" class="mono-val">0원</span>
           </div>
-          <div style="display:flex;justify-content:space-between;border-top:1px solid var(--border);padding-top:6px;">
-            <strong style="color:var(--text);">총 결제 · 정산 예정 금액</strong>
-            <strong id="inv-ord-total" style="font-size:0.96rem;color:var(--primary);">178,127원</strong>
+          <div style="display:flex;justify-content:space-between;border-top:1px solid var(--border);padding-top:5px;">
+            <strong style="color:var(--text);">총 필요한 금액</strong>
+            <strong id="inv-ord-total" style="font-size:0.94rem;color:var(--primary);">178,127원</strong>
           </div>
         </div>
 
-        <button id="inv-submit-order" class="btn btn-primary" style="width:100%;padding:12px;font-size:0.94rem;font-weight:800;" type="button">삼성전자 1주 매수 체결</button>
-        <span id="inv-order-msg" style="display:block;font-size:0.79rem;color:var(--primary);margin-top:8px;min-height:18px;font-weight:600;"></span>
-      </section>
-    </div>
+        <button id="inv-submit-order" class="btn btn-primary" style="width:100%;padding:11px;font-size:0.92rem;font-weight:800;" type="button">삼성전자 1주 사기</button>
+        <span id="inv-order-msg" style="display:block;font-size:0.77rem;color:var(--primary);margin-top:6px;min-height:16px;font-weight:600;"></span>
 
-    <!-- 3. 내 보유 포트폴리오 명세서 & 자산 배분 / 1:1 수익률 랭킹 대결 -->
-    <div class="grid-2">
-      <section class="card">
-        <div class="card-title-row">
-          <h3>내 보유 포트폴리오 잔고</h3>
-          <span id="inv-pos-count" class="pill">보유 0종목</span>
-        </div>
+        <!-- 주문창 바로 아래에서 스크롤 없이 확인하는 내 보유 주식 / 수익률 랭킹 / 체결 기록 탭 -->
+        <div style="margin-top:12px;padding-top:12px;border-top:1px solid var(--border);">
+          <div class="segmented-tabs" style="margin-bottom:10px;width:100%;display:flex;">
+            <button class="tab-btn active" data-invpane="inv-pane-hold" style="flex:1;font-size:0.78rem;padding:6px 4px;" type="button">내 보유 주식</button>
+            <button class="tab-btn" data-invpane="inv-pane-rank" style="flex:1;font-size:0.78rem;padding:6px 4px;" type="button">수익률 랭킹 · 대결</button>
+            <button class="tab-btn" data-invpane="inv-pane-log" style="flex:1;font-size:0.78rem;padding:6px 4px;" type="button">체결 기록</button>
+          </div>
 
-        <!-- 자산 비중 막대 (현금 vs 국내 반도체 vs 미국 반도체) -->
-        <div style="margin-bottom:12px;">
-          <div id="inv-alloc-labels" style="display:flex;justify-content:space-between;font-size:0.76rem;color:var(--text-sub);margin-bottom:5px;"></div>
-          <div id="inv-alloc-bar" class="alloc-bar"></div>
-        </div>
+          <div id="inv-pane-hold">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:5px;">
+              <div id="inv-alloc-labels" style="display:flex;gap:8px;flex-wrap:wrap;font-size:0.73rem;color:var(--text-sub);"></div>
+              <span id="inv-pos-count" class="pill" style="font-size:0.7rem;">0종목</span>
+            </div>
+            <div id="inv-alloc-bar" class="alloc-bar" style="margin-bottom:8px;"></div>
 
-        <div style="overflow-x:auto;">
-          <table class="truth-table-mini">
-            <thead>
-              <tr>
-                <th style="text-align:left;">종목</th>
-                <th>수량</th>
-                <th>평단가</th>
-                <th>평가금액</th>
-                <th>수익률</th>
-                <th>즉시 매도</th>
-              </tr>
-            </thead>
-            <tbody id="inv-holdings-body"></tbody>
-          </table>
-        </div>
-      </section>
+            <div style="overflow-x:auto;">
+              <table class="truth-table-mini" style="font-size:0.77rem;">
+                <thead>
+                  <tr>
+                    <th style="text-align:left;">종목</th>
+                    <th>수량</th>
+                    <th>평가액</th>
+                    <th>수익률</th>
+                    <th>바로 팔기</th>
+                  </tr>
+                </thead>
+                <tbody id="inv-holdings-body"></tbody>
+              </table>
+            </div>
+          </div>
 
-      <section class="card">
-        <div class="card-title-row">
-          <h3>펀드 수익률 랭킹 &amp; 친구 1:1 대결</h3>
-          <span id="inv-rank-badge" class="pill pill-primary">수익률 순위</span>
-        </div>
-        <p class="muted" style="margin-bottom:10px;">내 반도체 펀드 이름을 등록하고 <strong>1:1 수익률 도전 링크</strong>를 친구에게 공유해 누가 더 높은 수익률을 올리는지 겨뤄 보세요.</p>
+          <div id="inv-pane-rank" class="hidden">
+            <div class="card-title-row" style="margin-bottom:6px;">
+              <strong style="font-size:0.86rem;">반도체 펀드 수익률 순위</strong>
+              <span id="inv-rank-badge" class="pill pill-primary" style="font-size:0.72rem;">순위</span>
+            </div>
+            <div id="inv-leaderboard-box"></div>
+            <div style="margin-top:8px;display:flex;gap:5px;">
+              <input id="inv-nick-input" type="text" class="text-input" maxlength="14" placeholder="내 펀드 이름" style="padding:6px 9px;font-size:0.79rem;" />
+              <button id="inv-share-btn" class="btn btn-primary" style="padding:6px 10px;font-size:0.76rem;white-space:nowrap;" type="button">랭킹 등록 · 링크 복사</button>
+            </div>
+            <span id="inv-share-msg" style="display:block;font-size:0.74rem;color:var(--primary);margin-top:4px;min-height:14px;"></span>
+          </div>
 
-        <div id="inv-leaderboard-box"></div>
-
-        <div style="margin-top:10px;padding-top:10px;border-top:1px solid var(--border);display:flex;gap:6px;">
-          <input id="inv-nick-input" type="text" class="text-input" maxlength="14" placeholder="내 펀드 닉네임 (예: 시후캐피탈)" style="padding:7px 10px;font-size:0.81rem;" />
-          <button id="inv-share-btn" class="btn btn-primary" style="padding:7px 12px;font-size:0.79rem;white-space:nowrap;" type="button">랭킹 등록 · 도전장 복사</button>
-        </div>
-        <span id="inv-share-msg" style="display:block;font-size:0.76rem;color:var(--primary);margin-top:5px;min-height:16px;"></span>
-
-        <div class="log-box" style="margin-top:12px;max-height:135px;">
-          <h4>실시간 매매 체결 장부</h4>
-          <ul id="inv-trade-log"></ul>
+          <div id="inv-pane-log" class="hidden">
+            <div class="log-box" style="margin:0;max-height:155px;">
+              <ul id="inv-trade-log"></ul>
+            </div>
+          </div>
         </div>
       </section>
     </div>

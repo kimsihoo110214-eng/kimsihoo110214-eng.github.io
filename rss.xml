@@ -41,5 +41,12 @@
       <guid>https://kimsihoo110214-eng.github.io/quiz.html</guid>
       <pubDate>Sat, 19 Dec 2026 20:55:00 +0900</pubDate>
     </item>
+    <item>
+      <title>웨이퍼 빈 맵의 공간 통계·고유값 특징 추출을 통한 공정 불량 자동 분류 실험 리포트</title>
+      <link>https://kimsihoo110214-eng.github.io/research.html</link>
+      <description>Python 3.12 기반 1,500장 300mm 웨이퍼 데이터셋 생성 및 2층 다층 퍼셉트론(MLP) 역전파 직접 구현을 통해 94.00% 불량 패턴 분류 정확도를 검증한 실험 보고서입니다.</description>
+      <guid>https://kimsihoo110214-eng.github.io/research.html</guid>
+      <pubDate>Sun, 20 Dec 2026 12:18:00 +0900</pubDate>
+    </item>
   </channel>
 </rss>

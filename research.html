@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>웨이퍼 빈 맵 불량 패턴 분류 탐구 리포트 (Python 실험 · MLP 94.0%) | SemiLab</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 rx=%2220%22 fill=%22%232563eb%22/><rect x=%2226%22 y=%2226%22 width=%2248%22 height=%2248%22 rx=%226%22 fill=%22none%22 stroke=%22%23ffffff%22 stroke-width=%228%22/><rect x=%2240%22 y=%2240%22 width=%2220%22 height=%2220%22 fill=%22%23ffffff%22/></svg>" />
+  <script>try{if(localStorage.getItem('semilab_theme')==='dark')document.documentElement.classList.add('dark');}catch(_){}</script>
+
+  <meta name="google-site-verification" content="Ur_g23JDniR6DGO3N0t6eEWRQArmHTQAu9gILkPvXSY" />
+  <meta name="naver-site-verification" content="cd387622ad7636a2475b2f17da3a3381791ca767" />
+  <meta name="description" content="300mm 반도체 웨이퍼 빈 맵(Bin Map) 1,500장 데이터셋의 공간 통계·공분산 고유값 선형성 추출 및 다층 퍼셉트론(MLP) 기반 공정 불량 패턴 분류 실험 보고서" />
+  <meta name="keywords" content="웨이퍼 빈 맵, 반도체 수율 탐구 보고서, 웨이퍼 불량 분류 Python, 공분산 고유값 선형성, 반도체 데이터 분석, 다층 퍼셉트론 역전파, SemiLab" />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://kimsihoo110214-eng.github.io/research.html" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="반도체 웨이퍼 불량 패턴 자동 분류 실험 리포트 | SemiLab" />
+  <meta property="og:description" content="1,500장 웨이퍼 데이터셋 구축 및 순수 수학 기반 2층 신경망(MLP) 구현을 통한 94.00% 공정 불량 분류 실험 결과" />
+  <meta property="og:url" content="https://kimsihoo110214-eng.github.io/research.html" />
+  <meta property="og:image" content="https://kimsihoo110214-eng.github.io/og-image.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://kimsihoo110214-eng.github.io/og-image.jpg" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="index.html" class="brand">
+        <span class="brand-mark">SL</span>
+        <div>
+          <span class="brand-name">SemiLab</span>
+          <span class="brand-sub">반도체 공정 · 회로 · 산업 데이터랩</span>
+        </div>
+      </a>
+      <div class="nav-wrap">
+        <nav class="portal-nav" aria-label="주요 메뉴">
+          <a href="index.html" class="nav-link">시뮬레이터</a>
+          <a href="valuechain.html" class="nav-link">밸류체인</a>
+          <a href="tools.html" class="nav-link">공학 계산기</a>
+          <a href="quiz.html" class="nav-link">실력 진단</a>
+          <a href="guide.html" class="nav-link">개념 가이드</a>
+          <a href="research.html" class="nav-link active">탐구 리포트</a>
+        </nav>
+        <button id="theme-toggle" class="theme-toggle" type="button">다크 모드</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container" style="max-width:980px;">
+    <div class="panel-header">
+      <div>
+        <span class="section-kicker">EXPERIMENTAL RESEARCH REPORT · PYTHON 3.12</span>
+        <h2>웨이퍼 빈 맵의 공간 통계 · 고유값 특징 추출을 통한 공정 불량 자동 분류</h2>
+        <p>외부 머신러닝 패키지에 의존하지 않고 기하학적 특징 벡터와 2층 다층 퍼셉트론(MLP) 역전파 알고리즘을 직접 수식으로 구현하여 1,500장의 300mm 웨이퍼 데이터셋에서 분류 성능을 검증한 실험 보고서입니다.</p>
+      </div>
+    </div>
+
+    <!-- 핵심 실험 지표 스트립 -->
+    <section class="portal-strip">
+      <div class="strip-card">
+        <span class="strip-kicker">Dataset</span>
+        <strong style="font-size:1.25rem;">1,500 장</strong>
+        <span>클래스별 300장 (학습 1,200 / 테스트 300)</span>
+      </div>
+      <div class="strip-card">
+        <span class="strip-kicker">Wafer Grid</span>
+        <strong style="font-size:1.25rem;">293 Dies</strong>
+        <span>300mm 원형 웨이퍼 (21×21 격자)</span>
+      </div>
+      <div class="strip-card">
+        <span class="strip-kicker">MLP Accuracy</span>
+        <strong style="font-size:1.25rem;color:var(--primary);">94.00 %</strong>
+        <span>테스트 300장 중 282장 정확 판별</span>
+      </div>
+      <div class="strip-card">
+        <span class="strip-kicker">Cross-Entropy Loss</span>
+        <strong style="font-size:1.25rem;color:var(--success);">1.398 → 0.165</strong>
+        <span>60 에포크 미니배치 경사하강법 수렴</span>
+      </div>
+    </section>
+
+    <!-- 1. 탐구 동기 및 5대 패턴 시각화 -->
+    <section class="card mb-20">
+      <span class="section-kicker">01 · MOTIVATION & WAFER PATTERNS</span>
+      <h3 style="margin-bottom:8px;">탐구 동기 및 5대 공정 불량 메커니즘 모델링</h3>
+      <p class="muted">
+        반도체 EDS(Electrical Die Sorting) 검사에서 얻어지는 웨이퍼 빈 맵(Bin Map)은 단순한 불량 개수를 넘어 <strong>어느 공정 설비에서 이상이 발생했는지 알려주는 공간적 지문</strong> 역할을 합니다. 본 실험에서는 실제 제조 라인의 물리·화학적 결함 원인을 반영하여 아래 5가지 대표 패턴을 모델링했습니다.
+      </p>
+      <canvas id="research-samples-canvas" width="860" height="195"></canvas>
+      <div class="note-box">
+        <strong>공정별 발생 원인 요약</strong> —
+        <strong>Center</strong>: CVD 박막 증착 샤워헤드 중앙 유량·온도 편차 ·
+        <strong>Edge-Ring</strong>: 플라즈마 식각 포커스 링 마모 및 외곽 전기장 왜곡 ·
+        <strong>Scratch</strong>: CMP 연마 응집 입자 또는 이송 로봇 접촉 ·
+        <strong>Local</strong>: 국소 파티클 낙하 및 세정 건조 불량
+      </div>
+    </section>
+
+    <!-- 2. 수학적 특징 벡터 설계 -->
+    <section class="card mb-20">
+      <span class="section-kicker">02 · MATHEMATICAL FEATURE ENGINEERING</span>
+      <h3 style="margin-bottom:8px;">6차원 공간 통계 및 2차원 공분산 고유값 선형성 설계</h3>
+      <p class="muted">
+        웨이퍼 중심을 원점 (0, 0), 반지름을 1로 정규화한 불량 다이 좌표 (xᵢ, yᵢ)와 중심 거리 rᵢ = √(xᵢ² + yᵢ²) 로부터 6개의 정규화 특징 벡터 <strong>x = [f₀, f₁, f₂, f₃, f₄, f₅]</strong> 를 추출했습니다.
+      </p>
+
+      <div class="grid-2">
+        <div class="control-box" style="margin-bottom:0;">
+          <h4 style="font-size:0.9rem;margin-bottom:8px;">반경 및 밀집도 통계 특징 (f₀, f₁, f₂, f₃, f₅)</h4>
+          <ul style="padding-left:18px;font-size:0.84rem;color:var(--text-sub);display:flex;flex-direction:column;gap:6px;">
+            <li><strong>전체 불량 밀도 (f₀)</strong>: 전체 293개 다이 대비 불량 다이 비율 스케일링</li>
+            <li><strong>중심부 집중도 (f₁)</strong>: 정규화 반경 rᵢ &lt; 0.42 내부에 위치한 불량 비율</li>
+            <li><strong>외곽 링 밀집도 (f₂)</strong>: 정규화 반경 rᵢ &gt; 0.74 외곽에 위치한 불량 비율</li>
+            <li><strong>반경 표준편차 (f₃)</strong>: 중심으로부터 불량 거리 rᵢ 분포의 퍼짐 정도</li>
+            <li><strong>8방향 인접 군집도 (f₅)</strong>: 불량 다이 주변 8개 인접 칸의 평균 불량 점유율</li>
+          </ul>
+        </div>
+
+        <div class="control-box" style="margin-bottom:0;">
+          <h4 style="font-size:0.9rem;margin-bottom:8px;">공분산 고유값 기반 직선 선형성 지수 (f₄)</h4>
+          <p style="font-size:0.84rem;color:var(--text-sub);margin-bottom:10px;">
+            불량 좌표들의 분산(Sₓₓ, Sᵧᵧ)과 공분산(Sₓᵧ)으로 구성된 2×2 공분산 행렬의 두 고유값 λ₁ ≥ λ₂ ≥ 0 비율을 통해 분포의 직선성을 정량화했습니다.
+          </p>
+          <div class="code-block" style="padding:12px;font-size:0.8rem;">
+Trace T = Sxx + Syy,  Det D = Sxx*Syy - Sxy²
+λ₁, λ₂ = (T ± √(T² - 4D)) / 2
+
+선형성 지수 f₄ = (λ₁ - λ₂) / (λ₁ + λ₂) = √(T² - 4D) / T</div>
+          <p style="font-size:0.8rem;color:var(--text-muted);margin-top:8px;">
+            점들이 직선(스크래치) 위에 배열되면 짧은 축 분산 λ₂ → 0 이 되어 <strong>f₄ → 1</strong>로 수렴하고, 등방성 원형 군집일수록 λ₁ ≈ λ₂ 가 되어 <strong>f₄ → 0</strong>에 가까워집니다.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. 실험 결과 차트 2종 (학습 곡선 & 오차 행렬) -->
+    <section class="card mb-20">
+      <span class="section-kicker">03 · EXPERIMENTAL RESULTS</span>
+      <h3 style="margin-bottom:8px;">다층 퍼셉트론(6-16-5 MLP) 학습 수렴 곡선 및 오차 행렬</h3>
+      <p class="muted">
+        은닉층 16개 뉴런(ReLU)과 출력층 5개 뉴런(Softmax)으로 구성된 신경망을 미니배치 크기 32, 학습률 0.10으로 60 에포크 학습시킨 결과, 비교 기준인 k-NN(k=5, 93.67%)을 상회하는 <strong>94.00%</strong> 테스트 정확도를 달성했습니다.
+      </p>
+
+      <div class="grid-2" style="align-items:center;">
+        <div style="background:#ffffff;border:1px solid var(--border);border-radius:12px;padding:10px;overflow-x:auto;">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 300" style="width:100%;height:auto;display:block;">
+            <rect width="100%" height="100%" fill="#ffffff"/>
+            <text x="340" y="24" text-anchor="middle" font-family="Malgun Gothic, sans-serif" font-size="14" font-weight="bold" fill="#191f28">에포크별 교차 엔트로피 손실(Loss) 및 테스트 정확도 추이</text>
+            <rect x="58" y="45" width="567" height="210" fill="#f8fafc" stroke="#cbd5e1"/>
+            <line x1="58" y1="45.0" x2="625" y2="45.0" stroke="#e2e8f0" stroke-dasharray="3,3"/>
+            <text x="50" y="49.0" text-anchor="end" font-family="Consolas, monospace" font-size="11" fill="#2563eb">100%</text>
+            <line x1="58" y1="97.5" x2="625" y2="97.5" stroke="#e2e8f0" stroke-dasharray="3,3"/>
+            <text x="50" y="101.5" text-anchor="end" font-family="Consolas, monospace" font-size="11" fill="#2563eb">75%</text>
+            <line x1="58" y1="150.0" x2="625" y2="150.0" stroke="#e2e8f0" stroke-dasharray="3,3"/>
+            <text x="50" y="154.0" text-anchor="end" font-family="Consolas, monospace" font-size="11" fill="#2563eb">50%</text>
+            <line x1="58" y1="202.5" x2="625" y2="202.5" stroke="#e2e8f0" stroke-dasharray="3,3"/>
+            <text x="50" y="206.5" text-anchor="end" font-family="Consolas, monospace" font-size="11" fill="#2563eb">25%</text>
+            <line x1="58" y1="255.0" x2="625" y2="255.0" stroke="#e2e8f0" stroke-dasharray="3,3"/>
+            <text x="50" y="259.0" text-anchor="end" font-family="Consolas, monospace" font-size="11" fill="#2563eb">0%</text>
+            <polyline fill="none" stroke="#e11d48" stroke-width="2.2" points="58.0,45.0 67.6,96.5 77.2,126.9 86.8,149.1 96.4,164.8 106.1,176.2 115.7,184.6 125.3,191.2 134.9,196.1 144.5,199.9 154.1,203.4 163.7,206.2 173.3,207.8 182.9,209.8 192.5,211.6 202.2,213.0 211.8,213.9 221.4,215.6 231.0,216.6 240.6,217.5 250.2,218.0 259.8,218.8 269.4,219.2 279.0,220.6 288.6,220.6 298.3,221.6 307.9,221.8 317.5,222.2 327.1,222.8 336.7,223.1 346.3,223.6 355.9,224.3 365.5,224.6 375.1,224.8 384.7,225.2 394.4,225.5 404.0,225.7 413.6,225.8 423.2,225.9 432.8,226.5 442.4,226.7 452.0,227.0 461.6,227.4 471.2,227.8 480.8,227.6 490.5,227.9 500.1,227.9 509.7,228.2 519.3,228.6 528.9,228.6 538.5,228.6 548.1,228.6 557.7,229.1 567.3,229.2 576.9,229.7 586.6,229.9 596.2,229.9 605.8,229.9 615.4,230.4 625.0,230.2"/>
+            <polyline fill="none" stroke="#2563eb" stroke-width="2.5" points="58.0,130.4 67.6,101.0 77.2,78.6 86.8,83.5 96.4,71.6 106.1,66.0 115.7,66.7 125.3,66.7 134.9,66.7 144.5,66.7 154.1,65.3 163.7,63.2 173.3,66.7 182.9,63.9 192.5,62.5 202.2,61.1 211.8,61.1 221.4,61.1 231.0,61.8 240.6,66.7 250.2,61.8 259.8,60.4 269.4,61.1 279.0,59.0 288.6,61.8 298.3,61.1 307.9,59.0 317.5,59.7 327.1,60.4 336.7,57.6 346.3,58.3 355.9,58.3 365.5,55.5 375.1,56.2 384.7,60.4 394.4,56.2 404.0,59.7 413.6,59.0 423.2,56.2 432.8,59.0 442.4,56.2 452.0,57.6 461.6,58.3 471.2,58.3 480.8,58.3 490.5,56.9 500.1,56.2 509.7,60.4 519.3,56.9 528.9,60.4 538.5,54.8 548.1,57.6 557.7,57.6 567.3,55.5 576.9,54.8 586.6,55.5 596.2,55.5 605.8,54.1 615.4,56.9 625.0,57.6"/>
+            <text x="341.5" y="288" text-anchor="middle" font-family="Malgun Gothic, sans-serif" font-size="12" fill="#475569">학습 에포크 (Epoch 1 ~ 60)</text>
+            <rect x="440" y="56" width="170" height="46" rx="6" fill="#ffffff" stroke="#cbd5e1"/>
+            <line x1="452" y1="71" x2="474" y2="71" stroke="#2563eb" stroke-width="2.5"/><text x="482" y="75" font-family="Malgun Gothic, sans-serif" font-size="11" fill="#1e293b">테스트 정확도 (%)</text>
+            <line x1="452" y1="90" x2="474" y2="90" stroke="#e11d48" stroke-width="2.2"/><text x="482" y="94" font-family="Malgun Gothic, sans-serif" font-size="11" fill="#1e293b">교차 엔트로피 손실</text>
+          </svg>
+        </div>
+
+        <div style="background:#ffffff;border:1px solid var(--border);border-radius:12px;padding:10px;overflow-x:auto;">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 400" style="width:100%;height:auto;display:block;">
+            <rect width="100%" height="100%" fill="#ffffff"/>
+            <text x="270" y="24" text-anchor="middle" font-family="Malgun Gothic, sans-serif" font-size="14" font-weight="bold" fill="#191f28">테스트 데이터(300장) 오차 행렬 (정확도 94.00%)</text>
+            <text x="290" y="48" text-anchor="middle" font-family="Malgun Gothic, sans-serif" font-size="12" fill="#475569">예측 클래스 (Predicted)</text>
+            <text x="125" y="104" text-anchor="end" font-family="Consolas, sans-serif" font-size="11.5" font-weight="bold" fill="#334155">Normal</text>
+            <text x="166" y="62" text-anchor="middle" font-family="Consolas, sans-serif" font-size="11" font-weight="bold" fill="#334155">Normal</text>
+            <rect x="135" y="68" width="59" height="59" rx="6" fill="#2563eb" stroke="#cbd5e1"/><text x="164.5" y="103" text-anchor="middle" font-family="Consolas, monospace" font-size="14" font-weight="bold" fill="#ffffff">60</text>
+            <rect x="197" y="68" width="59" height="59" rx="6" fill="#f1f5f9" stroke="#cbd5e1"/><text x="226.5" y="103" text-anchor="middle" font-family="Consolas, monospace" font-size="14" font-weight="bold" fill="#334155">0</text>
+            <rect x="259" y="68" width="59" height="59" rx="6" fill="#f1f5f9" stroke="#cbd5e1"/><text x="288.5" y="103" text-anchor="middle" font-family="Consolas, monospace" font-size="14" font-weight="bold" fill="#334155">0</text>
+            <rect x="321" y="68" width="59" height="59" rx="6" fill="#f1f5f9" stroke="#cbd5e1"/><text x="350.5" y="103" text-anchor="middle" font-family="Consolas, monospace" font-size="14" font-weight="bold" fill="#334155">0</text>
+            <rect x="383" y="68" width="59" height="59" rx="6" fill="#f1f5f9" stroke="#cbd5e1"/><text x="412.5" y="103" text-anchor="middle" font-family="Consolas, monospace" font-size="14" font-weight="bold" fill="#334155">0</text>
+            <text x="125" y="166" text-anchor="end" font-family="Consolas, sans-serif" font-size="11.5" font-weight="bold" fill="#334155">Center</text>
+            <text x="228" y="62" text-anchor="middle" font-family="Consolas, sans-serif" font-size="11" font-weight="bold" fill="#334155">Center</text>
+            <rect x="135" y="130" width="59" height="59" rx="6" fill="#f1f5f9" stroke="#cbd5e1"/><text x="164.5" y="165" text-anchor="middle" font-family="Consolas, monospace" font-size="14" font-weight="bold" fill="#e11d48">1</text>
+            <rect x="197" y="130" width="59" height="59" rx="6" fill="#2563eb" fill-opacity="0.97" stroke="#cbd5e1"/><text x="226.5" y="165" text-anchor="middle" font-family="Consolas, monospace" font-size="14" font-weight="bold" fill="#ffffff">58</text>
+            <rect x="259" y="130" width="59" height="59" rx="6" fill="#f1f5f9" stroke="#cbd5e1"/><text x="288.5" y="165" text-anchor="middle" font-family="Consolas, monospace" font-size="14" font-weight="bold" fill="#334155">0</text>
+            <rect x="321" y="130" width="59" height="59" rx="6" fill="#f1f5f9" stroke="#cbd5e1"/><text x="350.5" y="165" text-anchor="middle" font-family="Consolas, monospace" font-size="14" font-weight="bold" fill="#e11d48">1</text>
+            <rect x="383" y="130" width="59" height="59" rx="6" fill="#f1f5f9" stroke="#cbd5e1"/><text x="412.5" y="165" text-anchor="middle" font-family="Consolas, monospace" font-size="14" font-weight="bold" fill="#334155">0</text>
+            <text x="125" y="228" text-anchor="end" font-family="Consolas, sans-serif" font-size="11.5" font-weight="bold" fill="#334155">Edge-Ring</text>
+            <text x="290" y="62" text-anchor="middle" font-family="Consolas, sans-serif" font-size="11" font-weight="bold" fill="#334155">Edge-Ring</text>
+            <rect x="135" y="192" width="59" height="59" rx="6" fill="#f1f5f9" stroke="#cbd5e1"/><text x="164.5" y="227" text-anchor="middle" font-family="Consolas, monospace" font-size="14" font-weight="bold" fill="#334155">0</text>
+            <rect x="197" y="192" width="59" height="59" rx="6" fill="#f1f5f9" stroke="#cbd5e1"/><text x="226.5" y="227" text-anchor="middle" font-family="Consolas, monospace" font-size="14" font-weight="bold" fill="#334155">0</text>
+            <rect x="259" y="192" width="59" height="59" rx="6" fill="#2563eb" stroke="#cbd5e1"/><text x="288.5" y="227" text-anchor="middle" font-family="Consolas, monospace" font-size="14" font-weight="bold" fill="#ffffff">60</text>
+            <rect x="321" y="192" width="59" height="59" rx="6" fill="#f1f5f9" stroke="#cbd5e1"/><text x="350.5" y="227" text-anchor="middle" font-family="Consolas, monospace" font-size="14" font-weight="bold" fill="#334155">0</text>
+            <rect x="383" y="192" width="59" height="59" rx="6" fill="#f1f5f9" stroke="#cbd5e1"/><text x="412.5" y="227" text-anchor="middle" font-family="Consolas, monospace" font-size="14" font-weight="bold" fill="#334155">0</text>
+            <text x="125" y="290" text-anchor="end" font-family="Consolas, sans-serif" font-size="11.5" font-weight="bold" fill="#334155">Scratch</text>
+            <text x="352" y="62" text-anchor="middle" font-family="Consolas, sans-serif" font-size="11" font-weight="bold" fill="#334155">Scratch</text>
+            <rect x="135" y="254" width="59" height="59" rx="6" fill="#f1f5f9" stroke="#cbd5e1"/><text x="164.5" y="289" text-anchor="middle" font-family="Consolas, monospace" font-size="14" font-weight="bold" fill="#334155">0</text>
+            <rect x="197" y="254" width="59" height="59" rx="6" fill="#f1f5f9" stroke="#cbd5e1"/><text x="226.5" y="289" text-anchor="middle" font-family="Consolas, monospace" font-size="14" font-weight="bold" fill="#e11d48">1</text>
+            <rect x="259" y="254" width="59" height="59" rx="6" fill="#f1f5f9" stroke="#cbd5e1"/><text x="288.5" y="289" text-anchor="middle" font-family="Consolas, monospace" font-size="14" font-weight="bold" fill="#334155">0</text>
+            <rect x="321" y="254" width="59" height="59" rx="6" fill="#2563eb" fill-opacity="0.93" stroke="#cbd5e1"/><text x="350.5" y="289" text-anchor="middle" font-family="Consolas, monospace" font-size="14" font-weight="bold" fill="#ffffff">55</text>
+            <rect x="383" y="254" width="59" height="59" rx="6" fill="#f1f5f9" stroke="#cbd5e1"/><text x="412.5" y="289" text-anchor="middle" font-family="Consolas, monospace" font-size="14" font-weight="bold" fill="#e11d48">4</text>
+            <text x="125" y="352" text-anchor="end" font-family="Consolas, sans-serif" font-size="11.5" font-weight="bold" fill="#334155">Local</text>
+            <text x="414" y="62" text-anchor="middle" font-family="Consolas, sans-serif" font-size="11" font-weight="bold" fill="#334155">Local</text>
+            <rect x="135" y="316" width="59" height="59" rx="6" fill="#f1f5f9" stroke="#cbd5e1"/><text x="164.5" y="351" text-anchor="middle" font-family="Consolas, monospace" font-size="14" font-weight="bold" fill="#334155">0</text>
+            <rect x="197" y="316" width="59" height="59" rx="6" fill="#f1f5f9" stroke="#cbd5e1"/><text x="226.5" y="351" text-anchor="middle" font-family="Consolas, monospace" font-size="14" font-weight="bold" fill="#334155">0</text>
+            <rect x="259" y="316" width="59" height="59" rx="6" fill="#f1f5f9" stroke="#cbd5e1"/><text x="288.5" y="351" text-anchor="middle" font-family="Consolas, monospace" font-size="14" font-weight="bold" fill="#334155">0</text>
+            <rect x="321" y="316" width="59" height="59" rx="6" fill="#f1f5f9" stroke="#cbd5e1"/><text x="350.5" y="351" text-anchor="middle" font-family="Consolas, monospace" font-size="14" font-weight="bold" fill="#e11d48">11</text>
+            <rect x="383" y="316" width="59" height="59" rx="6" fill="#2563eb" fill-opacity="0.85" stroke="#cbd5e1"/><text x="412.5" y="351" text-anchor="middle" font-family="Consolas, monospace" font-size="14" font-weight="bold" fill="#ffffff">49</text>
+          </svg>
+        </div>
+      </div>
+
+      <!-- 정량 지표 표 -->
+      <div style="overflow-x:auto;margin-top:18px;">
+        <table class="tt-table">
+          <thead>
+            <tr>
+              <th>불량 유형 (Class)</th>
+              <th>테스트 샘플 수</th>
+              <th>정밀도 (Precision)</th>
+              <th>재현율 (Recall)</th>
+              <th>F1-Score</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>Normal (정상)</strong></td><td>60</td><td>98.36%</td><td>100.00%</td><td class="mono-val">99.17%</td></tr>
+            <tr><td><strong>Center (중앙 집중)</strong></td><td>60</td><td>98.31%</td><td>96.67%</td><td class="mono-val">97.48%</td></tr>
+            <tr><td><strong>Edge-Ring (외곽 링)</strong></td><td>60</td><td>100.00%</td><td>100.00%</td><td class="mono-val">100.00%</td></tr>
+            <tr><td><strong>Scratch (스크래치)</strong></td><td>60</td><td>82.09%</td><td>91.67%</td><td class="mono-val">86.61%</td></tr>
+            <tr><td><strong>Local (국소 군집)</strong></td><td>60</td><td>92.45%</td><td>81.67%</td><td class="mono-val">86.73%</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 4. 오차 분석 및 고찰 -->
+    <section class="card mb-20">
+      <span class="section-kicker">04 · ERROR ANALYSIS & DISCUSSION</span>
+      <h3 style="margin-bottom:8px;">오분류 원인 고찰 및 후속 개선 방향</h3>
+      <p class="muted" style="margin-bottom:8px;">
+        오차 행렬 분석 결과, <code>Normal</code>, <code>Center</code>, <code>Edge-Ring</code> 세 클래스는 반경 통계량(f₁, f₂)과 전체 밀도(f₀)에 의해 F1-Score 97.4%~100.0%로 명확히 분리되었습니다. 반면 전체 18건의 오분류 중 15건은 <strong>Local(국소 군집)과 Scratch(선형 스크래치) 사이의 경계 영역</strong>에서 발생했습니다.
+      </p>
+      <p class="muted" style="margin-bottom:0;">
+        이는 작은 국소 오염 클러스터 내부에서 확률적 다이 결손이 발생할 때 2차원 공분산의 주축 고유값(λ₁)이 부축(λ₂)보다 커져 짧은 스크래치 패턴과 유사한 선형성 지수(f₄)를 나타내기 때문입니다. 향후 직선 궤적을 직접 투표 방식으로 검출하는 <strong>허프 변환(Hough Transform) 특징</strong>을 추가하거나, 21×21 격자 텐서를 직접 입력받는 <strong>2차원 합성곱 신경망(2D CNN)</strong>으로 확장하면 두 클래스 간 분리도를 크게 높일 수 있습니다.
+      </p>
+    </section>
+
+    <!-- 5. Python 핵심 구현 코드 -->
+    <section class="card">
+      <div class="card-title-row">
+        <div>
+          <span class="section-kicker">05 · PYTHON IMPLEMENTATION</span>
+          <h3>특징 벡터 추출 및 2층 신경망 역전파 핵심 코드 (Python 3.12)</h3>
+        </div>
+        <button id="copy-py-btn" class="btn btn-secondary" style="padding:7px 13px;font-size:0.8rem;" type="button">코드 복사</button>
+      </div>
+      <p class="muted">외부 패키지 설치 없이 표준 <code>math</code> · <code>random</code> 모듈만으로 어디서나 동일 결과를 재현할 수 있는 핵심 알고리즘 코드입니다.</p>
+      <pre class="code-block" id="py-source-block"># 1. 2D 공분산 고유값 기반 선형성(f4) 및 6차원 공간 특징 벡터 추출
+def extract_features(grid, valid_dies, grid_size=21):
+    defects = [d for d in valid_dies if grid[d["r"]][d["c"]] == 1]
+    n_def = len(defects)
+    if n_def == 0:
+        return [0.0] * 6
+
+    density = n_def / len(valid_dies)
+    center_ratio = sum(1 for d in defects if d["nd"] &lt; 0.42) / n_def
+    edge_ratio = sum(1 for d in defects if d["nd"] &gt; 0.74) / n_def
+    mean_nd = sum(d["nd"] for d in defects) / n_def
+    radial_std = math.sqrt(sum((d["nd"] - mean_nd) ** 2 for d in defects) / n_def)
+
+    mean_r = sum(d["nr"] for d in defects) / n_def
+    mean_c = sum(d["nc"] for d in defects) / n_def
+    srr = sum((d["nr"] - mean_r) ** 2 for d in defects)
+    scc = sum((d["nc"] - mean_c) ** 2 for d in defects)
+    src = sum((d["nr"] - mean_r) * (d["nc"] - mean_c) for d in defects)
+    trace = srr + scc
+    linearity = (math.sqrt(max(0.0, trace**2 - 4.0 * (srr * scc - src**2))) / trace) if trace &gt; 1e-6 else 0.0
+
+    neighbor_sum = 0.0
+    for d in defects:
+        hits = sum(
+            1 for dr in (-1, 0, 1) for dc in (-1, 0, 1)
+            if (dr or dc) and 0 &lt;= d["r"] + dr &lt; grid_size and 0 &lt;= d["c"] + dc &lt; grid_size
+            and grid[d["r"] + dr][d["c"] + dc] == 1
+        )
+        neighbor_sum += hits / 8.0
+    cluster_score = min(1.0, (neighbor_sum / n_def) * 1.5)
+    return [min(1.0, density * 3.5), center_ratio, edge_ratio, min(1.0, radial_std * 2.5), linearity, cluster_score]
+
+# 2. 2층 다층 퍼셉트론 (6 -&gt; 16 ReLU -&gt; 5 Softmax) 순전파 및 역전파 학습
+class SimpleMLP:
+    def __init__(self, in_dim=6, hid_dim=16, out_dim=5):
+        s1, s2 = math.sqrt(2.0 / in_dim), math.sqrt(2.0 / hid_dim)
+        self.W1 = [[random.gauss(0, s1) for _ in range(hid_dim)] for _ in range(in_dim)]
+        self.b1 = [0.0] * hid_dim
+        self.W2 = [[random.gauss(0, s2) for _ in range(out_dim)] for _ in range(hid_dim)]
+        self.b2 = [0.0] * out_dim
+
+    def forward(self, x):
+        z1 = [sum(x[i] * self.W1[i][j] for i in range(6)) + self.b1[j] for j in range(16)]
+        h = [v if v &gt; 0.0 else 0.0 for v in z1]
+        z2 = [sum(h[j] * self.W2[j][k] for j in range(16)) + self.b2[k] for k in range(5)]
+        m = max(z2)
+        exps = [math.exp(v - m) for v in z2]
+        s = sum(exps)
+        return z1, h, [e / s for e in exps]</pre>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p><strong>SemiLab</strong> · 반도체 공정 · 회로 · 산업 오픈 데이터랩</p>
+    <div class="footer-links">
+      <a href="index.html">시뮬레이터</a>
+      <a href="valuechain.html">밸류체인</a>
+      <a href="tools.html">공학 계산기</a>
+      <a href="quiz.html">실력 진단</a>
+      <a href="guide.html">개념 가이드</a>
+      <a href="research.html">탐구 리포트</a>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+  <script>
+    // 5대 웨이퍼 불량 샘플 고해상도 캔버스 렌더링 (다크모드/라이트모드 자동 대응)
+    (function renderResearchWaferSamples() {
+      const canvas = document.getElementById('research-samples-canvas');
+      if (!canvas) return;
+      const LW = 860, LH = 195;
+      const ctx = setupHiDPICanvas(canvas, LW, LH);
+
+      const G = 21, C = 10, R = 9.7;
+      const dies = [];
+      for (let r = 0; r < G; r++) {
+        for (let c = 0; c < G; c++) {
+          const d = Math.hypot(r - C, c - C);
+          if (d <= R) dies.push({ r, c, nr: (r - C) / R, nc: (c - C) / R, nd: d / R });
+        }
+      }
+
+      // 고정 시드 의사난수로 항상 깔끔하고 일관된 대표 샘플 표현
+      let seed = 42;
+      function rand() { seed = (seed * 1664525 + 1013904223) % 4294967296; return seed / 4294967296; }
+
+      const types = [
+        { id: 'normal', label: 'Normal (정상)' },
+        { id: 'center', label: 'Center (중앙 집중)' },
+        { id: 'edge', label: 'Edge-Ring (외곽 링)' },
+        { id: 'scratch', label: 'Scratch (스크래치)' },
+        { id: 'local', label: 'Local (국소 군집)' }
+      ];
+
+      const grids = types.map((t) => {
+        const g = Array.from({ length: G }, () => Array(G).fill(-1));
+        dies.forEach((d) => {
+          let fail = rand() < 0.018 ? 1 : 0;
+          if (t.id === 'center' && d.nd < 0.36 && rand() < 0.86) fail = 1;
+          if (t.id === 'edge' && d.nd > 0.77 && rand() < 0.86) fail = 1;
+          if (t.id === 'scratch' && Math.abs(d.nc * 0.72 - d.nr * 0.69 + 0.05) < 0.08 && Math.abs(d.nr) < 0.8 && rand() < 0.92) fail = 1;
+          if (t.id === 'local' && Math.hypot(d.nr - 0.38, d.nc + 0.36) < 0.26 && rand() < 0.88) fail = 1;
+          g[d.r][d.c] = fail;
+        });
+        return { label: t.label, grid: g };
+      });
+
+      function draw() {
+        const p = getCanvasPalette();
+        ctx.fillStyle = p.bg;
+        ctx.fillRect(0, 0, LW, LH);
+        const cell = 6.3;
+
+        grids.forEach((item, idx) => {
+          const ox = 20 + idx * 169;
+          const oy = 18;
+          const cx = ox + (G * cell) / 2;
+          const cy = oy + (G * cell) / 2;
+
+          ctx.beginPath();
+          ctx.arc(cx, cy, R * cell + 3, 0, Math.PI * 2);
+          ctx.strokeStyle = p.border;
+          ctx.lineWidth = 1.2;
+          ctx.stroke();
+
+          dies.forEach((d) => {
+            const st = item.grid[d.r][d.c];
+            ctx.fillStyle = st === 1 ? p.danger : p.success;
+            ctx.globalAlpha = st === 1 ? 0.92 : 0.24;
+            ctx.fillRect(ox + d.c * cell + 0.6, oy + d.r * cell + 0.6, cell - 1.2, cell - 1.2);
+            ctx.globalAlpha = 1;
+          });
+
+          drawText(ctx, item.label, cx, 176, p.ink, '12px');
+        });
+      }
+
+      redrawHooks.push(draw);
+      draw();
+    })();
+
+    // Python 코드 복사 버튼
+    const copyPyBtn = document.getElementById('copy-py-btn');
+    copyPyBtn.addEventListener('click', () => {
+      copyTextSafe(document.getElementById('py-source-block').textContent, () => {
+        copyPyBtn.textContent = '복사 완료';
+        setTimeout(() => { copyPyBtn.textContent = '코드 복사'; }, 2200);
+      });
+    });
+  </script>
+</body>
+</html>

@@ -8,6 +8,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initTopbarObserver();
   initMobileBottomNav();
   initGlobalHelpSystem();
+  initPwaAndVisitorCounter();
   initThemeToggle();
   initTabs();
   if (document.getElementById('fab-canvas')) initFabSimulator();
@@ -251,6 +252,216 @@ function initGlobalHelpSystem() {
   });
 
   renderGlossary('');
+}
+
+// ============================================================================
+// PWA 스마트폰·PC 앱 설치 엔진 & 실시간 방문자 카운터 (전 페이지 공통)
+// ============================================================================
+let deferredPwaPrompt = null;
+
+window.addEventListener('beforeinstallprompt', (e) => {
+  e.preventDefault();
+  deferredPwaPrompt = e;
+});
+
+function initPwaAndVisitorCounter() {
+  // 1. 서비스워커 등록 (온라인 시 최신 화면 우선 + 오프라인 실행 지원)
+  if ('serviceWorker' in navigator && window.location.protocol.startsWith('http')) {
+    navigator.serviceWorker.register('./sw.js').catch(() => {});
+  }
+
+  // 2. 이미 앱으로 설치되어 실행 중인지 감지
+  const isStandalone =
+    (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) ||
+    window.navigator.standalone === true;
+
+  const helpBtn = document.getElementById('global-help-btn') || document.getElementById('theme-toggle');
+  if (helpBtn && !isStandalone && !document.getElementById('pwa-install-trigger')) {
+    const installBtn = document.createElement('button');
+    installBtn.id = 'pwa-install-trigger';
+    installBtn.type = 'button';
+    installBtn.className = 'pwa-install-btn';
+    installBtn.textContent = '앱 설치';
+    helpBtn.parentNode.insertBefore(installBtn, helpBtn);
+
+    const modal = document.createElement('div');
+    modal.id = 'pwa-guide-modal';
+    modal.className = 'pwa-modal-backdrop hidden';
+    modal.innerHTML = `
+      <div class="pwa-modal-card" role="dialog" aria-label="SemiLab 앱 설치 방법">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+          <div style="display:flex;align-items:center;gap:10px;">
+            <img src="icon-192.png" alt="SemiLab 아이콘" style="width:38px;height:38px;border-radius:9px;" />
+            <div>
+              <strong style="font-size:1rem;display:block;color:var(--text);">SemiLab 홈 화면 앱 설치</strong>
+              <span style="font-size:0.76rem;color:var(--text-muted);">앱스토어 없이 3초 만에 전체화면 앱으로 실행됩니다</span>
+            </div>
+          </div>
+          <button id="pwa-guide-close" type="button" class="btn btn-secondary" style="padding:5px 10px;font-size:0.78rem;">닫기</button>
+        </div>
+
+        <div class="control-box" style="padding:12px 13px;font-size:0.82rem;display:flex;flex-direction:column;gap:8px;">
+          <div>
+            <strong style="color:var(--primary);">아이폰 · 아이패드 (Safari)</strong>
+            <div style="color:var(--text-sub);margin-top:2px;">화면 아래 가운데 <strong>[공유(□↑)]</strong> 버튼을 누른 뒤 <strong>[홈 화면에 추가]</strong>를 선택하세요.</div>
+          </div>
+          <div style="border-top:1px solid var(--border);padding-top:7px;">
+            <strong style="color:var(--primary);">갤럭시 · 안드로이드 (크롬 · 삼성인터넷)</strong>
+            <div style="color:var(--text-sub);margin-top:2px;">우측 상단 메뉴 <strong>[⋮]</strong> 또는 하단 줄 3개 메뉴에서 <strong>[앱 설치]</strong> 또는 <strong>[홈 화면에 추가]</strong>를 누르세요.</div>
+          </div>
+          <div style="border-top:1px solid var(--border);padding-top:7px;">
+            <strong style="color:var(--primary);">PC · 노트북 (크롬 · 엣지)</strong>
+            <div style="color:var(--text-sub);margin-top:2px;">주소창 오른쪽 끝의 <strong>[모니터 다운로드(앱 설치)]</strong> 아이콘을 클릭하면 바탕화면 앱으로 설치됩니다.</div>
+          </div>
+        </div>
+      </div>
+    `;
+    document.body.appendChild(modal);
+
+    installBtn.addEventListener('click', async () => {
+      if (deferredPwaPrompt) {
+        deferredPwaPrompt.prompt();
+        try {
+          const choice = await deferredPwaPrompt.userChoice;
+          if (choice && choice.outcome === 'accepted') {
+            installBtn.classList.add('hidden');
+          }
+        } catch (_) {}
+        deferredPwaPrompt = null;
+      } else {
+        modal.classList.remove('hidden');
+      }
+    });
+
+    document.getElementById('pwa-guide-close').addEventListener('click', () => modal.classList.add('hidden'));
+    modal.addEventListener('click', (e) => {
+      if (e.target === modal) modal.classList.add('hidden');
+    });
+
+    window.addEventListener('appinstalled', () => {
+      installBtn.classList.add('hidden');
+      modal.classList.add('hidden');
+    });
+  }
+
+  // 3. 실시간 오늘 방문 · 누적 방문자 카운터 주입
+  initLiveVisitorCounter(isStandalone);
+}
+
+async function initLiveVisitorCounter(isStandalone) {
+  const footer = document.querySelector('.site-footer');
+  if (!footer || document.getElementById('global-visitor-bar')) return;
+
+  const bar = document.createElement('div');
+  bar.id = 'global-visitor-bar';
+  bar.className = 'visitor-counter-bar';
+  bar.innerHTML = `<span><i class="live-dot"></i>방문자 집계 확인 중...</span>`;
+  footer.appendChild(bar);
+
+  // 한국 시간(KST) 오늘 날짜 키 산출 (자정마다 오늘 방문자 새로 집계)
+  const now = new Date();
+  const kst = new Date(now.getTime() + now.getTimezoneOffset() * 60000 + 9 * 3600000);
+  const dayKey = `day-${kst.getFullYear()}${String(kst.getMonth() + 1).padStart(2, '0')}${String(kst.getDate()).padStart(2, '0')}`;
+
+  // 한 번 접속해 여러 메뉴를 눌러도 중복 카운트되지 않도록 세션당 1회만 +1 증가
+  let alreadyCounted = false;
+  let cachedTotal = null;
+  let cachedToday = null;
+  try {
+    alreadyCounted = sessionStorage.getItem('semilab_counted_day') === dayKey;
+    cachedTotal = Number(sessionStorage.getItem('semilab_cached_total')) || null;
+    cachedToday = Number(sessionStorage.getItem('semilab_cached_today')) || null;
+  } catch (_) {}
+
+  const renderBadge = (todayCnt, totalCnt, isLocalOnly = false) => {
+    const appTag = isStandalone ? ' · 앱 모드 실행 중' : '';
+    if (isLocalOnly) {
+      bar.innerHTML = `<span><i class="live-dot"></i>내 기기 누적 접속 <strong>${totalCnt.toLocaleString()}회</strong>${appTag}</span>`;
+      return;
+    }
+    const text = `오늘 방문 <strong>${todayCnt.toLocaleString()}명</strong> · 누적 방문 <strong>${totalCnt.toLocaleString()}명</strong>${appTag}`;
+    bar.innerHTML = `<span><i class="live-dot"></i>${text}</span>`;
+
+    // 홈 화면 상단 전광판 옆에도 깔끔하게 방문자 배지 표시
+    const homeLiveHead = document.querySelector('.live-ticker-head > div');
+    if (homeLiveHead && !document.getElementById('home-visitor-pill')) {
+      const pill = document.createElement('span');
+      pill.id = 'home-visitor-pill';
+      pill.className = 'pill';
+      pill.style.fontVariantNumeric = 'tabular-nums';
+      pill.textContent = `오늘 ${todayCnt.toLocaleString()} · 누적 ${totalCnt.toLocaleString()}명`;
+      homeLiveHead.prepend(pill);
+    }
+  };
+
+  // 로컬 파일(file://) 환경에서는 기기 내 방문 횟수로 깔끔하게 표시
+  if (!window.location.protocol.startsWith('http')) {
+    let localHits = 1;
+    try {
+      localHits = (Number(localStorage.getItem('semilab_local_visits_v1')) || 0) + (alreadyCounted ? 0 : 1);
+      localStorage.setItem('semilab_local_visits_v1', String(localHits));
+      sessionStorage.setItem('semilab_counted_day', dayKey);
+    } catch (_) {}
+    renderBadge(localHits, localHits, true);
+    return;
+  }
+
+  // 이미 이번 탭 세션에서 집계했다면 캐시된 숫자를 즉시 표시
+  if (alreadyCounted && cachedTotal && cachedToday) {
+    renderBadge(cachedToday, cachedTotal, false);
+    return;
+  }
+
+  // 1순위: CounterAPI 공개 카운터 -> 2순위: Abacus 공개 카운터 -> 3순위: 로컬 폴백
+  try {
+    const ns = 'kimsihoo110214-semilab';
+    const [resTotal, resToday] = await Promise.all([
+      fetch(`https://api.counterapi.dev/v1/${ns}/total/up`),
+      fetch(`https://api.counterapi.dev/v1/${ns}/${dayKey}/up`)
+    ]);
+    if (resTotal.ok && resToday.ok) {
+      const jTotal = await resTotal.json();
+      const jToday = await resToday.json();
+      const totalVal = Number(jTotal.count) || 1;
+      const todayVal = Number(jToday.count) || 1;
+      try {
+        sessionStorage.setItem('semilab_counted_day', dayKey);
+        sessionStorage.setItem('semilab_cached_total', String(totalVal));
+        sessionStorage.setItem('semilab_cached_today', String(todayVal));
+      } catch (_) {}
+      renderBadge(todayVal, totalVal, false);
+      return;
+    }
+  } catch (_) {}
+
+  try {
+    const ns2 = 'kimsihoo110214-eng.github.io';
+    const [rTot, rDay] = await Promise.all([
+      fetch(`https://abacus.jasoncameron.dev/hit/${ns2}/total`),
+      fetch(`https://abacus.jasoncameron.dev/hit/${ns2}/${dayKey}`)
+    ]);
+    if (rTot.ok && rDay.ok) {
+      const jt = await rTot.json();
+      const jd = await rDay.json();
+      const totalVal = Number(jt.value) || 1;
+      const todayVal = Number(jd.value) || 1;
+      try {
+        sessionStorage.setItem('semilab_counted_day', dayKey);
+        sessionStorage.setItem('semilab_cached_total', String(totalVal));
+        sessionStorage.setItem('semilab_cached_today', String(todayVal));
+      } catch (_) {}
+      renderBadge(todayVal, totalVal, false);
+      return;
+    }
+  } catch (_) {}
+
+  // 광고 차단기 등으로 외부 카운터가 막혔을 때도 깨짐 없이 로컬 접속 횟수 표시
+  let fallbackHits = 1;
+  try {
+    fallbackHits = (Number(localStorage.getItem('semilab_local_visits_v1')) || 0) + 1;
+    localStorage.setItem('semilab_local_visits_v1', String(fallbackHits));
+  } catch (_) {}
+  renderBadge(fallbackHits, fallbackHits, true);
 }
 
 // 다크 모드 / 라이트 모드 전환 (전 페이지 공통)

@@ -1,0 +1,50 @@
+{
+  "name": "SemiLab — 반도체 시황 · 타이쿤 · 모의투자",
+  "short_name": "SemiLab",
+  "description": "실시간 반도체 시황·뉴스, 파운드리 타이쿤, 실전 모의투자, 논리회로 조립 퍼즐 및 나노·공정 시뮬레이터",
+  "lang": "ko",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#f8fafc",
+  "theme_color": "#2563eb",
+  "categories": ["education", "finance", "games", "utilities"],
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "파운드리 타이쿤",
+      "short_name": "타이쿤",
+      "description": "반도체 클린룸 경영 시뮬레이션 바로 실행",
+      "url": "./tycoon.html",
+      "icons": [{ "src": "icon-192.png", "sizes": "192x192" }]
+    },
+    {
+      "name": "반도체 실전 모의투자",
+      "short_name": "모의투자",
+      "description": "국내외 12종목 실시간 주가·환율 포트폴리오 게임",
+      "url": "./invest.html",
+      "icons": [{ "src": "icon-192.png", "sizes": "192x192" }]
+    },
+    {
+      "name": "논리회로 조립 퍼즐",
+      "short_name": "회로퍼즐",
+      "description": "NAND 게이트에서 CPU 전가산기까지 배선 퍼즐",
+      "url": "./circuit.html",
+      "icons": [{ "src": "icon-192.png", "sizes": "192x192" }]
+    }
+  ]
+}

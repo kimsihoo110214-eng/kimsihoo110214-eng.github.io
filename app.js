@@ -6,12 +6,52 @@ const redrawHooks = [];
 
 document.addEventListener('DOMContentLoaded', () => {
   initTopbarObserver();
+  initMobileBottomNav();
   initThemeToggle();
   initTabs();
   if (document.getElementById('fab-canvas')) initFabSimulator();
   if (document.getElementById('wafer-canvas')) initWaferAnalyzer();
   if (document.getElementById('gate-canvas')) initCpuDesigner();
 });
+
+// 스마트폰(<=768px) 하단 고정 네이티브 앱 탭바 자동 주입
+function initMobileBottomNav() {
+  if (document.querySelector('.mobile-bottom-nav')) return;
+  const path = (window.location.pathname.split('/').pop() || 'index.html').toLowerCase();
+  const activeHub =
+    path === 'tycoon.html' ? 'tycoon' :
+    (path === 'market.html' || path === 'valuechain.html') ? 'market' :
+    path === 'tools.html' ? 'tools' :
+    (path === 'guide.html' || path === 'quiz.html' || path === 'research.html' || path.startsWith('topic-')) ? 'guide' :
+    'home';
+
+  const nav = document.createElement('nav');
+  nav.className = 'mobile-bottom-nav';
+  nav.setAttribute('aria-label', '모바일 하단 메뉴');
+  nav.innerHTML = `
+    <a href="index.html" class="mb-nav-item ${activeHub === 'home' ? 'active' : ''}">
+      <svg viewBox="0 0 24 24"><path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>
+      <span>홈·시황</span>
+    </a>
+    <a href="tycoon.html" class="mb-nav-item ${activeHub === 'tycoon' ? 'active' : ''}">
+      <svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M7 7V4h10v3M8 13h8"/></svg>
+      <span>타이쿤</span>
+    </a>
+    <a href="market.html" class="mb-nav-item ${activeHub === 'market' ? 'active' : ''}">
+      <svg viewBox="0 0 24 24"><path d="M4 19h16M7 15l3-4 4 3 4-6"/></svg>
+      <span>시장·기업</span>
+    </a>
+    <a href="tools.html" class="mb-nav-item ${activeHub === 'tools' ? 'active' : ''}">
+      <svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 7h8M8 12h2M14 12h2M8 16h2M14 16h2"/></svg>
+      <span>계산기</span>
+    </a>
+    <a href="guide.html" class="mb-nav-item ${activeHub === 'guide' ? 'active' : ''}">
+      <svg viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v19H6.5A2.5 2.5 0 0 1 4 18.5v-14A2.5 2.5 0 0 1 6.5 2z"/></svg>
+      <span>백과·논문</span>
+    </a>
+  `;
+  document.body.appendChild(nav);
+}
 
 // 모바일·태블릿에서 상단 메뉴가 2줄로 줄바꿈될 때 하단 스티키 바 위치 자동 동기화
 function initTopbarObserver() {

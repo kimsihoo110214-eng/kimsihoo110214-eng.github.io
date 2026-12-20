@@ -9,6 +9,16 @@ document.addEventListener('DOMContentLoaded', () => {
 });
 
 const STORAGE_KEY = 'semilab_tycoon_v3';
+const BOARD_STORAGE_KEY = 'semilab_tycoon_board_v1';
+
+function escapeHtml(str) {
+  return String(str)
+    .replaceAll('&', '&amp;')
+    .replaceAll('<', '&lt;')
+    .replaceAll('>', '&gt;')
+    .replaceAll('"', '&quot;')
+    .replaceAll("'", '&#39;');
+}
 
 // 나노 미세화가 진행될수록 원판 단가·전력 소모·공정 난이도(수율 페널티)가 상승
 const PROCESS_NODES = [
@@ -179,6 +189,51 @@ function initFoundryTycoon() {
 
   const rankPillEl = document.getElementById('ty-rank-pill');
   const rivalsBoxEl = document.getElementById('ty-rivals-box');
+  const nickInputEl = document.getElementById('ty-nick-input');
+  const rankSubmitBtn = document.getElementById('ty-rank-submit-btn');
+  const shareFeedbackEl = document.getElementById('ty-share-feedback');
+  const rivalBannerEl = document.getElementById('ty-rival-banner');
+  const rivalTitleEl = document.getElementById('ty-rival-title');
+  const rivalStatusEl = document.getElementById('ty-rival-status');
+  const rivalBadgeEl = document.getElementById('ty-rival-badge');
+
+  // URL 쿼리 기반 1:1 친구 라이벌 도전장 파싱 (?rival=닉네임&share=24.5&node=7nm&shipped=150)
+  let urlRival = null;
+  try {
+    const params = new URLSearchParams(window.location.search);
+    const rName = (params.get('rival') || '').trim().slice(0, 14);
+    const rShare = Number(params.get('share'));
+    if (rName && Number.isFinite(rShare) && rShare > 0) {
+      urlRival = {
+        name: rName,
+        share: Math.min(59.5, Math.max(0.3, Number(rShare.toFixed(1)))),
+        node: (params.get('node') || '선단 공정').trim().slice(0, 20),
+        shipped: Math.max(0, Math.floor(Number(params.get('shipped')) || 0)),
+        beatenLogged: false
+      };
+    }
+  } catch (_) {}
+
+  function loadUserBoard() {
+    const seed = [
+      { name: '이천클린룸장인', share: 19.4 },
+      { name: '판교팹리스대표', share: 8.7 }
+    ];
+    try {
+      const raw = localStorage.getItem(BOARD_STORAGE_KEY);
+      if (!raw) return { nick: '', entries: seed };
+      const parsed = JSON.parse(raw);
+      const entries = Array.isArray(parsed.entries) && parsed.entries.length ? parsed.entries : seed;
+      return { nick: (parsed.nick || '').slice(0, 14), entries };
+    } catch (_) {
+      return { nick: '', entries: seed };
+    }
+  }
+
+  let userBoard = loadUserBoard();
+  if (nickInputEl && userBoard.nick) {
+    nickInputEl.value = userBoard.nick;
+  }
 
   const equipListEl = document.getElementById('ty-equip-list');
   const rndListEl = document.getElementById('ty-rnd-list');
@@ -652,19 +707,52 @@ function initFoundryTycoon() {
 
   function renderRivals() {
     const myShare = getMyMarketShare();
-    const list = [
-      ...RIVAL_FOUNDRIES.map((r) => ({ name: r.name, share: r.share, me: false })),
-      { name: '내 파운드리 (SemiLab)', share: myShare, me: true }
-    ].sort((a, b) => b.share - a.share);
+    const myLabel = userBoard.nick ? `내 파운드리 (${userBoard.nick})` : '내 파운드리 (SemiLab)';
 
+    const merged = [
+      ...RIVAL_FOUNDRIES.map((r) => ({ name: r.name, share: r.share, me: false, isRival: false })),
+      ...(userBoard.entries || [])
+        .filter((e) => e && e.name && e.name !== userBoard.nick)
+        .slice(0, 2)
+        .map((e) => ({ name: `[유저] ${e.name}`, share: Number(e.share) || 1.0, me: false, isRival: false })),
+      { name: myLabel, share: myShare, me: true, isRival: false }
+    ];
+
+    if (urlRival) {
+      merged.push({
+        name: `[라이벌] ${urlRival.name}`,
+        share: urlRival.share,
+        me: false,
+        isRival: true
+      });
+
+      if (rivalBannerEl) {
+        rivalBannerEl.classList.remove('hidden');
+        const diff = Number((myShare - urlRival.share).toFixed(1));
+        rivalTitleEl.textContent = `${urlRival.name} 님의 파운드리 도전장 (목표 점유율 ${urlRival.share.toFixed(1)}% · ${urlRival.node} · ${urlRival.shipped.toLocaleString()}장 출하)`;
+        if (diff > 0) {
+          rivalStatusEl.textContent = `내 현재 점유율 ${myShare.toFixed(1)}%로 라이벌을 +${diff.toFixed(1)}%p 추월했습니다! 역전 기록을 링크로 다시 공유해 보세요.`;
+          rivalBadgeEl.textContent = '라이벌 추월 성공!';
+          if (!urlRival.beatenLogged) {
+            urlRival.beatenLogged = true;
+            addLog(`[라이벌 격파] ${urlRival.name} 님의 점유율(${urlRival.share.toFixed(1)}%)을 추월했습니다!`);
+          }
+        } else {
+          rivalStatusEl.textContent = `현재 내 점유율 ${myShare.toFixed(1)}% — 추월까지 ${(Math.abs(diff) + 0.1).toFixed(1)}%p 남았습니다.`;
+          rivalBadgeEl.textContent = '추격 진행 중';
+        }
+      }
+    }
+
+    const list = merged.sort((a, b) => b.share - a.share);
     const myRank = list.findIndex((x) => x.me) + 1;
-    rankPillEl.textContent = myRank === 1 ? '세계 1위 달성!' : `세계 ${myRank}위 (${myShare}%)`;
+    rankPillEl.textContent = myRank === 1 ? '통합 1위 달성!' : `통합 ${myRank}위 (${myShare}%)`;
 
     rivalsBoxEl.innerHTML = list.map((item, idx) => `
-      <div class="rival-row ${item.me ? 'me' : ''}">
-        <span style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${idx + 1}. ${item.name}</span>
+      <div class="rival-row ${item.me ? 'me' : ''}" style="${item.isRival ? 'border:1px solid var(--warning);background:var(--warning-soft);padding:3px 6px;border-radius:7px;' : ''}">
+        <span style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${idx + 1}. ${escapeHtml(item.name)}</span>
         <div class="f-track" style="height:7px;">
-          <div class="f-fill" style="width:${Math.min(100, item.share * 1.65)}%;background:${item.me ? 'var(--primary)' : 'var(--border-strong)'};"></div>
+          <div class="f-fill" style="width:${Math.min(100, item.share * 1.65)}%;background:${item.me ? 'var(--primary)' : (item.isRival ? 'var(--warning)' : 'var(--border-strong)')};"></div>
         </div>
         <span class="mono-val" style="text-align:right;font-size:0.78rem;">${item.share.toFixed(1)}%</span>
       </div>
@@ -959,6 +1047,35 @@ function initFoundryTycoon() {
       renderRndList();
     });
   });
+
+  if (rankSubmitBtn && nickInputEl) {
+    rankSubmitBtn.addEventListener('click', () => {
+      const nick = (nickInputEl.value || '').trim().slice(0, 14) || '익명엔지니어';
+      nickInputEl.value = nick;
+      const myShare = getMyMarketShare();
+      const nodeName = PROCESS_NODES[state.unlockedNode].name;
+
+      userBoard.nick = nick;
+      const others = (userBoard.entries || []).filter((e) => e.name !== nick);
+      userBoard.entries = [{ name: nick, share: myShare }, ...others].slice(0, 4);
+      try {
+        localStorage.setItem(BOARD_STORAGE_KEY, JSON.stringify(userBoard));
+      } catch (_) {}
+
+      const shareUrl = `https://kimsihoo110214-eng.github.io/tycoon.html?rival=${encodeURIComponent(nick)}&share=${myShare}&node=${encodeURIComponent(nodeName)}&shipped=${state.shipped}`;
+      renderRivals();
+      saveState();
+
+      if (typeof copyTextSafe === 'function') {
+        copyTextSafe(shareUrl, () => {
+          if (shareFeedbackEl) {
+            shareFeedbackEl.textContent = `[${nick} · 점유율 ${myShare}%] 1:1 라이벌 도전 링크가 복사되었습니다! 친구에게 붙여넣기 하세요.`;
+          }
+          addLog(`랭킹 등록 완료 (${nick}, ${myShare}%) — 클립보드에 1:1 라이벌 도전 링크를 복사했습니다.`);
+        });
+      }
+    });
+  }
 
   document.getElementById('ty-reset-btn').addEventListener('click', () => {
     if (window.confirm('파운드리 타이쿤 데이터를 초기화하고 처음부터 도전할까요?')) {

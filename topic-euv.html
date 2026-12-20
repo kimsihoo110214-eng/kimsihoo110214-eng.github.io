@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>13.5nm EUV(극자외선) 노광 공정과 High-NA 광학 구조 심화 해설 | SemiLab</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 rx=%2220%22 fill=%22%232563eb%22/><rect x=%2226%22 y=%2226%22 width=%2248%22 height=%2248%22 rx=%226%22 fill=%22none%22 stroke=%22%23ffffff%22 stroke-width=%228%22/><rect x=%2240%22 y=%2240%22 width=%2220%22 height=%2220%22 fill=%22%23ffffff%22/></svg>" />
+  <script>try{if(localStorage.getItem('semilab_theme')==='dark')document.documentElement.classList.add('dark');}catch(_){}</script>
+
+  <meta name="google-site-verification" content="Ur_g23JDniR6DGO3N0t6eEWRQArmHTQAu9gILkPvXSY" />
+  <meta name="naver-site-verification" content="cd387622ad7636a2475b2f17da3a3381791ca767" />
+  <meta name="description" content="레일리 회절 한계 수식(CD = k1·λ/NA)을 통해 이해하는 193nm ArF 이머전 대 13.5nm EUV 리소그래피, 주석(Sn) 플라즈마 광원, 다층 반사 거울 및 High-NA(0.55) 차세대 장비 원리" />
+  <meta name="keywords" content="EUV 노광 원리, 극자외선 리소그래피, ASML High-NA EUV, 레일리 공식, 13.5nm 파장, 펠리클, 포토레지스트, 멀티패터닝, SemiLab" />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://kimsihoo110214-eng.github.io/topic-euv.html" />
+
+  <meta property="og:type" content="article" />
+  <meta property="og:locale" content="ko_KR" />
+  <meta property="og:site_name" content="SemiLab" />
+  <meta property="og:title" content="13.5nm EUV(극자외선) 노광 공정과 High-NA 광학 구조 심화 해설 | SemiLab" />
+  <meta property="og:description" content="레일리 회절 한계 수식(CD = k1·λ/NA)을 통해 이해하는 193nm ArF 이머전 대 13.5nm EUV 리소그래피, 주석(Sn) 플라즈마 광원, 다층 반사 거울 및 High-NA(0.55) 차세대 장비 원리" />
+  <meta property="og:url" content="https://kimsihoo110214-eng.github.io/topic-euv.html" />
+  <meta property="og:image" content="https://kimsihoo110214-eng.github.io/og-image.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://kimsihoo110214-eng.github.io/og-image.jpg" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "headline": "13.5nm EUV(극자외선) 노광 공정과 High-NA 광학 구조 심화 해설",
+    "description": "레일리 회절 한계 수식(CD = k1·λ/NA)을 통해 이해하는 193nm ArF 이머전 대 13.5nm EUV 리소그래피, 주석(Sn) 플라즈마 광원, 다층 반사 거울 및 High-NA(0.55) 차세대 장비 원리",
+    "inLanguage": "ko",
+    "author": { "@type": "Organization", "name": "SemiLab" },
+    "mainEntityOfPage": "https://kimsihoo110214-eng.github.io/topic-euv.html"
+  }
+  </script>
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="index.html" class="brand">
+        <span class="brand-mark">SL</span>
+        <div>
+          <span class="brand-name">SemiLab</span>
+          <span class="brand-sub">반도체 공정 · 회로 · 산업 데이터랩</span>
+        </div>
+      </a>
+      <div class="nav-wrap">
+        <nav class="portal-nav" aria-label="주요 메뉴">
+          <a href="index.html" class="nav-link">홈 · 시황</a>
+          <a href="tycoon.html" class="nav-link">파운드리 타이쿤</a>
+          <a href="market.html" class="nav-link">시장 · 밸류체인</a>
+          <a href="tools.html" class="nav-link">공학 계산기</a>
+          <a href="guide.html" class="nav-link active">백과 · 탐구논문</a>
+        </nav>
+        <button id="theme-toggle" class="theme-toggle" type="button">다크 모드</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container" style="max-width:960px;">
+    <nav class="subhub-bar" aria-label="백과 및 심화 아티클 이동">
+      <a href="guide.html" class="subhub-link">← 개념 가이드 12선 전체</a>
+        <a href="topic-hbm.html" class="subhub-link ">HBM · TSV 적층</a>
+        <a href="topic-euv.html" class="subhub-link active">EUV · High-NA 노광</a>
+        <a href="topic-foundry.html" class="subhub-link ">팹리스 · 파운드리 분업</a>
+        <a href="topic-gaa.html" class="subhub-link ">3nm·2nm GAA 소자</a>
+        <a href="topic-dram-nand.html" class="subhub-link ">DRAM vs 3D NAND</a>
+        <a href="topic-packaging.html" class="subhub-link ">칩렛 · CoWoS · 유리기판</a>
+    </nav>
+
+    <article>
+      <div class="panel-header">
+        <div>
+          <span class="section-kicker">DEEP DIVE 02 · EXTREME ULTRAVIOLET LITHOGRAPHY</span>
+          <h2>13.5nm EUV(극자외선) 노광 공정과 High-NA 광학 구조 심화 해설</h2>
+          <p style="font-size:0.95rem;line-height:1.72;">반도체 노광(Photolithography) 공정은 빛을 이용해 실리콘 웨이퍼 위에 나노미터 단위의 회로 설계도를 축소 인쇄하는 핵심 공정입니다. 193nm 파장의 ArF 광원이 물리적 회절 한계에 도달하자, 인류는 파장을 14분의 1로 줄인 13.5nm 극자외선(EUV)과 초고진공 반사 광학계를 도입했습니다.</p>
+        </div>
+      </div>
+
+      <section class="portal-strip">
+      <div class="strip-card">
+        <span class="strip-kicker">EUV 광원 파장 (λ)</span>
+        <strong style="font-size:1.2rem;color:var(--primary);">13.5 nm</strong>
+        <span>기존 ArF 이머전(193nm) 대비 약 1/14 단파장</span>
+      </div>
+      <div class="strip-card">
+        <span class="strip-kicker">주석 액적 타격 빈도</span>
+        <strong style="font-size:1.2rem;color:var(--primary);">초당 50,000회</strong>
+        <span>진공 중 낙하하는 주석 방울에 고출력 CO₂ 레이저 2회 조사</span>
+      </div>
+      <div class="strip-card">
+        <span class="strip-kicker">다층 반사 거울 효율</span>
+        <strong style="font-size:1.2rem;color:var(--primary);">약 70% / 매</strong>
+        <span>몰리브덴(Mo)·실리콘(Si) 40층 이상 교차 증착 브래그 반사경</span>
+      </div>
+      <div class="strip-card">
+        <span class="strip-kicker">High-NA 개구수</span>
+        <strong style="font-size:1.2rem;color:var(--primary);">NA 0.33 → 0.55</strong>
+        <span>렌즈 집광 각도를 넓혀 2nm 이하 단일 노광 해상력 확보</span>
+      </div>
+      </section>
+
+      <section class="card mb-20">
+        <h3 style="font-size:1.08rem;margin-bottom:12px;">세대별 반도체 노광(Lithography) 장비 광학 스펙 비교</h3>
+        <div style="overflow-x:auto;">
+          <table style="width:100%;border-collapse:collapse;min-width:580px;">
+            <thead>
+              <tr><th style="padding:11px 12px;border-bottom:1.5px solid var(--border-strong);text-align:left;background:var(--surface-sub);font-size:0.83rem;">구분</th><th style="padding:11px 12px;border-bottom:1.5px solid var(--border-strong);text-align:left;background:var(--surface-sub);font-size:0.83rem;">ArF 이머전 (DUV)</th><th style="padding:11px 12px;border-bottom:1.5px solid var(--border-strong);text-align:left;background:var(--surface-sub);font-size:0.83rem;">표준 EUV (Low-NA)</th><th style="padding:11px 12px;border-bottom:1.5px solid var(--border-strong);text-align:left;background:var(--surface-sub);font-size:0.83rem;">차세대 High-NA EUV</th></tr>
+            </thead>
+            <tbody>
+            <tr><td style="padding:11px 12px;border-bottom:1px solid var(--border);font-size:0.84rem;font-weight:700;color:var(--text);">광원 파장 (λ)</td><td style="padding:11px 12px;border-bottom:1px solid var(--border);font-size:0.84rem;color:var(--text-sub);">193 nm (불화아르곤 엑시머)</td><td style="padding:11px 12px;border-bottom:1px solid var(--border);font-size:0.84rem;color:var(--text-sub);">13.5 nm (주석 LPP 플라즈마)</td><td style="padding:11px 12px;border-bottom:1px solid var(--border);font-size:0.84rem;color:var(--text-sub);">13.5 nm (주석 LPP 플라즈마)</td></tr>
+            <tr><td style="padding:11px 12px;border-bottom:1px solid var(--border);font-size:0.84rem;font-weight:700;color:var(--text);">개구수 (Numerical Aperture)</td><td style="padding:11px 12px;border-bottom:1px solid var(--border);font-size:0.84rem;color:var(--text-sub);">1.35 (초순수 굴절 매질 활용)</td><td style="padding:11px 12px;border-bottom:1px solid var(--border);font-size:0.84rem;color:var(--text-sub);">0.33</td><td style="padding:11px 12px;border-bottom:1px solid var(--border);font-size:0.84rem;color:var(--text-sub);">0.55 (비대칭 아나모픽 반사 광학계)</td></tr>
+            <tr><td style="padding:11px 12px;border-bottom:1px solid var(--border);font-size:0.84rem;font-weight:700;color:var(--text);">광학 경로 매질</td><td style="padding:11px 12px;border-bottom:1px solid var(--border);font-size:0.84rem;color:var(--text-sub);">대기 + 렌즈-웨이퍼 간 초순수(물)</td><td style="padding:11px 12px;border-bottom:1px solid var(--border);font-size:0.84rem;color:var(--text-sub);">초고진공 + 굴절 렌즈 없는 전면 반사경</td><td style="padding:11px 12px;border-bottom:1px solid var(--border);font-size:0.84rem;color:var(--text-sub);">초고진공 + 대구경 비구면 다층 반사경</td></tr>
+            <tr><td style="padding:11px 12px;border-bottom:1px solid var(--border);font-size:0.84rem;font-weight:700;color:var(--text);">단일 노광 최소 해상도</td><td style="padding:11px 12px;border-bottom:1px solid var(--border);font-size:0.84rem;color:var(--text-sub);">약 38 nm (이하 공정은 멀티패터닝 필수)</td><td style="padding:11px 12px;border-bottom:1px solid var(--border);font-size:0.84rem;color:var(--text-sub);">약 13 nm (7nm~3nm 주력)</td><td style="padding:11px 12px;border-bottom:1px solid var(--border);font-size:0.84rem;color:var(--text-sub);">약 8 nm (2nm~1.4nm 단일 패터닝)</td></tr>
+            <tr><td style="padding:11px 12px;border-bottom:1px solid var(--border);font-size:0.84rem;font-weight:700;color:var(--text);">공정 복잡도 및 마스크 수</td><td style="padding:11px 12px;border-bottom:1px solid var(--border);font-size:0.84rem;color:var(--text-sub);">SADP/SAQP 다중 노광으로 공정 스텝 급증</td><td style="padding:11px 12px;border-bottom:1px solid var(--border);font-size:0.84rem;color:var(--text-sub);">마스크 수 절감 및 사이클 타임 단축</td><td style="padding:11px 12px;border-bottom:1px solid var(--border);font-size:0.84rem;color:var(--text-sub);">극미세 피치 단일 노광으로 결함률 최소화</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+    <section class="card mb-20">
+      <h3 style="font-size:1.12rem;margin-bottom:10px;">1. 레일리 방정식(Rayleigh Equation)으로 보는 미세화의 물리 법칙</h3>
+      <p style="font-size:0.92rem;color:var(--text-sub);line-height:1.78;margin-bottom:12px;">노광 장비가 웨이퍼 위에 구분해서 그릴 수 있는 최소 선폭(CD, Critical Dimension)은 레일리 공식 CD = k₁ × (λ / NA)를 따릅니다. 여기서 λ는 빛의 파장, NA(개구수)는 광학계가 빛을 모으는 각도의 크기, k₁은 공정 계수입니다. 즉 더 가는 회로를 그리려면 파장(λ)을 줄이거나 개구수(NA)를 키워야 합니다.</p>
+      <p style="font-size:0.92rem;color:var(--text-sub);line-height:1.78;margin-bottom:0;">193nm ArF 광원 시절에는 렌즈와 웨이퍼 사이에 공기가 아닌 초순수(굴절률 1.44)를 채워 NA를 1.35까지 끌어올리고, 한 줄을 여러 번 나누어 깎는 멀티패터닝(LELE, SAQP)으로 7nm까지 버텼지만 공정 단계가 폭발적으로 늘어나 수율과 원가가 한계에 달했습니다.</p>
+    </section>
+
+    <section class="card mb-20">
+      <h3 style="font-size:1.12rem;margin-bottom:10px;">2. 공기와 유리조차 통과하지 못하는 빛을 다루는 법</h3>
+      <p style="font-size:0.92rem;color:var(--text-sub);line-height:1.78;margin-bottom:12px;">13.5nm 파장의 극자외선은 연X선에 가까워 일반 공기 분자는 물론 석영 유리 렌즈에 닿는 즉시 흡수되어 사라집니다. 따라서 EUV 스캐너 내부는 우주 공간에 준하는 초고진공 상태로 유지되어야 하며, 빛을 굴절시키는 렌즈 대신 몰리브덴(Mo)과 실리콘(Si) 박막을 수 나노미터 두께로 40~50겹 교차 증착한 자이스(Zeiss)의 초정밀 브래그 반사 거울을 사용합니다.</p>
+      <p style="font-size:0.92rem;color:var(--text-sub);line-height:1.78;margin-bottom:0;">거울 1장을 반사할 때마다 빛 에너지의 약 30%가 열로 흡수되어 사라지므로, 10여 장의 반사경을 거쳐 웨이퍼 표면에 최종 도달하는 빛은 초기 발생 에너지의 수 퍼센트에 불과합니다. 이를 보상하기 위해 초당 5만 방울 떨어지는 마이크로 주석(Sn) 액적에 고출력 레이저를 두 번(Pre-pulse → Main-pulse) 정확히 명중시켜 고밀도 플라즈마 빛을 만들어 냅니다.</p>
+    </section>
+
+    <section class="card mb-20">
+      <h3 style="font-size:1.12rem;margin-bottom:10px;">3. 확률적 결함(Stochastic Defect)과 High-NA 0.55 시대의 도래</h3>
+      <p style="font-size:0.92rem;color:var(--text-sub);line-height:1.78;margin-bottom:12px;">파장이 짧아지면 광자 1개가 가진 에너지가 커지기 때문에 같은 노광 에너지(Dose) 안에 포함된 광자(Photon)의 절대 개수가 줄어듭니다. 이로 인해 포토레지스트 감광액에 도달하는 광자 수의 미세한 통계적 요동이 곧바로 배선 끊김이나 거칠기(LER) 불량으로 이어지는 '광자 산탄 잡음(Photon Shot Noise)' 문제가 대두되었습니다.</p>
+      <p style="font-size:0.92rem;color:var(--text-sub);line-height:1.78;margin-bottom:0;">2nm 이하 공정에 투입되는 High-NA(0.55) EUV 장비는 거울 크기를 키우면서 마스크 입사각 간섭을 피하기 위해 가로 4배·세로 8배로 배율을 달리 축소하는 비대칭(Anamorphic) 광학계를 채택하여, 복잡한 더블 패터닝 없이 한 번의 노광으로 8nm급 해상도를 구현합니다.</p>
+    </section>
+
+      <section class="card" style="border-color:var(--primary-border);background:var(--primary-soft);">
+        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:14px;">
+          <div>
+            <span class="section-kicker">INTERACTIVE PRACTICE</span>
+            <h3 style="font-size:1.06rem;margin:3px 0 4px;">8대 공정 노광·식각 변수와 수율 직접 시뮬레이션하기</h3>
+            <p style="font-size:0.86rem;color:var(--text-sub);margin:0;">SemiLab 공정 시뮬레이터에서 노광 정렬 정밀도와 클린룸 변수가 실제 웨이퍼 수율에 미치는 영향을 실험해 보세요.</p>
+          </div>
+          <a href="index.html" class="btn btn-primary" style="text-decoration:none;">8대 공정 수율 시뮬레이터 실행 →</a>
+        </div>
+      </section>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <p><strong>SemiLab</strong> · 반도체 공정 · 회로 · 산업 오픈 데이터랩</p>
+    <div class="footer-links">
+      <a href="index.html">시뮬레이터</a>
+      <a href="tycoon.html">파운드리 타이쿤</a>
+      <a href="market.html">시장 데이터</a>
+      <a href="valuechain.html">밸류체인</a>
+      <a href="tools.html">공학 계산기</a>
+      <a href="quiz.html">실력 진단</a>
+      <a href="guide.html">개념 가이드</a>
+      <a href="research.html">탐구 리포트</a>
+      <a href="about.html">서비스 소개</a>
+      <a href="privacy.html">개인정보처리방침</a>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

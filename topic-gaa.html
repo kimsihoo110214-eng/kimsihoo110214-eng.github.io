@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>3나노 · 2나노 공정 한계와 FinFET vs GAA(나노시트) 트랜지스터 심화 해설 | SemiLab</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 rx=%2220%22 fill=%22%232563eb%22/><rect x=%2226%22 y=%2226%22 width=%2248%22 height=%2248%22 rx=%226%22 fill=%22none%22 stroke=%22%23ffffff%22 stroke-width=%228%22/><rect x=%2240%22 y=%2240%22 width=%2220%22 height=%2220%22 fill=%22%23ffffff%22/></svg>" />
+  <script>try{if(localStorage.getItem('semilab_theme')==='dark')document.documentElement.classList.add('dark');}catch(_){}</script>
+
+  <meta name="google-site-verification" content="Ur_g23JDniR6DGO3N0t6eEWRQArmHTQAu9gILkPvXSY" />
+  <meta name="naver-site-verification" content="cd387622ad7636a2475b2f17da3a3381791ca767" />
+  <meta name="description" content="단채널 효과와 누설 전류를 극복해 온 평면 MOSFET → 3차원 FinFET → 4면 게이트 GAA(MBCFET/나노시트) → 차세대 CFET 및 후면 전력 공급(BSPDN) 기술 진화 로드맵" />
+  <meta name="keywords" content="GAA 트랜지스터, FinFET GAA 차이, 나노시트 MBCFET, 단채널 효과, 누설 전류, 2나노 공정, 후면 전력 공급 BSPDN, CFET, SemiLab" />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://kimsihoo110214-eng.github.io/topic-gaa.html" />
+
+  <meta property="og:type" content="article" />
+  <meta property="og:locale" content="ko_KR" />
+  <meta property="og:site_name" content="SemiLab" />
+  <meta property="og:title" content="3나노 · 2나노 공정 한계와 FinFET vs GAA(나노시트) 트랜지스터 심화 해설 | SemiLab" />
+  <meta property="og:description" content="단채널 효과와 누설 전류를 극복해 온 평면 MOSFET → 3차원 FinFET → 4면 게이트 GAA(MBCFET/나노시트) → 차세대 CFET 및 후면 전력 공급(BSPDN) 기술 진화 로드맵" />
+  <meta property="og:url" content="https://kimsihoo110214-eng.github.io/topic-gaa.html" />
+  <meta property="og:image" content="https://kimsihoo110214-eng.github.io/og-image.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://kimsihoo110214-eng.github.io/og-image.jpg" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "headline": "3나노 · 2나노 공정 한계와 FinFET vs GAA(나노시트) 트랜지스터 심화 해설",
+    "description": "단채널 효과와 누설 전류를 극복해 온 평면 MOSFET → 3차원 FinFET → 4면 게이트 GAA(MBCFET/나노시트) → 차세대 CFET 및 후면 전력 공급(BSPDN) 기술 진화 로드맵",
+    "inLanguage": "ko",
+    "author": { "@type": "Organization", "name": "SemiLab" },
+    "mainEntityOfPage": "https://kimsihoo110214-eng.github.io/topic-gaa.html"
+  }
+  </script>
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="index.html" class="brand">
+        <span class="brand-mark">SL</span>
+        <div>
+          <span class="brand-name">SemiLab</span>
+          <span class="brand-sub">반도체 공정 · 회로 · 산업 데이터랩</span>
+        </div>
+      </a>
+      <div class="nav-wrap">
+        <nav class="portal-nav" aria-label="주요 메뉴">
+          <a href="index.html" class="nav-link">홈 · 시황</a>
+          <a href="tycoon.html" class="nav-link">파운드리 타이쿤</a>
+          <a href="market.html" class="nav-link">시장 · 밸류체인</a>
+          <a href="tools.html" class="nav-link">공학 계산기</a>
+          <a href="guide.html" class="nav-link active">백과 · 탐구논문</a>
+        </nav>
+        <button id="theme-toggle" class="theme-toggle" type="button">다크 모드</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container" style="max-width:960px;">
+    <nav class="subhub-bar" aria-label="백과 및 심화 아티클 이동">
+      <a href="guide.html" class="subhub-link">← 개념 가이드 12선 전체</a>
+        <a href="topic-hbm.html" class="subhub-link ">HBM · TSV 적층</a>
+        <a href="topic-euv.html" class="subhub-link ">EUV · High-NA 노광</a>
+        <a href="topic-foundry.html" class="subhub-link ">팹리스 · 파운드리 분업</a>
+        <a href="topic-gaa.html" class="subhub-link active">3nm·2nm GAA 소자</a>
+        <a href="topic-dram-nand.html" class="subhub-link ">DRAM vs 3D NAND</a>
+        <a href="topic-packaging.html" class="subhub-link ">칩렛 · CoWoS · 유리기판</a>
+    </nav>
+
+    <article>
+      <div class="panel-header">
+        <div>
+          <span class="section-kicker">DEEP DIVE 04 · TRANSISTOR ARCHITECTURE</span>
+          <h2>3나노 · 2나노 공정 한계와 FinFET vs GAA(나노시트) 트랜지스터 심화 해설</h2>
+          <p style="font-size:0.95rem;line-height:1.72;">트랜지스터 크기가 원자 수십 개 수준인 수 나노미터로 줄어들면서 게이트 전압을 껐는데도 전자가 멋대로 새어 나가는 '단채널 효과'가 미세화의 최대 걸림돌이 되었습니다. 이를 제압하기 위해 트랜지스터 채널 구조는 평면(2D)에서 상어 지느러미(3면 FinFET), 그리고 채널 4면 전체를 감싸는 GAA 나노시트로 진화했습니다.</p>
+        </div>
+      </div>
+
+      <section class="portal-strip">
+      <div class="strip-card">
+        <span class="strip-kicker">평면 MOSFET 제어면</span>
+        <strong style="font-size:1.2rem;color:var(--primary);">1면 (상단)</strong>
+        <span>22nm 이하에서 소스-드레인 누설 전류 급증으로 한계 도달</span>
+      </div>
+      <div class="strip-card">
+        <span class="strip-kicker">FinFET 게이트 제어면</span>
+        <strong style="font-size:1.2rem;color:var(--primary);">3면 (좌·우·상)</strong>
+        <span>14nm~3nm 시대를 이끈 수직 지느러미(Fin) 입체 채널</span>
+      </div>
+      <div class="strip-card">
+        <span class="strip-kicker">GAA 나노시트 제어면</span>
+        <strong style="font-size:1.2rem;color:var(--primary);">4면 (상·하·좌·우)</strong>
+        <span>채널 사방을 게이트가 완전히 감싸 문턱전압 이하 누설 차단</span>
+      </div>
+      <div class="strip-card">
+        <span class="strip-kicker">차세대 전력 배선 혁신</span>
+        <strong style="font-size:1.2rem;color:var(--primary);">BSPDN (후면 전력)</strong>
+        <span>웨이퍼 뒷면으로 전력선을 분리해 전압 강하·배선 병목 해소</span>
+      </div>
+      </section>
+
+      <section class="card mb-20">
+        <h3 style="font-size:1.08rem;margin-bottom:12px;">세대별 트랜지스터 소자 아키텍처 물리 특성 비교</h3>
+        <div style="overflow-x:auto;">
+          <table style="width:100%;border-collapse:collapse;min-width:580px;">
+            <thead>
+              <tr><th style="padding:11px 12px;border-bottom:1.5px solid var(--border-strong);text-align:left;background:var(--surface-sub);font-size:0.83rem;">구분</th><th style="padding:11px 12px;border-bottom:1.5px solid var(--border-strong);text-align:left;background:var(--surface-sub);font-size:0.83rem;">평면형 (Planar MOSFET)</th><th style="padding:11px 12px;border-bottom:1.5px solid var(--border-strong);text-align:left;background:var(--surface-sub);font-size:0.83rem;">입체 핀형 (FinFET)</th><th style="padding:11px 12px;border-bottom:1.5px solid var(--border-strong);text-align:left;background:var(--surface-sub);font-size:0.83rem;">게이트 올 어라운드 (GAA Nanosheet)</th></tr>
+            </thead>
+            <tbody>
+            <tr><td style="padding:11px 12px;border-bottom:1px solid var(--border);font-size:0.84rem;font-weight:700;color:var(--text);">주력 적용 공정 노드</td><td style="padding:11px 12px;border-bottom:1px solid var(--border);font-size:0.84rem;color:var(--text-sub);">90nm ~ 28nm</td><td style="padding:11px 12px;border-bottom:1px solid var(--border);font-size:0.84rem;color:var(--text-sub);">16/14nm ~ 3nm</td><td style="padding:11px 12px;border-bottom:1px solid var(--border);font-size:0.84rem;color:var(--text-sub);">3nm ~ 2nm · 1.4nm 이하 선단 공정</td></tr>
+            <tr><td style="padding:11px 12px;border-bottom:1px solid var(--border);font-size:0.84rem;font-weight:700;color:var(--text);">게이트-채널 접촉 구조</td><td style="padding:11px 12px;border-bottom:1px solid var(--border);font-size:0.84rem;color:var(--text-sub);">평평한 실리콘 표면 상단 1면 접촉</td><td style="padding:11px 12px;border-bottom:1px solid var(--border);font-size:0.84rem;color:var(--text-sub);">수직으로 세운 핀(Fin)의 3면 접촉</td><td style="padding:11px 12px;border-bottom:1px solid var(--border);font-size:0.84rem;color:var(--text-sub);">수평 적층된 얇은 시트(Sheet)의 4면 완전 포위</td></tr>
+            <tr><td style="padding:11px 12px;border-bottom:1px solid var(--border);font-size:0.84rem;font-weight:700;color:var(--text);">단채널 누설 전류 억제력</td><td style="padding:11px 12px;border-bottom:1px solid var(--border);font-size:0.84rem;color:var(--text-sub);">낮음 (미세화 시 오프 전류 급증)</td><td style="padding:11px 12px;border-bottom:1px solid var(--border);font-size:0.84rem;color:var(--text-sub);">우수 (그러나 3nm 이하에서 핀 폭 한계)</td><td style="padding:11px 12px;border-bottom:1px solid var(--border);font-size:0.84rem;color:var(--text-sub);">매우 우수 (게이트 정전 제어력 극대화)</td></tr>
+            <tr><td style="padding:11px 12px;border-bottom:1px solid var(--border);font-size:0.84rem;font-weight:700;color:var(--text);">유효 채널 폭(Weff) 설계 자유도</td><td style="padding:11px 12px;border-bottom:1px solid var(--border);font-size:0.84rem;color:var(--text-sub);">연속 조절 가능</td><td style="padding:11px 12px;border-bottom:1px solid var(--border);font-size:0.84rem;color:var(--text-sub);">불연속적 (핀 개수를 1개, 2개 단위로만 증감)</td><td style="padding:11px 12px;border-bottom:1px solid var(--border);font-size:0.84rem;color:var(--text-sub);">연속 조절 가능 (시트 가로 폭을 유연하게 설계)</td></tr>
+            <tr><td style="padding:11px 12px;border-bottom:1px solid var(--border);font-size:0.84rem;font-weight:700;color:var(--text);">핵심 추가 제조 공정</td><td style="padding:11px 12px;border-bottom:1px solid var(--border);font-size:0.84rem;color:var(--text-sub);">표준 얕은 트렌치 격리(STI)</td><td style="padding:11px 12px;border-bottom:1px solid var(--border);font-size:0.84rem;color:var(--text-sub);">고종횡비 실리콘 핀 식각</td><td style="padding:11px 12px;border-bottom:1px solid var(--border);font-size:0.84rem;color:var(--text-sub);">Si/SiGe 초격자 에피택시 증착 및 선택적 SiGe 식각</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+    <section class="card mb-20">
+      <h3 style="font-size:1.12rem;margin-bottom:10px;">1. 단채널 효과(Short-Channel Effect): 수도꼭지를 잠가도 물이 새는 이유</h3>
+      <p style="font-size:0.92rem;color:var(--text-sub);line-height:1.78;margin-bottom:12px;">트랜지스터에서 전자가 출발하는 소스(Source)와 도착하는 드레인(Drain) 사이의 거리를 채널 길이라고 합니다. 공정 미세화로 이 거리가 극도로 가까워지면, 위쪽에 얹혀 있는 게이트 전극의 전기장 통제력이 채널 깊은 곳까지 미치지 못해 게이트에 0V를 인가해도 드레인 전압에 끌려 누설 전류(Off-state Leakage)가 흐르게 됩니다.</p>
+      <p style="font-size:0.92rem;color:var(--text-sub);line-height:1.78;margin-bottom:0;">누설 전류가 커지면 칩이 대기 상태에서도 배터리를 소모하고 심각한 발열을 일으킵니다. 2010년대 초 등장한 FinFET은 채널을 물고기 지느러미처럼 수직으로 세워 게이트가 좌·우·위 3면을 감싸 쥐도록 설계함으로써 10년 넘게 무어의 법칙을 연장시켰습니다.</p>
+    </section>
+
+    <section class="card mb-20">
+      <h3 style="font-size:1.12rem;margin-bottom:10px;">2. FinFET을 넘어 4면을 완전히 감싸는 GAA 나노시트(MBCFET)</h3>
+      <p style="font-size:0.92rem;color:var(--text-sub);line-height:1.78;margin-bottom:12px;">3나노 이하에서는 핀 두께가 너무 얇아지고 핀 높이는 높아지면서 구조적 흔들림이 발생하고, 핀 아래쪽 바닥면(1면)으로 여전히 미세 누설 전류가 빠져나갔습니다. 또한 FinFET은 전류 구동력을 높이고 싶을 때 핀을 1개, 2개, 3개처럼 정수 단위로만 늘릴 수 있어 고성능·저전력 셀 설계 유연성이 떨어졌습니다.</p>
+      <p style="font-size:0.92rem;color:var(--text-sub);line-height:1.78;margin-bottom:0;">GAA(Gate-All-Around) 나노시트 구조는 실리콘(Si) 층과 실리콘게르마늄(SiGe) 희생층을 겹겹이 쌓아 올린(에피택시 성장) 뒤, 화학적 선택 식각으로 SiGe 층만 정교하게 파내어 공중에 붕 떠 있는 3~4층의 넓은 실리콘 종이(Nanosheet) 다리를 만듭니다. 그 빈틈 사이로 고유전율(High-k) 절연막과 금속 게이트를 채워 넣어 채널의 상·하·좌·우 4면을 완벽히 통제합니다.</p>
+    </section>
+
+    <section class="card mb-20">
+      <h3 style="font-size:1.12rem;margin-bottom:10px;">3. 2나노 이후의 승부처: 후면 전력 공급(BSPDN)과 CFET</h3>
+      <p style="font-size:0.92rem;color:var(--text-sub);line-height:1.78;margin-bottom:12px;">트랜지스터 자체를 줄이는 것만큼이나 심각해진 문제가 바로 그 위를 덮고 있는 수십 층의 나노 구리 배선 병목입니다. 기존에는 웨이퍼 앞면(Front-side) 한 공간에 신호선과 굵은 전력선이 함께 얽혀 있어 전압 강하(IR Drop)와 배선 간 신호 간섭이 심했습니다.</p>
+      <p style="font-size:0.92rem;color:var(--text-sub);line-height:1.78;margin-bottom:0;">2나노~1.4나노 세대에서는 전력 공급 배선을 아예 웨이퍼 뒷면(Back-side)으로 내려보내고 앞면에는 오직 고속 데이터 신호선만 배치하는 BSPDN(후면 전력 공급망) 기술과, N형 나노시트와 P형 나노시트를 수직으로 2층 적층해 셀 면적을 절반으로 줄이는 CFET(상보형 FET) 연구가 차세대 공정 경쟁의 핵심 축이 되고 있습니다.</p>
+    </section>
+
+      <section class="card" style="border-color:var(--primary-border);background:var(--primary-soft);">
+        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:14px;">
+          <div>
+            <span class="section-kicker">INTERACTIVE PRACTICE</span>
+            <h3 style="font-size:1.06rem;margin:3px 0 4px;">트랜지스터가 모여 만드는 디지털 논리 게이트 & 4비트 ALU 실습</h3>
+            <p style="font-size:0.86rem;color:var(--text-sub);margin:0;">수백억 개의 GAA 트랜지스터가 어떻게 AND·XOR 게이트와 이진 덧셈기(ALU)로 동작하는지 직접 스위치를 눌러 확인해 보세요.</p>
+          </div>
+          <a href="index.html" class="btn btn-primary" style="text-decoration:none;">논리 게이트 · 4비트 ALU 설계실 가기 →</a>
+        </div>
+      </section>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <p><strong>SemiLab</strong> · 반도체 공정 · 회로 · 산업 오픈 데이터랩</p>
+    <div class="footer-links">
+      <a href="index.html">시뮬레이터</a>
+      <a href="tycoon.html">파운드리 타이쿤</a>
+      <a href="market.html">시장 데이터</a>
+      <a href="valuechain.html">밸류체인</a>
+      <a href="tools.html">공학 계산기</a>
+      <a href="quiz.html">실력 진단</a>
+      <a href="guide.html">개념 가이드</a>
+      <a href="research.html">탐구 리포트</a>
+      <a href="about.html">서비스 소개</a>
+      <a href="privacy.html">개인정보처리방침</a>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

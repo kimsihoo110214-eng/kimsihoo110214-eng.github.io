@@ -34,14 +34,11 @@
       </a>
       <div class="nav-wrap">
         <nav class="portal-nav" aria-label="주요 메뉴">
-          <a href="index.html" class="nav-link">시뮬레이터</a>
+          <a href="index.html" class="nav-link">홈 · 시황</a>
           <a href="tycoon.html" class="nav-link active">파운드리 타이쿤</a>
-          <a href="market.html" class="nav-link">시장 데이터</a>
-          <a href="valuechain.html" class="nav-link">밸류체인</a>
+          <a href="market.html" class="nav-link">시장 · 밸류체인</a>
           <a href="tools.html" class="nav-link">공학 계산기</a>
-          <a href="quiz.html" class="nav-link">실력 진단</a>
-          <a href="guide.html" class="nav-link">개념 가이드</a>
-          <a href="research.html" class="nav-link">탐구 리포트</a>
+          <a href="guide.html" class="nav-link">백과 · 탐구논문</a>
         </nav>
         <button id="theme-toggle" class="theme-toggle" type="button">다크 모드</button>
       </div>
@@ -93,6 +90,18 @@
       <div style="display:flex;align-items:center;gap:8px;">
         <span id="ty-save-status" class="pill">자동 저장됨</span>
         <button id="ty-reset-btn" class="btn btn-ghost" style="padding:6px 12px;font-size:0.78rem;" type="button">새 게임 초기화</button>
+      </div>
+    </div>
+
+    <!-- 1:1 친구 라이벌 도전장 수신 배너 (?rival= 파라미터 감지 시 자동 활성화) -->
+    <div id="ty-rival-banner" class="card mb-20 hidden" style="border-color:var(--primary);background:var(--primary-soft);padding:14px 18px;">
+      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;">
+        <div>
+          <span class="section-kicker">1:1 RIVAL CHALLENGE</span>
+          <strong id="ty-rival-title" style="display:block;font-size:0.96rem;color:var(--text);">라이벌 도전장 도착</strong>
+          <span id="ty-rival-status" style="font-size:0.83rem;color:var(--text-sub);"></span>
+        </div>
+        <span id="ty-rival-badge" class="pill pill-primary">추격 중</span>
       </div>
     </div>
 
@@ -195,14 +204,19 @@
         <button id="ty-maint-btn" class="btn btn-secondary" style="width:100%;padding:8px;font-size:0.81rem;" type="button">장비 정밀 점검 및 부품 교체 ($120)</button>
       </div>
 
-      <!-- 3. 글로벌 파운드리 시장 점유율 경쟁 -->
+      <!-- 3. 글로벌 파운드리 시장 점유율 경쟁 & 유저 라이벌 대결 -->
       <div class="card" style="padding:18px;">
         <div class="card-title-row" style="margin-bottom:8px;">
-          <h3>글로벌 파운드리 점유율</h3>
+          <h3>글로벌 · 유저 점유율 랭킹</h3>
           <span id="ty-rank-pill" class="pill pill-primary">세계 5위</span>
         </div>
-        <p style="font-size:0.79rem;color:var(--text-sub);margin-bottom:10px;">선단 공정 해금, 납품 계약 완수, 누적 출하량에 따라 경쟁사를 추월합니다.</p>
+        <p style="font-size:0.79rem;color:var(--text-sub);margin-bottom:8px;">닉네임을 등록하고 친구에게 <strong>1:1 라이벌 도전 링크</strong>를 보내 점유율 승부를 겨루세요.</p>
         <div id="ty-rivals-box"></div>
+        <div style="margin-top:10px;padding-top:10px;border-top:1px solid var(--border);display:flex;gap:6px;">
+          <input id="ty-nick-input" type="text" class="text-input" maxlength="14" placeholder="내 파운드리 닉네임" style="padding:7px 10px;font-size:0.8rem;" />
+          <button id="ty-rank-submit-btn" class="btn btn-primary" style="padding:7px 11px;font-size:0.78rem;white-space:nowrap;" type="button">랭킹 등록 · 도전장 복사</button>
+        </div>
+        <span id="ty-share-feedback" style="display:block;font-size:0.75rem;color:var(--primary);margin-top:5px;min-height:16px;"></span>
       </div>
     </section>
 

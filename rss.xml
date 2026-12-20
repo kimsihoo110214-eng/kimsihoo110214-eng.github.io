@@ -1,45 +1,73 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0">
   <channel>
-    <title>SemiLab | 반도체 공정 · 회로 · 산업 데이터랩</title>
+    <title>SemiLab | 실시간 반도체 시황 · 파운드리 타이쿤 · 공정 데이터랩</title>
     <link>https://kimsihoo110214-eng.github.io/</link>
-    <description>반도체 8대 공정 수율 시뮬레이터, EDS 웨이퍼 빈 맵 불량 패턴 분석기, 4-bit ALU 디지털 논리회로 설계, 반도체 밸류체인 디렉터리 및 공학 계산기 플랫폼</description>
+    <description>실시간 반도체 시황·환율·뉴스 브리핑, 일일 반도체 챌린지, 파운드리 클린룸 경영 시뮬레이션, 8대 공정 수율 및 디지털 논리회로 데이터랩</description>
     <language>ko</language>
-    <pubDate>Sat, 19 Dec 2026 20:55:00 +0900</pubDate>
+    <pubDate>Sun, 20 Dec 2026 16:20:00 +0900</pubDate>
     <item>
-      <title>반도체 8대 공정 수율 시뮬레이터 · 웨이퍼 빈 맵 패턴 분석 · 4-bit ALU 설계</title>
+      <title>실시간 반도체 시황 · 최신 뉴스 브리핑 · 일일 1분 챌린지 및 8대 공정 시뮬레이터</title>
       <link>https://kimsihoo110214-eng.github.io/</link>
-      <description>웨이퍼 제조부터 패키징까지 8단계 공정 조건 제어 및 수율 산출, 공간 통계 기반 웨이퍼 불량 패턴 진단, 전가산기 4비트 ALU 및 Verilog HDL 실시간 시뮬레이션을 제공합니다.</description>
+      <description>주요 반도체 종목 시세·환율·뉴스 브리핑, 자정 자동 갱신 3문항 챌린지, 8대 공정 수율·웨이퍼 빈 맵·4비트 ALU 시뮬레이션을 제공합니다.</description>
       <guid>https://kimsihoo110214-eng.github.io/#simulator</guid>
-      <pubDate>Sat, 19 Dec 2026 20:55:00 +0900</pubDate>
+      <pubDate>Sun, 20 Dec 2026 16:20:00 +0900</pubDate>
     </item>
     <item>
-      <title>반도체 밸류체인 및 글로벌·국내 소부장 생태계 디렉터리</title>
-      <link>https://kimsihoo110214-eng.github.io/valuechain.html</link>
-      <description>팹리스 설계부터 EUV 전공정 장비·소재, 파운드리·메모리 제조, 후공정 패키징·테스트까지 4단계 반도체 공급망을 분야별로 탐색합니다.</description>
-      <guid>https://kimsihoo110214-eng.github.io/valuechain.html</guid>
-      <pubDate>Sat, 19 Dec 2026 20:55:00 +0900</pubDate>
+      <title>파운드리 타이쿤 — 클린룸 전략 경영 시뮬레이션 및 1:1 친구 라이벌 대결</title>
+      <link>https://kimsihoo110214-eng.github.io/tycoon.html</link>
+      <description>실리콘 원판 시세 조달, 전력(MW) 부하와 미세공정 수율 방어, 납기 제한 수주 계약 및 닉네임 기반 1:1 라이벌 점유율 도전 링크 대결을 지원합니다.</description>
+      <guid>https://kimsihoo110214-eng.github.io/tycoon.html</guid>
+      <pubDate>Sun, 20 Dec 2026 16:20:00 +0900</pubDate>
     </item>
     <item>
-      <title>진리표 → Verilog HDL 변환기 · 8비트 진수 변환 · 웨이퍼 원가(DPW) 계산기</title>
-      <link>https://kimsihoo110214-eng.github.io/tools.html</link>
-      <description>진리표 클릭 기반 최소항 논리식(SOP) 및 Verilog 코드 자동 생성, 8비트 2의 보수 변환, 300mm 웨이퍼 다이 산출량 및 단가 계산 도구를 제공합니다.</description>
-      <guid>https://kimsihoo110214-eng.github.io/tools.html</guid>
-      <pubDate>Sat, 19 Dec 2026 20:55:00 +0900</pubDate>
+      <title>반도체 시장 · 12대 기업 데이터 분석기 (2020~2026 업황 사이클 · CapEx vs 이익률)</title>
+      <link>https://kimsihoo110214-eng.github.io/market.html</link>
+      <description>WSTS 글로벌 반도체 사이클 추이와 국내외 12대 핵심 기업의 영업이익률·연구개발·설비투자 포지셔닝 맵 및 업황 민감도 시뮬레이터를 제공합니다.</description>
+      <guid>https://kimsihoo110214-eng.github.io/market.html</guid>
+      <pubDate>Sun, 20 Dec 2026 16:20:00 +0900</pubDate>
     </item>
     <item>
-      <title>반도체 핵심 개념 가이드 12선 (도핑 · MOSFET · HBM · EUV · GAA · 수율 · 유리기판)</title>
-      <link>https://kimsihoo110214-eng.github.io/guide.html</link>
-      <description>반도체 물성과 소자 원리부터 선단 공정, 첨단 패키징, 산업 분업 구조까지 핵심 개념을 체계적으로 정리한 기술 아카이브입니다.</description>
-      <guid>https://kimsihoo110214-eng.github.io/guide.html</guid>
-      <pubDate>Sat, 19 Dec 2026 20:55:00 +0900</pubDate>
+      <title>HBM(고대역폭 메모리)과 TSV · MR-MUF 적층 공정 심화 해설</title>
+      <link>https://kimsihoo110214-eng.github.io/topic-hbm.html</link>
+      <description>1024비트 와이드 I/O 인터페이스, 실리콘 관통 전극(TSV), TC-NCF 대 MR-MUF 방열 패키징 비교 및 HBM4 하이브리드 본딩 구조를 해설합니다.</description>
+      <guid>https://kimsihoo110214-eng.github.io/topic-hbm.html</guid>
+      <pubDate>Sun, 20 Dec 2026 16:20:00 +0900</pubDate>
     </item>
     <item>
-      <title>반도체 핵심 역량 진단 (12문항 테스트 및 해설)</title>
-      <link>https://kimsihoo110214-eng.github.io/quiz.html</link>
-      <description>소자 물리, 제조 공정, 디지털 논리회로, 반도체 산업 구조를 점검하는 12문항 역량 진단 및 문항별 상세 해설입니다.</description>
-      <guid>https://kimsihoo110214-eng.github.io/quiz.html</guid>
-      <pubDate>Sat, 19 Dec 2026 20:55:00 +0900</pubDate>
+      <title>13.5nm EUV(극자외선) 노광 공정과 High-NA 광학 구조 심화 해설</title>
+      <link>https://kimsihoo110214-eng.github.io/topic-euv.html</link>
+      <description>레일리 회절 한계 수식, 주석 플라즈마 광원, 브래그 다층 반사 거울 및 High-NA(0.55) 차세대 리소그래피 원리를 정리했습니다.</description>
+      <guid>https://kimsihoo110214-eng.github.io/topic-euv.html</guid>
+      <pubDate>Sun, 20 Dec 2026 16:20:00 +0900</pubDate>
+    </item>
+    <item>
+      <title>팹리스 · 파운드리 · IDM · 디자인하우스 · OSAT 분업 구조와 경제학</title>
+      <link>https://kimsihoo110214-eng.github.io/topic-foundry.html</link>
+      <description>선단 팹 설비투자 장벽이 탄생시킨 반도체 수평 분업 생태계와 플레이어별 R&amp;D·CapEx·영업이익률 구조를 비교합니다.</description>
+      <guid>https://kimsihoo110214-eng.github.io/topic-foundry.html</guid>
+      <pubDate>Sun, 20 Dec 2026 16:20:00 +0900</pubDate>
+    </item>
+    <item>
+      <title>3나노 · 2나노 공정 한계와 FinFET vs GAA(나노시트) 트랜지스터 심화 해설</title>
+      <link>https://kimsihoo110214-eng.github.io/topic-gaa.html</link>
+      <description>단채널 누설 전류를 제어하는 4면 게이트 GAA 나노시트 구조와 후면 전력 공급(BSPDN) 차세대 소자 로드맵을 분석합니다.</description>
+      <guid>https://kimsihoo110214-eng.github.io/topic-gaa.html</guid>
+      <pubDate>Sun, 20 Dec 2026 16:20:00 +0900</pubDate>
+    </item>
+    <item>
+      <title>DRAM(1T1C)과 3D NAND 플래시 메모리의 셀 물리 · 공정 차이 심화 해설</title>
+      <link>https://kimsihoo110214-eng.github.io/topic-dram-nand.html</link>
+      <description>커패시터 전하 저장 기반 고속 DRAM과 양자 터널링 전하 트랩(CTF) 기반 300단 이상 3D NAND의 물리와 공정을 대조합니다.</description>
+      <guid>https://kimsihoo110214-eng.github.io/topic-dram-nand.html</guid>
+      <pubDate>Sun, 20 Dec 2026 16:20:00 +0900</pubDate>
+    </item>
+    <item>
+      <title>칩렛(Chiplet) · 2.5D CoWoS 패키징과 차세대 반도체 유리기판 심화 해설</title>
+      <link>https://kimsihoo110214-eng.github.io/topic-packaging.html</link>
+      <description>레티클 한계 돌파를 위한 칩렛 이종 집적, 실리콘 인터포저 CoWoS, 워피지를 해결하는 TGV 반도체 유리기판 기술을 다룹니다.</description>
+      <guid>https://kimsihoo110214-eng.github.io/topic-packaging.html</guid>
+      <pubDate>Sun, 20 Dec 2026 16:20:00 +0900</pubDate>
     </item>
     <item>
       <title>웨이퍼 빈 맵의 공간 통계·고유값 특징 추출을 통한 공정 불량 자동 분류 실험 리포트</title>
@@ -47,20 +75,6 @@
       <description>Python 3.12 기반 1,500장 300mm 웨이퍼 데이터셋 생성 및 2층 다층 퍼셉트론(MLP) 역전파 직접 구현을 통해 94.00% 불량 패턴 분류 정확도를 검증한 실험 보고서입니다.</description>
       <guid>https://kimsihoo110214-eng.github.io/research.html</guid>
       <pubDate>Sun, 20 Dec 2026 12:18:00 +0900</pubDate>
-    </item>
-    <item>
-      <title>파운드리 타이쿤 — 실시간 반도체 클린룸 공정 경영 시뮬레이션</title>
-      <link>https://kimsihoo110214-eng.github.io/tycoon.html</link>
-      <description>130nm 레거시 공정부터 2nm GAA 나노시트 및 HBM 적층 패키징까지 설비·OHT 라인 증설과 팹리스 수주 계약을 통해 성장하는 파운드리 경영 게임입니다.</description>
-      <guid>https://kimsihoo110214-eng.github.io/tycoon.html</guid>
-      <pubDate>Sun, 20 Dec 2026 13:08:00 +0900</pubDate>
-    </item>
-    <item>
-      <title>반도체 시장 · 기업 데이터 분석기 (2020~2026 업황 사이클 · CapEx vs 이익률 비교)</title>
-      <link>https://kimsihoo110214-eng.github.io/market.html</link>
-      <description>WSTS 글로벌 반도체 사이클 추이와 국내외 12대 핵심 기업의 영업이익률·연구개발·설비투자 포지셔닝 맵 및 업황 민감도 시뮬레이터를 제공합니다.</description>
-      <guid>https://kimsihoo110214-eng.github.io/market.html</guid>
-      <pubDate>Sun, 20 Dec 2026 15:10:00 +0900</pubDate>
     </item>
   </channel>
 </rss>

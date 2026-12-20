@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>칩렛(Chiplet) · 2.5D CoWoS 패키징과 차세대 반도체 유리기판 심화 해설 | SemiLab</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 rx=%2220%22 fill=%22%232563eb%22/><rect x=%2226%22 y=%2226%22 width=%2248%22 height=%2248%22 rx=%226%22 fill=%22none%22 stroke=%22%23ffffff%22 stroke-width=%228%22/><rect x=%2240%22 y=%2240%22 width=%2220%22 height=%2220%22 fill=%22%23ffffff%22/></svg>" />
+  <script>try{if(localStorage.getItem('semilab_theme')==='dark')document.documentElement.classList.add('dark');}catch(_){}</script>
+
+  <meta name="google-site-verification" content="Ur_g23JDniR6DGO3N0t6eEWRQArmHTQAu9gILkPvXSY" />
+  <meta name="naver-site-verification" content="cd387622ad7636a2475b2f17da3a3381791ca767" />
+  <meta name="description" content="단일 거대 칩(Monolithic)의 레티클 한계와 수율 저하를 돌파하는 이종 집적 칩렛 아키텍처, TSMC CoWoS 실리콘 인터포저 구조, 그리고 플라스틱 유기기판의 휨(Warpage)을 해결하는 차세대 유리기판 원리" />
+  <meta name="keywords" content="칩렛 패키징, CoWoS 원리, 2.5D 3D 첨단 패키징, 실리콘 인터포저, 반도체 유리기판, TGV 글래스 관통 전극, 워피지 Warpage, UCIe, SemiLab" />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://kimsihoo110214-eng.github.io/topic-packaging.html" />
+
+  <meta property="og:type" content="article" />
+  <meta property="og:locale" content="ko_KR" />
+  <meta property="og:site_name" content="SemiLab" />
+  <meta property="og:title" content="칩렛(Chiplet) · 2.5D CoWoS 패키징과 차세대 반도체 유리기판 심화 해설 | SemiLab" />
+  <meta property="og:description" content="단일 거대 칩(Monolithic)의 레티클 한계와 수율 저하를 돌파하는 이종 집적 칩렛 아키텍처, TSMC CoWoS 실리콘 인터포저 구조, 그리고 플라스틱 유기기판의 휨(Warpage)을 해결하는 차세대 유리기판 원리" />
+  <meta property="og:url" content="https://kimsihoo110214-eng.github.io/topic-packaging.html" />
+  <meta property="og:image" content="https://kimsihoo110214-eng.github.io/og-image.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://kimsihoo110214-eng.github.io/og-image.jpg" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "headline": "칩렛(Chiplet) · 2.5D CoWoS 패키징과 차세대 반도체 유리기판 심화 해설",
+    "description": "단일 거대 칩(Monolithic)의 레티클 한계와 수율 저하를 돌파하는 이종 집적 칩렛 아키텍처, TSMC CoWoS 실리콘 인터포저 구조, 그리고 플라스틱 유기기판의 휨(Warpage)을 해결하는 차세대 유리기판 원리",
+    "inLanguage": "ko",
+    "author": { "@type": "Organization", "name": "SemiLab" },
+    "mainEntityOfPage": "https://kimsihoo110214-eng.github.io/topic-packaging.html"
+  }
+  </script>
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="index.html" class="brand">
+        <span class="brand-mark">SL</span>
+        <div>
+          <span class="brand-name">SemiLab</span>
+          <span class="brand-sub">반도체 공정 · 회로 · 산업 데이터랩</span>
+        </div>
+      </a>
+      <div class="nav-wrap">
+        <nav class="portal-nav" aria-label="주요 메뉴">
+          <a href="index.html" class="nav-link">홈 · 시황</a>
+          <a href="tycoon.html" class="nav-link">파운드리 타이쿤</a>
+          <a href="market.html" class="nav-link">시장 · 밸류체인</a>
+          <a href="tools.html" class="nav-link">공학 계산기</a>
+          <a href="guide.html" class="nav-link active">백과 · 탐구논문</a>
+        </nav>
+        <button id="theme-toggle" class="theme-toggle" type="button">다크 모드</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container" style="max-width:960px;">
+    <nav class="subhub-bar" aria-label="백과 및 심화 아티클 이동">
+      <a href="guide.html" class="subhub-link">← 개념 가이드 12선 전체</a>
+        <a href="topic-hbm.html" class="subhub-link ">HBM · TSV 적층</a>
+        <a href="topic-euv.html" class="subhub-link ">EUV · High-NA 노광</a>
+        <a href="topic-foundry.html" class="subhub-link ">팹리스 · 파운드리 분업</a>
+        <a href="topic-gaa.html" class="subhub-link ">3nm·2nm GAA 소자</a>
+        <a href="topic-dram-nand.html" class="subhub-link ">DRAM vs 3D NAND</a>
+        <a href="topic-packaging.html" class="subhub-link active">칩렛 · CoWoS · 유리기판</a>
+    </nav>
+
+    <article>
+      <div class="panel-header">
+        <div>
+          <span class="section-kicker">DEEP DIVE 06 · ADVANCED PACKAGING & SUBSTRATE</span>
+          <h2>칩렛(Chiplet) · 2.5D CoWoS 패키징과 차세대 반도체 유리기판 심화 해설</h2>
+          <p style="font-size:0.95rem;line-height:1.72;">전공정 미세화만으로 성능과 원가를 개선하던 시대가 저물면서, 서로 다른 공정에서 만든 연산 코어·입출력·메모리 다이를 하나의 거대 단일 칩처럼 초고밀도로 묶는 '첨단 패키징(Advanced Packaging)'이 반도체 성능 경쟁의 최전선으로 부상했습니다.</p>
+        </div>
+      </div>
+
+      <section class="portal-strip">
+      <div class="strip-card">
+        <span class="strip-kicker">단일 노광 레티클 한계</span>
+        <strong style="font-size:1.2rem;color:var(--primary);">~858 mm²</strong>
+        <span>스캐너가 한 번에 찍을 수 있는 최대 다이 면적의 물리적 상한</span>
+      </div>
+      <div class="strip-card">
+        <span class="strip-kicker">칩렛 분할 효과</span>
+        <strong style="font-size:1.2rem;color:var(--primary);">수율 · 원가 혁신</strong>
+        <span>대형 다이를 소형 다이로 쪼개 포아송 결함 손실을 극적으로 절감</span>
+      </div>
+      <div class="strip-card">
+        <span class="strip-kicker">2.5D 핵심 매개체</span>
+        <strong style="font-size:1.2rem;color:var(--primary);">실리콘 인터포저</strong>
+        <span>연산 다이와 HBM을 마이크로미터 배선 피치로 초고속 연결</span>
+      </div>
+      <div class="strip-card">
+        <span class="strip-kicker">유리기판 관통 기술</span>
+        <strong style="font-size:1.2rem;color:var(--primary);">TGV (Through Glass Via)</strong>
+        <span>유리 코어에 미세 홀을 가공해 평탄도·신호 손실·전력 효율 개선</span>
+      </div>
+      </section>
+
+      <section class="card mb-20">
+        <h3 style="font-size:1.08rem;margin-bottom:12px;">전통 플라스틱 유기기판 vs 실리콘 인터포저 vs 차세대 반도체 유리기판 비교</h3>
+        <div style="overflow-x:auto;">
+          <table style="width:100%;border-collapse:collapse;min-width:580px;">
+            <thead>
+              <tr><th style="padding:11px 12px;border-bottom:1.5px solid var(--border-strong);text-align:left;background:var(--surface-sub);font-size:0.83rem;">특성 항목</th><th style="padding:11px 12px;border-bottom:1.5px solid var(--border-strong);text-align:left;background:var(--surface-sub);font-size:0.83rem;">기존 플라스틱 유기기판 (FC-BGA)</th><th style="padding:11px 12px;border-bottom:1.5px solid var(--border-strong);text-align:left;background:var(--surface-sub);font-size:0.83rem;">2.5D 실리콘 인터포저 (CoWoS-S)</th><th style="padding:11px 12px;border-bottom:1.5px solid var(--border-strong);text-align:left;background:var(--surface-sub);font-size:0.83rem;">차세대 반도체 유리기판 (Glass Core)</th></tr>
+            </thead>
+            <tbody>
+            <tr><td style="padding:11px 12px;border-bottom:1px solid var(--border);font-size:0.84rem;font-weight:700;color:var(--text);">핵심 코어 소재</td><td style="padding:11px 12px;border-bottom:1px solid var(--border);font-size:0.84rem;color:var(--text-sub);">유리섬유 강화 에폭시 수지 (FR/BT)</td><td style="padding:11px 12px;border-bottom:1px solid var(--border);font-size:0.84rem;color:var(--text-sub);">단결정 실리콘 웨이퍼</td><td style="padding:11px 12px;border-bottom:1px solid var(--border);font-size:0.84rem;color:var(--text-sub);">고순도 보로실리케이트·알루미노실리케이트 유리</td></tr>
+            <tr><td style="padding:11px 12px;border-bottom:1px solid var(--border);font-size:0.84rem;font-weight:700;color:var(--text);">표면 평탄도 및 열 변형(휨)</td><td style="padding:11px 12px;border-bottom:1px solid var(--border);font-size:0.84rem;color:var(--text-sub);">대면적 고열에서 휨(Warpage) 발생 취약</td><td style="padding:11px 12px;border-bottom:1px solid var(--border);font-size:0.84rem;color:var(--text-sub);">매우 우수 (실리콘 칩과 열팽창계수 동일)</td><td style="padding:11px 12px;border-bottom:1px solid var(--border);font-size:0.84rem;color:var(--text-sub);">매우 우수 (열팽창계수 조절 가능 · 초평탄 표면)</td></tr>
+            <tr><td style="padding:11px 12px;border-bottom:1px solid var(--border);font-size:0.84rem;font-weight:700;color:var(--text);">미세 배선 피치 구현력</td><td style="padding:11px 12px;border-bottom:1px solid var(--border);font-size:0.84rem;color:var(--text-sub);">수십 μm 수준 (미세 노광 한계)</td><td style="padding:11px 12px;border-bottom:1px solid var(--border);font-size:0.84rem;color:var(--text-sub);">서브 마이크로미터~수 μm 초미세 배선</td><td style="padding:11px 12px;border-bottom:1px solid var(--border);font-size:0.84rem;color:var(--text-sub);">유리 표면에 직접 2μm 이하 초미세 RDL 노광 가능</td></tr>
+            <tr><td style="padding:11px 12px;border-bottom:1px solid var(--border);font-size:0.84rem;font-weight:700;color:var(--text);">대면적 확장성 및 제조 원가</td><td style="padding:11px 12px;border-bottom:1px solid var(--border);font-size:0.84rem;color:var(--text-sub);">패널 단위 제조로 저렴 · 대면적 용이</td><td style="padding:11px 12px;border-bottom:1px solid var(--border);font-size:0.84rem;color:var(--text-sub);">원형 웨이퍼 가공으로 고가 · 면적 확장 제한</td><td style="padding:11px 12px;border-bottom:1px solid var(--border);font-size:0.84rem;color:var(--text-sub);">사각 대면적 패널 가공으로 원가 절감 + 초대형 패키지 구현</td></tr>
+            <tr><td style="padding:11px 12px;border-bottom:1px solid var(--border);font-size:0.84rem;font-weight:700;color:var(--text);">고주파 신호 손실 · 전력 효율</td><td style="padding:11px 12px;border-bottom:1px solid var(--border);font-size:0.84rem;color:var(--text-sub);">유전 손실 상대적으로 큼</td><td style="padding:11px 12px;border-bottom:1px solid var(--border);font-size:0.84rem;color:var(--text-sub);">중간 (실리콘 반도체 특성상 절연층 필요)</td><td style="padding:11px 12px;border-bottom:1px solid var(--border);font-size:0.84rem;color:var(--text-sub);">초저유전 손실(Low Loss)로 고속 신호 및 전력 효율 탁월</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+    <section class="card mb-20">
+      <h3 style="font-size:1.12rem;margin-bottom:10px;">1. 왜 거대한 칩 하나(Monolithic) 대신 작은 조각(Chiplet)으로 나누어 만들까?</h3>
+      <p style="font-size:0.92rem;color:var(--text-sub);line-height:1.78;margin-bottom:12px;">노광 스캐너가 한 번에 빛을 쏠 수 있는 최대 마스크 영역(Reticle Limit, 약 26mm × 33mm = 858mm²)에는 물리적 한계가 있습니다. 또한 포아송 수율 공식 Y = e^(-A·D₀)에 따라 칩 면적(A)이 커질수록 먼지 하나만 떨어져도 거대한 칩 전체를 버려야 하므로 양품 수율이 급격히 추락합니다.</p>
+      <p style="font-size:0.92rem;color:var(--text-sub);line-height:1.78;margin-bottom:0;">칩렛(Chiplet) 아키텍처는 연산 코어처럼 꼭 비싼 3나노 공정이 필요한 부분만 작은 다이로 만들고, 아날로그 입출력(I/O)이나 메모리 컨트롤러처럼 미세화 효과가 적은 부분은 저렴하고 성숙한 7~14나노 공정으로 분리 생산한 뒤, UCIe 같은 초고속 다이 간 표준 인터페이스로 다시 하나로 조립하는 고도의 이종 집적(Heterogeneous Integration) 전략입니다.</p>
+    </section>
+
+    <section class="card mb-20">
+      <h3 style="font-size:1.12rem;margin-bottom:10px;">2. CoWoS(Chip-on-Wafer-on-Substrate) 2.5D 패키징의 작동 구조</h3>
+      <p style="font-size:0.92rem;color:var(--text-sub);line-height:1.78;margin-bottom:12px;">오늘날 데이터센터 가속기 시장을 지배하는 TSMC의 CoWoS 공정은 이름 그대로 두 단계로 진행됩니다. 먼저 대형 실리콘 인터포저 웨이퍼 위에 중앙 연산 다이와 6~12개의 HBM 메모리 스택을 마이크로 범프로 촘촘히 올리고(Chip-on-Wafer), 이 인터포저 모듈을 다시 하단 FC-BGA 패키지 기판 위에 얹는(on-Substrate) 2.5D 구조입니다.</p>
+      <p style="font-size:0.92rem;color:var(--text-sub);line-height:1.78;margin-bottom:0;">일반 PCB 기판 위에서는 불가능한 나노~마이크로 단위의 초미세 배선을 실리콘 인터포저 내부에 깔아 줌으로써, 연산 칩과 HBM 사이의 수만 가닥 신호선을 최단 거리로 묶어 테라바이트급 대역폭을 실현합니다.</p>
+    </section>
+
+    <section class="card mb-20">
+      <h3 style="font-size:1.12rem;margin-bottom:10px;">3. 차세대 게임 체인저: 왜 플라스틱 기판을 유리(Glass)로 바꾸려 하는가?</h3>
+      <p style="font-size:0.92rem;color:var(--text-sub);line-height:1.78;margin-bottom:12px;">패키지 하나에 올라가는 칩렛과 HBM 개수가 계속 늘어나 패키지 가로·세로 크기가 100mm를 넘어서자, 플라스틱 수지 코어를 쓰던 기존 FC-BGA 기판이 수백 도의 본딩 열과 작동 발열을 견디지 못하고 휘어지는 워피지(Warpage) 불량이 급증했습니다.</p>
+      <p style="font-size:0.92rem;color:var(--text-sub);line-height:1.78;margin-bottom:0;">유리는 실리콘과 열팽창계수(CTE)가 비슷해 고온에서도 휘어지지 않고 거울처럼 완벽한 표면 평탄도를 유지하므로 노광 초점 심도(DOF) 확보에 유리합니다. 또한 레이저와 식각으로 유리에 미세 수직 구멍을 뚫어 구리를 채우는 TGV(Through Glass Via) 밀도를 기존 대비 10배 이상 높일 수 있고 별도의 실리콘 인터포저 없이도 초미세 배선을 구현할 잠재력이 있어 차세대 패키징 소재의 핵심 격전지로 꼽힙니다.</p>
+    </section>
+
+      <section class="card" style="border-color:var(--primary-border);background:var(--primary-soft);">
+        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:14px;">
+          <div>
+            <span class="section-kicker">INTERACTIVE PRACTICE</span>
+            <h3 style="font-size:1.06rem;margin:3px 0 4px;">1,500장 웨이퍼 결함 데이터셋 실험 논문 살펴보기</h3>
+            <p style="font-size:0.86rem;color:var(--text-sub);margin:0;">패키징 전 EDS 검사에서 웨이퍼 빈 맵(Bin Map)의 불량 공간 분포를 고유값·다층 퍼셉트론으로 자동 분류한 탐구 보고서를 확인해 보세요.</p>
+          </div>
+          <a href="research.html" class="btn btn-primary" style="text-decoration:none;">웨이퍼 불량 분류 실험 논문 읽기 →</a>
+        </div>
+      </section>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <p><strong>SemiLab</strong> · 반도체 공정 · 회로 · 산업 오픈 데이터랩</p>
+    <div class="footer-links">
+      <a href="index.html">시뮬레이터</a>
+      <a href="tycoon.html">파운드리 타이쿤</a>
+      <a href="market.html">시장 데이터</a>
+      <a href="valuechain.html">밸류체인</a>
+      <a href="tools.html">공학 계산기</a>
+      <a href="quiz.html">실력 진단</a>
+      <a href="guide.html">개념 가이드</a>
+      <a href="research.html">탐구 리포트</a>
+      <a href="about.html">서비스 소개</a>
+      <a href="privacy.html">개인정보처리방침</a>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

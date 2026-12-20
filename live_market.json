@@ -1,0 +1,111 @@
+{
+  "updated_at": "2026-12-20 16:09 KST",
+  "fx": {
+    "usd_krw": 1347.0,
+    "jpy100_krw": 828.5,
+    "eur_krw": 1432.9
+  },
+  "quotes": [
+    {
+      "symbol": "005930.KS",
+      "name": "삼성전자",
+      "currency": "KRW",
+      "price": 178100,
+      "change_pct": -0.5
+    },
+    {
+      "symbol": "000660.KS",
+      "name": "SK하이닉스",
+      "currency": "KRW",
+      "price": 1225000,
+      "change_pct": 0.08
+    },
+    {
+      "symbol": "042700.KQ",
+      "name": "한미반도체",
+      "currency": "KRW",
+      "price": 151000,
+      "change_pct": -15.92
+    },
+    {
+      "symbol": "058470.KQ",
+      "name": "리노공업",
+      "currency": "KRW",
+      "price": 54700,
+      "change_pct": -1.08
+    },
+    {
+      "symbol": "NVDA",
+      "name": "NVIDIA",
+      "currency": "USD",
+      "price": 141.22,
+      "change_pct": 2.5
+    },
+    {
+      "symbol": "TSM",
+      "name": "TSMC",
+      "currency": "USD",
+      "price": 355.06,
+      "change_pct": -0.56
+    },
+    {
+      "symbol": "ASML",
+      "name": "ASML",
+      "currency": "USD",
+      "price": 1434.43,
+      "change_pct": 2.74
+    },
+    {
+      "symbol": "MU",
+      "name": "Micron",
+      "currency": "USD",
+      "price": 806.37,
+      "change_pct": -6.22
+    },
+    {
+      "symbol": "SOXX",
+      "name": "반도체 지수(SOXX)",
+      "currency": "USD",
+      "price": 148.74,
+      "change_pct": -0.03
+    }
+  ],
+  "news": [
+    {
+      "title": "마이크론, 미국내 첫 HBM 패키징공장…한국 장비업계에 새 기회",
+      "source": "연합뉴스",
+      "link": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE5Dc2s3eEpqQmtlN3dhMldNNmtxdXE1T0Rud3ZfUjFMQUMwektuYXVyMVNPOFA0SEVla2lOendJZzFXNXFhWm56YkdhWVJBNEE4dVU1MUxrRTRCWGM3VG1KdtIBYEFVX3lxTE5Dc2s3eEpqQmtlN3dhMldNNmtxdXE1T0Rud3ZfUjFMQUMwektuYXVyMVNPOFA0SEVla2lOendJZzFXNXFhWm56YkdhWVJBNEE4dVU1MUxrRTRCWGM3VG1Kdg?oc=5",
+      "date": "Sat, 19 Dec 2026"
+    },
+    {
+      "title": "美 반도체 수출 통제, 용산 전자상가까지",
+      "source": "조선일보",
+      "link": "https://news.google.com/rss/articles/CBMigwFBVV95cUxNcEI1emhxNFJnUzVjc1VxT19mTWdsOF9LOENpZlV1ZFN5SEpPZkpTNGtzeWhzNHh1RGQ0WHpIN1FjZHEyd2psNGVNbEJyc29XRnJDU0wyUzhfcDB3T0hIY0V6cVVnZ2VvcUJxMXRnM3kxQUNuNElCUGtFb0IwajlaOGhZWQ?oc=5",
+      "date": "Sun, 20 Dec 2026"
+    },
+    {
+      "title": "삼성·TSMC, 美 텍사스에 팹 증설…반도체 인력 쟁탈전 본격화",
+      "source": "글로벌이코노믹",
+      "link": "https://news.google.com/rss/articles/CBMihAFBVV95cUxPMC1NV3d6cWNlTzhROGNUV3VzcDdSNkhoRXBKU1NmTnlGMV9xVjUxOTY2VjdObDVxRXdHa3VsdTdtaGdBQVhaWFZsZkJ6ekZjQmpfOGMxXy1GSXUzenJGV3B5Si1NUFFDVzF1WVh1OWNvcS1XRUZyZi05THZtMnpmODBBMHg?oc=5",
+      "date": "Sun, 20 Dec 2026"
+    },
+    {
+      "title": "전남광주시, 군공항·반도체 등 5대 현안 정부 재정지원 건의",
+      "source": "전남일보|진일보",
+      "link": "https://news.google.com/rss/articles/CBMib0FVX3lxTE94aFM1ZUY5RjdyRkQzdGh4RWlQVEVpcm12QTZ0bW1VcDJlT2lQSEMwVGExb19ET2U0ODBPSWlrdVhpRktKaHY3RUhUR0c3QldsbEhBdTRfa25YQkdNeEhhWDBTWWpYUDVURFVIRlhtSQ?oc=5",
+      "date": "Sun, 20 Dec 2026"
+    },
+    {
+      "title": "[2026결산/반도체] 사상 최대 실적 쓴 K-반도체… `HBM4·비메모리·인프라` 3色 승부수",
+      "source": "디지털데일리",
+      "link": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE51dEt4ZGFFVWVxQVV2Y2dNS1B6VHhiWFU0dmdTanhMejJsVVVrank5OVdtV2N2YTFhVmMybDhNay1sWmZkTmdOU3d3dGMwRkl1YWp2V1lTMVlkbTJZa3BlbEFyU0M?oc=5",
+      "date": "Sat, 19 Dec 2026"
+    },
+    {
+      "title": "고환율 수혜는 반도체·조선 등만…82개 업종 중 65개 ‘원가 부담’↑",
+      "source": "한국경제",
+      "link": "https://news.google.com/rss/articles/CBMiWkFVX3lxTFB3VWpZYVdTS0JLQjNZUGlOWDRVdVNIX1FvN0h0TWlQVkRPRWFJYmVONkllYkZxV0NVQ2JXUW0wLWNwa0p1TG9mdFJLUzRBa01oNDFaZUJQaHNtdw?oc=5",
+      "date": "Sun, 20 Dec 2026"
+    }
+  ]
+}

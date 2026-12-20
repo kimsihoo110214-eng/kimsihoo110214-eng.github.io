@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HBM(고대역폭 메모리)과 TSV · MR-MUF 적층 공정 심화 해설 | SemiLab</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 rx=%2220%22 fill=%22%232563eb%22/><rect x=%2226%22 y=%2226%22 width=%2248%22 height=%2248%22 rx=%226%22 fill=%22none%22 stroke=%22%23ffffff%22 stroke-width=%228%22/><rect x=%2240%22 y=%2240%22 width=%2220%22 height=%2220%22 fill=%22%23ffffff%22/></svg>" />
+  <script>try{if(localStorage.getItem('semilab_theme')==='dark')document.documentElement.classList.add('dark');}catch(_){}</script>
+
+  <meta name="google-site-verification" content="Ur_g23JDniR6DGO3N0t6eEWRQArmHTQAu9gILkPvXSY" />
+  <meta name="naver-site-verification" content="cd387622ad7636a2475b2f17da3a3381791ca767" />
+  <meta name="description" content="메모리 병목 현상을 돌파한 HBM의 1024비트 와이드 인터페이스 구조, 실리콘 관통 전극(TSV) 제조 원리, TC-NCF와 MR-MUF 방열 패키징 비교 및 HBM4 하이브리드 본딩 전망" />
+  <meta name="keywords" content="HBM 원리, 고대역폭 메모리, TSV 실리콘 관통 전극, MR-MUF, TC-NCF, HBM3E, HBM4 하이브리드 본딩, 베이스 다이, SemiLab" />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://kimsihoo110214-eng.github.io/topic-hbm.html" />
+
+  <meta property="og:type" content="article" />
+  <meta property="og:locale" content="ko_KR" />
+  <meta property="og:site_name" content="SemiLab" />
+  <meta property="og:title" content="HBM(고대역폭 메모리)과 TSV · MR-MUF 적층 공정 심화 해설 | SemiLab" />
+  <meta property="og:description" content="메모리 병목 현상을 돌파한 HBM의 1024비트 와이드 인터페이스 구조, 실리콘 관통 전극(TSV) 제조 원리, TC-NCF와 MR-MUF 방열 패키징 비교 및 HBM4 하이브리드 본딩 전망" />
+  <meta property="og:url" content="https://kimsihoo110214-eng.github.io/topic-hbm.html" />
+  <meta property="og:image" content="https://kimsihoo110214-eng.github.io/og-image.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://kimsihoo110214-eng.github.io/og-image.jpg" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "headline": "HBM(고대역폭 메모리)과 TSV · MR-MUF 적층 공정 심화 해설",
+    "description": "메모리 병목 현상을 돌파한 HBM의 1024비트 와이드 인터페이스 구조, 실리콘 관통 전극(TSV) 제조 원리, TC-NCF와 MR-MUF 방열 패키징 비교 및 HBM4 하이브리드 본딩 전망",
+    "inLanguage": "ko",
+    "author": { "@type": "Organization", "name": "SemiLab" },
+    "mainEntityOfPage": "https://kimsihoo110214-eng.github.io/topic-hbm.html"
+  }
+  </script>
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="index.html" class="brand">
+        <span class="brand-mark">SL</span>
+        <div>
+          <span class="brand-name">SemiLab</span>
+          <span class="brand-sub">반도체 공정 · 회로 · 산업 데이터랩</span>
+        </div>
+      </a>
+      <div class="nav-wrap">
+        <nav class="portal-nav" aria-label="주요 메뉴">
+          <a href="index.html" class="nav-link">홈 · 시황</a>
+          <a href="tycoon.html" class="nav-link">파운드리 타이쿤</a>
+          <a href="market.html" class="nav-link">시장 · 밸류체인</a>
+          <a href="tools.html" class="nav-link">공학 계산기</a>
+          <a href="guide.html" class="nav-link active">백과 · 탐구논문</a>
+        </nav>
+        <button id="theme-toggle" class="theme-toggle" type="button">다크 모드</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container" style="max-width:960px;">
+    <nav class="subhub-bar" aria-label="백과 및 심화 아티클 이동">
+      <a href="guide.html" class="subhub-link">← 개념 가이드 12선 전체</a>
+        <a href="topic-hbm.html" class="subhub-link active">HBM · TSV 적층</a>
+        <a href="topic-euv.html" class="subhub-link ">EUV · High-NA 노광</a>
+        <a href="topic-foundry.html" class="subhub-link ">팹리스 · 파운드리 분업</a>
+        <a href="topic-gaa.html" class="subhub-link ">3nm·2nm GAA 소자</a>
+        <a href="topic-dram-nand.html" class="subhub-link ">DRAM vs 3D NAND</a>
+        <a href="topic-packaging.html" class="subhub-link ">칩렛 · CoWoS · 유리기판</a>
+    </nav>
+
+    <article>
+      <div class="panel-header">
+        <div>
+          <span class="section-kicker">DEEP DIVE 01 · HIGH BANDWIDTH MEMORY</span>
+          <h2>HBM(고대역폭 메모리)과 TSV · MR-MUF 적층 공정 심화 해설</h2>
+          <p style="font-size:0.95rem;line-height:1.72;">연산 프로세서의 처리 성능이 급격히 높아지면서 평면 DDR 인터페이스의 전송 한계인 '메모리 병목(Memory Wall)'이 발생했습니다. HBM은 DRAM 다이를 수직으로 적층하고 수천 개의 미세 수직 배선(TSV)으로 직결해 대역폭과 전력 효율을 동시에 끌어올린 핵심 메모리 아키텍처입니다.</p>
+        </div>
+      </div>
+
+      <section class="portal-strip">
+      <div class="strip-card">
+        <span class="strip-kicker">I/O 인터페이스 폭</span>
+        <strong style="font-size:1.2rem;color:var(--primary);">1,024-bit</strong>
+        <span>일반 DDR5 채널(64-bit) 대비 16배 넓은 데이터 통로</span>
+      </div>
+      <div class="strip-card">
+        <span class="strip-kicker">적층 단수 진화</span>
+        <strong style="font-size:1.2rem;color:var(--primary);">8단 → 12/16단</strong>
+        <span>775μm 패키지 높이 제한 내 초박형 웨이퍼 그라인딩</span>
+      </div>
+      <div class="strip-card">
+        <span class="strip-kicker">핵심 수직 배선</span>
+        <strong style="font-size:1.2rem;color:var(--primary);">TSV + μBump</strong>
+        <span>칩 내부를 수직 관통하는 수천 개의 구리 미세 전극</span>
+      </div>
+      <div class="strip-card">
+        <span class="strip-kicker">차세대 접합 공정</span>
+        <strong style="font-size:1.2rem;color:var(--primary);">Hybrid Bonding</strong>
+        <span>범프 없이 구리-구리(Cu-to-Cu) 직접 접합으로 두께·저항 축소</span>
+      </div>
+      </section>
+
+      <section class="card mb-20">
+        <h3 style="font-size:1.08rem;margin-bottom:12px;">표준 DDR5 메모리 vs HBM3E · HBM4 구조 및 물리 특성 비교</h3>
+        <div style="overflow-x:auto;">
+          <table style="width:100%;border-collapse:collapse;min-width:580px;">
+            <thead>
+              <tr><th style="padding:11px 12px;border-bottom:1.5px solid var(--border-strong);text-align:left;background:var(--surface-sub);font-size:0.83rem;">비교 항목</th><th style="padding:11px 12px;border-bottom:1.5px solid var(--border-strong);text-align:left;background:var(--surface-sub);font-size:0.83rem;">표준 DDR5 (DIMM)</th><th style="padding:11px 12px;border-bottom:1.5px solid var(--border-strong);text-align:left;background:var(--surface-sub);font-size:0.83rem;">HBM3E (8~12단)</th><th style="padding:11px 12px;border-bottom:1.5px solid var(--border-strong);text-align:left;background:var(--surface-sub);font-size:0.83rem;">차세대 HBM4 (12~16단)</th></tr>
+            </thead>
+            <tbody>
+            <tr><td style="padding:11px 12px;border-bottom:1px solid var(--border);font-size:0.84rem;font-weight:700;color:var(--text);">데이터 버스 폭 (I/O)</td><td style="padding:11px 12px;border-bottom:1px solid var(--border);font-size:0.84rem;color:var(--text-sub);">64-bit (듀얼 32-bit)</td><td style="padding:11px 12px;border-bottom:1px solid var(--border);font-size:0.84rem;color:var(--text-sub);">1,024-bit</td><td style="padding:11px 12px;border-bottom:1px solid var(--border);font-size:0.84rem;color:var(--text-sub);">2,048-bit (통로 2배 확장)</td></tr>
+            <tr><td style="padding:11px 12px;border-bottom:1px solid var(--border);font-size:0.84rem;font-weight:700;color:var(--text);">배치 및 연결 방식</td><td style="padding:11px 12px;border-bottom:1px solid var(--border);font-size:0.84rem;color:var(--text-sub);">메인보드 평면 배선 (PCB)</td><td style="padding:11px 12px;border-bottom:1px solid var(--border);font-size:0.84rem;color:var(--text-sub);">2.5D 실리콘 인터포저 인접 실장</td><td style="padding:11px 12px;border-bottom:1px solid var(--border);font-size:0.84rem;color:var(--text-sub);">커스텀 로직 베이스 다이 + 인터포저</td></tr>
+            <tr><td style="padding:11px 12px;border-bottom:1px solid var(--border);font-size:0.84rem;font-weight:700;color:var(--text);">신호 클럭 특성</td><td style="padding:11px 12px;border-bottom:1px solid var(--border);font-size:0.84rem;color:var(--text-sub);">고클럭 · 좁은 통로</td><td style="padding:11px 12px;border-bottom:1px solid var(--border);font-size:0.84rem;color:var(--text-sub);">중저클럭 · 초광대역 병렬 통로</td><td style="padding:11px 12px;border-bottom:1px solid var(--border);font-size:0.84rem;color:var(--text-sub);">초병렬 통로 + 베이스 다이 연산 오프로딩</td></tr>
+            <tr><td style="padding:11px 12px;border-bottom:1px solid var(--border);font-size:0.84rem;font-weight:700;color:var(--text);">주요 접합·방열 기술</td><td style="padding:11px 12px;border-bottom:1px solid var(--border);font-size:0.84rem;color:var(--text-sub);">일반 플립칩 BGA</td><td style="padding:11px 12px;border-bottom:1px solid var(--border);font-size:0.84rem;color:var(--text-sub);">MR-MUF / 고도화 TC-NCF</td><td style="padding:11px 12px;border-bottom:1px solid var(--border);font-size:0.84rem;color:var(--text-sub);">어드밴스드 MR-MUF 및 Cu-Cu 하이브리드 본딩</td></tr>
+            <tr><td style="padding:11px 12px;border-bottom:1px solid var(--border);font-size:0.84rem;font-weight:700;color:var(--text);">단위 비트당 전력 효율</td><td style="padding:11px 12px;border-bottom:1px solid var(--border);font-size:0.84rem;color:var(--text-sub);">기준 (1.0x)</td><td style="padding:11px 12px;border-bottom:1px solid var(--border);font-size:0.84rem;color:var(--text-sub);">약 2.5~3배 우수 (짧은 배선 거리)</td><td style="padding:11px 12px;border-bottom:1px solid var(--border);font-size:0.84rem;color:var(--text-sub);">초단거리 수직 인터커넥트로 추가 개선</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+    <section class="card mb-20">
+      <h3 style="font-size:1.12rem;margin-bottom:10px;">1. 왜 클럭을 높이는 대신 통로(I/O)를 1,024개로 넓혔을까?</h3>
+      <p style="font-size:0.92rem;color:var(--text-sub);line-height:1.78;margin-bottom:12px;">전통적인 그래픽용 GDDR 메모리는 배선 수를 적게 유지하는 대신 동작 주파수(클럭)를 극한으로 높여 전송 속도를 확보했습니다. 그러나 주파수가 높아질수록 소비 전력이 비선형적으로 급증하고 신호 무결성(Signal Integrity) 손실이 커지는 물리적 장벽에 부딪힙니다.</p>
+      <p style="font-size:0.92rem;color:var(--text-sub);line-height:1.78;margin-bottom:0;">HBM은 역발상을 택했습니다. 클럭을 무리하게 높이는 대신 DRAM 칩을 아파트처럼 수직으로 쌓고 실리콘 인터포저 위에서 프로세서 바로 옆 수 밀리미터 거리에 배치해, 한 번에 1,024비트(HBM4에서는 2,048비트)가 동시에 오가는 초광폭 고속도로를 뚫은 것입니다.</p>
+    </section>
+
+    <section class="card mb-20">
+      <h3 style="font-size:1.12rem;margin-bottom:10px;">2. TSV(실리콘 관통 전극) 공정과 수율 방어의 난제</h3>
+      <p style="font-size:0.92rem;color:var(--text-sub);line-height:1.78;margin-bottom:12px;">수직으로 쌓인 DRAM 다이들이 서로 신호를 주고받으려면 실리콘 기판을 위아래로 완전히 관통하는 미세 구멍을 수천 개 뚫어야 합니다. 고종횡비 심도 반응성 이온 식각(DRIE, 보쉬 공정)으로 수 마이크로미터 지름의 수직 홀을 판 뒤, 절연막·확산방지막을 입히고 구리(Cu)를 빈틈없이 전해도금으로 채웁니다.</p>
+      <p style="font-size:0.92rem;color:var(--text-sub);line-height:1.78;margin-bottom:0;">이후 웨이퍼 뒷면을 수십 마이크로미터 두께까지 종이처럼 얇게 갈아내는 백그라인딩(Back-grinding)을 거쳐 구리 전극 끝을 노출시킵니다. 적층 단수가 12단, 16단으로 늘어날수록 개별 다이 수율(y)의 거듭제곱(y^12)으로 패키지 최종 수율이 결정되므로 전공정 KGD(Known Good Die) 선별과 본딩 정밀도가 수익성을 좌우합니다.</p>
+    </section>
+
+    <section class="card mb-20">
+      <h3 style="font-size:1.12rem;margin-bottom:10px;">3. 열과의 전쟁: TC-NCF vs MR-MUF, 그리고 로직 베이스 다이</h3>
+      <p style="font-size:0.92rem;color:var(--text-sub);line-height:1.78;margin-bottom:12px;">수십 기가바이트의 DRAM이 한 공간에 밀집되고 바로 옆 연산 가속기가 수백 와트의 열을 뿜어내기 때문에 방열은 HBM의 생명선입니다. 열압착 비전도성 필름(TC-NCF) 방식은 각 단 사이에 절연 필름을 끼우고 열과 압력으로 정밀 본딩하는 방식이며, 매스 리플로우 몰디드 언더필(MR-MUF)은 칩들을 한 번에 납땜(리플로우)한 뒤 액상 에폭시 보호재를 틈새에 주입·경화해 열전도율과 생산성을 높인 공정입니다.</p>
+      <p style="font-size:0.92rem;color:var(--text-sub);line-height:1.78;margin-bottom:0;">나아가 HBM4 세대부터는 맨 아래에 위치하는 '베이스 다이(Base Die)'를 기존 메모리 공정이 아닌 파운드리의 선단 로직 공정(12nm~5nm급)으로 위탁 제조하여, 고객사 맞춤형 컨트롤러와 신호 제어 회로를 메모리 하단에 직접 내장하는 파운드리-메모리 융합 구조로 진화하고 있습니다.</p>
+    </section>
+
+      <section class="card" style="border-color:var(--primary-border);background:var(--primary-soft);">
+        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:14px;">
+          <div>
+            <span class="section-kicker">INTERACTIVE PRACTICE</span>
+            <h3 style="font-size:1.06rem;margin:3px 0 4px;">HBM 공급망과 기업 수익 구조 직접 분석하기</h3>
+            <p style="font-size:0.86rem;color:var(--text-sub);margin:0;">TC 본더 장비사부터 메모리 제조사·파운드리까지의 실제 영업이익률과 밸류체인을 데이터로 확인해 보세요.</p>
+          </div>
+          <a href="valuechain.html" class="btn btn-primary" style="text-decoration:none;">HBM 소부장 밸류체인 탐색 →</a>
+        </div>
+      </section>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <p><strong>SemiLab</strong> · 반도체 공정 · 회로 · 산업 오픈 데이터랩</p>
+    <div class="footer-links">
+      <a href="index.html">시뮬레이터</a>
+      <a href="tycoon.html">파운드리 타이쿤</a>
+      <a href="market.html">시장 데이터</a>
+      <a href="valuechain.html">밸류체인</a>
+      <a href="tools.html">공학 계산기</a>
+      <a href="quiz.html">실력 진단</a>
+      <a href="guide.html">개념 가이드</a>
+      <a href="research.html">탐구 리포트</a>
+      <a href="about.html">서비스 소개</a>
+      <a href="privacy.html">개인정보처리방침</a>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1846,9 +1846,17 @@ input[type="range"] {
   font-weight: 700;
 }
 
-.ticker-chg.up { color: var(--success); }
-.ticker-chg.down { color: var(--danger); }
-.ticker-chg.flat { color: var(--text-muted); }
+.ticker-chg.up {
+  color: var(--success);
+}
+
+.ticker-chg.down {
+  color: var(--danger);
+}
+
+.ticker-chg.flat {
+  color: var(--text-muted);
+}
 
 .news-list {
   list-style: none;
@@ -1940,6 +1948,169 @@ input[type="range"] {
 .launch-card.featured {
   border-color: var(--primary-border);
   background: linear-gradient(160deg, var(--surface) 55%, var(--primary-soft) 100%);
+}
+
+.ticker-top-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 6px;
+}
+
+.ticker-spark {
+  width: 54px;
+  height: 18px;
+  flex-shrink: 0;
+  overflow: visible;
+}
+
+/* ==========================================================================
+   NandGame · Logic.ly Style Circuit Puzzle & TechPowerUp · Neal.fun Die Lab
+   ========================================================================== */
+.stage-bar {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.stage-btn {
+  text-align: left;
+  padding: 10px 12px;
+  border-radius: 11px;
+  border: 1.5px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  cursor: pointer;
+  transition: border-color 0.15s, background 0.15s;
+}
+
+.stage-btn:hover {
+  border-color: var(--primary);
+}
+
+.stage-btn.active {
+  border-color: var(--primary);
+  background: var(--primary-soft);
+}
+
+.stage-btn.cleared {
+  border-color: var(--success);
+}
+
+.stage-num {
+  display: block;
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: var(--text-muted);
+}
+
+.stage-name {
+  display: block;
+  font-size: 0.85rem;
+  font-weight: 700;
+  margin-top: 2px;
+}
+
+.slot-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(225px, 1fr));
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.slot-card {
+  background: var(--surface-sub);
+  border: 1px solid var(--border);
+  border-radius: 11px;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.slot-card.active-out {
+  border-color: var(--primary);
+}
+
+.slot-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 0.8rem;
+}
+
+.slot-select {
+  flex: 1;
+  padding: 5px 8px;
+  border-radius: 7px;
+  border: 1px solid var(--border-strong);
+  background: var(--surface);
+  color: var(--text);
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.truth-table-mini {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.81rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.truth-table-mini th,
+.truth-table-mini td {
+  padding: 7px 9px;
+  border-bottom: 1px solid var(--border);
+  text-align: center;
+}
+
+.truth-table-mini th {
+  background: var(--surface-sub);
+  font-weight: 700;
+  color: var(--text-sub);
+}
+
+.truth-row-pass {
+  background: var(--success-soft);
+}
+
+.truth-row-fail {
+  background: var(--danger-soft);
+}
+
+.scale-milestone-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 10px;
+}
+
+.die-spec-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 12px;
+  margin-top: 14px;
+}
+
+.die-spec-card {
+  background: var(--surface-sub);
+  border: 1.5px solid var(--border);
+  border-radius: 12px;
+  padding: 14px;
+  cursor: pointer;
+  transition: border-color 0.15s, transform 0.15s;
+}
+
+.die-spec-card:hover {
+  border-color: var(--primary);
+  transform: translateY(-1px);
+}
+
+.die-spec-card.selected {
+  border-color: var(--primary);
+  background: var(--primary-soft);
 }
 
 /* Mobile Bottom Native App Bar */
@@ -2093,9 +2264,17 @@ input[type="range"] {
   font-weight: 700;
 }
 
-.ticker-chg.up { color: var(--success); }
-.ticker-chg.down { color: var(--danger); }
-.ticker-chg.flat { color: var(--text-muted); }
+.ticker-chg.up {
+  color: var(--success);
+}
+
+.ticker-chg.down {
+  color: var(--danger);
+}
+
+.ticker-chg.flat {
+  color: var(--text-muted);
+}
 
 .news-list {
   list-style: none;
@@ -2187,6 +2366,169 @@ input[type="range"] {
 .launch-card.featured {
   border-color: var(--primary-border);
   background: linear-gradient(160deg, var(--surface) 55%, var(--primary-soft) 100%);
+}
+
+.ticker-top-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 6px;
+}
+
+.ticker-spark {
+  width: 54px;
+  height: 18px;
+  flex-shrink: 0;
+  overflow: visible;
+}
+
+/* ==========================================================================
+   NandGame · Logic.ly Style Circuit Puzzle & TechPowerUp · Neal.fun Die Lab
+   ========================================================================== */
+.stage-bar {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.stage-btn {
+  text-align: left;
+  padding: 10px 12px;
+  border-radius: 11px;
+  border: 1.5px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  cursor: pointer;
+  transition: border-color 0.15s, background 0.15s;
+}
+
+.stage-btn:hover {
+  border-color: var(--primary);
+}
+
+.stage-btn.active {
+  border-color: var(--primary);
+  background: var(--primary-soft);
+}
+
+.stage-btn.cleared {
+  border-color: var(--success);
+}
+
+.stage-num {
+  display: block;
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: var(--text-muted);
+}
+
+.stage-name {
+  display: block;
+  font-size: 0.85rem;
+  font-weight: 700;
+  margin-top: 2px;
+}
+
+.slot-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(225px, 1fr));
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.slot-card {
+  background: var(--surface-sub);
+  border: 1px solid var(--border);
+  border-radius: 11px;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.slot-card.active-out {
+  border-color: var(--primary);
+}
+
+.slot-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 0.8rem;
+}
+
+.slot-select {
+  flex: 1;
+  padding: 5px 8px;
+  border-radius: 7px;
+  border: 1px solid var(--border-strong);
+  background: var(--surface);
+  color: var(--text);
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.truth-table-mini {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.81rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.truth-table-mini th,
+.truth-table-mini td {
+  padding: 7px 9px;
+  border-bottom: 1px solid var(--border);
+  text-align: center;
+}
+
+.truth-table-mini th {
+  background: var(--surface-sub);
+  font-weight: 700;
+  color: var(--text-sub);
+}
+
+.truth-row-pass {
+  background: var(--success-soft);
+}
+
+.truth-row-fail {
+  background: var(--danger-soft);
+}
+
+.scale-milestone-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 10px;
+}
+
+.die-spec-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 12px;
+  margin-top: 14px;
+}
+
+.die-spec-card {
+  background: var(--surface-sub);
+  border: 1.5px solid var(--border);
+  border-radius: 12px;
+  padding: 14px;
+  cursor: pointer;
+  transition: border-color 0.15s, transform 0.15s;
+}
+
+.die-spec-card:hover {
+  border-color: var(--primary);
+  transform: translateY(-1px);
+}
+
+.die-spec-card.selected {
+  border-color: var(--primary);
+  background: var(--primary-soft);
 }
 
 /* Mobile Bottom Native App Bar */

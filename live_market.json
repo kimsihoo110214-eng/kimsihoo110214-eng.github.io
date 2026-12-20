@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-20 16:09 KST",
+  "updated_at": "2026-12-20 16:45 KST",
   "fx": {
     "usd_krw": 1347.0,
     "jpy100_krw": 828.5,
@@ -11,63 +11,207 @@
       "name": "삼성전자",
       "currency": "KRW",
       "price": 178100,
-      "change_pct": -0.5
+      "change_pct": -0.5,
+      "spark": [
+        193200.0,
+        195500.0,
+        201000.0,
+        188800.0,
+        185500.0,
+        187000.0,
+        182400.0,
+        186900.0,
+        175900.0,
+        175500.0,
+        171700.0,
+        174000.0,
+        179000.0,
+        178100.0
+      ]
     },
     {
       "symbol": "000660.KS",
       "name": "SK하이닉스",
       "currency": "KRW",
       "price": 1225000,
-      "change_pct": 0.08
+      "change_pct": 0.08,
+      "spark": [
+        1260000.0,
+        1291000.0,
+        1337000.0,
+        1253000.0,
+        1234000.0,
+        1270000.0,
+        1229000.0,
+        1268000.0,
+        1165000.0,
+        1191000.0,
+        1155000.0,
+        1176000.0,
+        1224000.0,
+        1225000.0
+      ]
     },
     {
       "symbol": "042700.KQ",
       "name": "한미반도체",
       "currency": "KRW",
       "price": 151000,
-      "change_pct": -15.92
+      "change_pct": -15.92,
+      "spark": [
+        173400.0,
+        176500.0,
+        183200.0,
+        169100.0,
+        167500.0,
+        171000.0,
+        171500.0,
+        170400.0,
+        158900.0,
+        164900.0,
+        162900.0,
+        171300.0,
+        179600.0,
+        177800.0
+      ]
     },
     {
       "symbol": "058470.KQ",
       "name": "리노공업",
       "currency": "KRW",
       "price": 54700,
-      "change_pct": -1.08
+      "change_pct": -1.08,
+      "spark": [
+        53200.0,
+        53600.0,
+        56300.0,
+        52200.0,
+        52300.0,
+        54200.0,
+        52300.0,
+        54100.0,
+        50300.0,
+        52000.0,
+        52400.0,
+        52800.0,
+        55300.0,
+        54700.0
+      ]
     },
     {
       "symbol": "NVDA",
       "name": "NVIDIA",
       "currency": "USD",
       "price": 141.22,
-      "change_pct": 2.5
+      "change_pct": 2.5,
+      "spark": [
+        156.67,
+        151.72,
+        150.57,
+        138.81,
+        130.87,
+        129.86,
+        132.82,
+        125.57,
+        127.53,
+        123.62,
+        119.22,
+        123.28,
+        137.77,
+        141.22
+      ]
     },
     {
       "symbol": "TSM",
       "name": "TSMC",
       "currency": "USD",
       "price": 355.06,
-      "change_pct": -0.56
+      "change_pct": -0.56,
+      "spark": [
+        378.32,
+        370.61,
+        376.05,
+        358.41,
+        340.8,
+        337.64,
+        341.43,
+        324.26,
+        330.97,
+        323.2,
+        317.41,
+        333.4,
+        357.07,
+        355.06
+      ]
     },
     {
       "symbol": "ASML",
       "name": "ASML",
       "currency": "USD",
       "price": 1434.43,
-      "change_pct": 2.74
+      "change_pct": 2.74,
+      "spark": [
+        1332.5,
+        1311.45,
+        1368.22,
+        1323.35,
+        1333.57,
+        1329.57,
+        1309.24,
+        1247.01,
+        1313.11,
+        1271.57,
+        1271.99,
+        1329.46,
+        1396.2,
+        1434.43
+      ]
     },
     {
       "symbol": "MU",
       "name": "Micron",
       "currency": "USD",
       "price": 806.37,
-      "change_pct": -6.22
+      "change_pct": -6.22,
+      "spark": [
+        731.58,
+        719.51,
+        761.1,
+        727.08,
+        678.12,
+        665.15,
+        739.08,
+        709.77,
+        756.75,
+        739.65,
+        743.26,
+        801.79,
+        859.81,
+        806.37
+      ]
     },
     {
       "symbol": "SOXX",
       "name": "반도체 지수(SOXX)",
       "currency": "USD",
       "price": 148.74,
-      "change_pct": -0.03
+      "change_pct": -0.03,
+      "spark": [
+        144.86,
+        141.16,
+        147.3,
+        137.6,
+        131.86,
+        130.95,
+        135.55,
+        128.74,
+        133.75,
+        129.36,
+        128.4,
+        136.84,
+        148.78,
+        148.74
+      ]
     }
   ],
   "news": [
@@ -84,6 +228,18 @@
       "date": "Sun, 20 Dec 2026"
     },
     {
+      "title": "대만, 트럼프 '반도체 생산지 대만·중국 혼용' 발언에 공개 반발",
+      "source": "MBC 뉴스",
+      "link": "https://news.google.com/rss/articles/CBMidkFVX3lxTFBUOE5sS2pPaFdJTGtLNmtEMzFBdW5KNUc3UmhNZ0Qxd0JGWVBHSjM0REM2VlZ3ZWUzWmgtQ2tlOGJVS2R5UVdEQ1RmRGdrREMxVWxpSFV4ME52TllTU3MtckVuV1NfTmVOSWdRblRYWEl6MTdVcFHSAXZBVV95cUxPTWF0d1ItT0pKOTlqYVFyUXRBR1lQQldKcFdfUkpSd1RjY3NJcENIMkdxVjhtNzJVOTlSS2JuV012Q0JLMld2OGx4Ni04el9tcU04cnRLVGZNVWFNS2FjeWI0ZWdHYzNZRUhRV2h2bGtuRkNPa25n?oc=5",
+      "date": "Sun, 20 Dec 2026"
+    },
+    {
+      "title": "트럼프 대만 반도체 ’중국산’ 발언…대만 공개 반발",
+      "source": "연합뉴스TV",
+      "link": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE11b0h0d1lTZXVncmxnZFktbjZha3dsWnRwZ0J4bXhuZmRIS0JLQUVOVjJMRlhORXVYWTNYci0yelNMVjNwQVZDSUNNU0ZBbFBfRzlTdXRhOU84dGJSdnpsblZTNnd1Rmc?oc=5",
+      "date": "Sun, 20 Dec 2026"
+    },
+    {
       "title": "삼성·TSMC, 美 텍사스에 팹 증설…반도체 인력 쟁탈전 본격화",
       "source": "글로벌이코노믹",
       "link": "https://news.google.com/rss/articles/CBMihAFBVV95cUxPMC1NV3d6cWNlTzhROGNUV3VzcDdSNkhoRXBKU1NmTnlGMV9xVjUxOTY2VjdObDVxRXdHa3VsdTdtaGdBQVhaWFZsZkJ6ekZjQmpfOGMxXy1GSXUzenJGV3B5Si1NUFFDVzF1WVh1OWNvcS1XRUZyZi05THZtMnpmODBBMHg?oc=5",
@@ -93,18 +249,6 @@
       "title": "전남광주시, 군공항·반도체 등 5대 현안 정부 재정지원 건의",
       "source": "전남일보|진일보",
       "link": "https://news.google.com/rss/articles/CBMib0FVX3lxTE94aFM1ZUY5RjdyRkQzdGh4RWlQVEVpcm12QTZ0bW1VcDJlT2lQSEMwVGExb19ET2U0ODBPSWlrdVhpRktKaHY3RUhUR0c3QldsbEhBdTRfa25YQkdNeEhhWDBTWWpYUDVURFVIRlhtSQ?oc=5",
-      "date": "Sun, 20 Dec 2026"
-    },
-    {
-      "title": "[2026결산/반도체] 사상 최대 실적 쓴 K-반도체… `HBM4·비메모리·인프라` 3色 승부수",
-      "source": "디지털데일리",
-      "link": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE51dEt4ZGFFVWVxQVV2Y2dNS1B6VHhiWFU0dmdTanhMejJsVVVrank5OVdtV2N2YTFhVmMybDhNay1sWmZkTmdOU3d3dGMwRkl1YWp2V1lTMVlkbTJZa3BlbEFyU0M?oc=5",
-      "date": "Sat, 19 Dec 2026"
-    },
-    {
-      "title": "고환율 수혜는 반도체·조선 등만…82개 업종 중 65개 ‘원가 부담’↑",
-      "source": "한국경제",
-      "link": "https://news.google.com/rss/articles/CBMiWkFVX3lxTFB3VWpZYVdTS0JLQjNZUGlOWDRVdVNIX1FvN0h0TWlQVkRPRWFJYmVONkllYkZxV0NVQ2JXUW0wLWNwa0p1TG9mdFJLUzRBa01oNDFaZUJQaHNtdw?oc=5",
       "date": "Sun, 20 Dec 2026"
     }
   ]

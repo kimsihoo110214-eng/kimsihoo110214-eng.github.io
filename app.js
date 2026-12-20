@@ -21,8 +21,8 @@ function initMobileBottomNav() {
   const activeHub =
     path === 'tycoon.html' ? 'tycoon' :
     (path === 'market.html' || path === 'valuechain.html') ? 'market' :
-    path === 'tools.html' ? 'tools' :
-    (path === 'guide.html' || path === 'quiz.html' || path === 'research.html' || path.startsWith('topic-')) ? 'guide' :
+    (path === 'tools.html' || path === 'circuit.html') ? 'tools' :
+    (path === 'guide.html' || path === 'chips.html' || path === 'quiz.html' || path === 'research.html' || path.startsWith('topic-')) ? 'guide' :
     'home';
 
   const nav = document.createElement('nav');
@@ -563,10 +563,10 @@ function drawFabCrossSection(ctx, w, h, stepIdx, processed) {
   }
 }
 
-function drawText(ctx, text, x, y, color, size = '12.5px') {
+function drawText(ctx, text, x, y, color, size = '12.5px', align = 'center') {
   ctx.fillStyle = color;
   ctx.font = `600 ${size} 'Pretendard Variable', Pretendard, -apple-system, sans-serif`;
-  ctx.textAlign = 'center';
+  ctx.textAlign = align;
   ctx.fillText(text, x, y);
 }
 

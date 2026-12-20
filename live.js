@@ -13,18 +13,18 @@ document.addEventListener('DOMContentLoaded', () => {
 
 // 로컬 더블클릭(file://) 환경에서도 즉시 표시되는 최신 수집 스냅샷 폴백
 const FALLBACK_LIVE_DATA = {
-  updated_at: '2026-12-20 16:09 KST',
+  updated_at: '2026-12-20 16:45 KST',
   fx: { usd_krw: 1347.0, jpy100_krw: 828.5, eur_krw: 1432.9 },
   quotes: [
-    { symbol: '005930.KS', name: '삼성전자', currency: 'KRW', price: 178100, change_pct: -0.5 },
-    { symbol: '000660.KS', name: 'SK하이닉스', currency: 'KRW', price: 1225000, change_pct: 0.08 },
-    { symbol: '042700.KQ', name: '한미반도체', currency: 'KRW', price: 151000, change_pct: -15.92 },
-    { symbol: '058470.KQ', name: '리노공업', currency: 'KRW', price: 54700, change_pct: -1.08 },
-    { symbol: 'NVDA', name: 'NVIDIA', currency: 'USD', price: 141.22, change_pct: 2.5 },
-    { symbol: 'TSM', name: 'TSMC', currency: 'USD', price: 355.06, change_pct: -0.56 },
-    { symbol: 'ASML', name: 'ASML', currency: 'USD', price: 1434.43, change_pct: 2.74 },
-    { symbol: 'MU', name: 'Micron', currency: 'USD', price: 806.37, change_pct: -6.22 },
-    { symbol: 'SOXX', name: '반도체 지수(SOXX)', currency: 'USD', price: 148.74, change_pct: -0.03 }
+    { symbol: '005930.KS', name: '삼성전자', currency: 'KRW', price: 178100, change_pct: -0.5, spark: [193200, 195500, 201000, 188800, 185500, 187000, 182400, 186900, 175900, 175500, 171700, 174000, 179000, 178100] },
+    { symbol: '000660.KS', name: 'SK하이닉스', currency: 'KRW', price: 1225000, change_pct: 0.08, spark: [1260000, 1291000, 1337000, 1253000, 1234000, 1270000, 1229000, 1268000, 1165000, 1191000, 1155000, 1176000, 1224000, 1225000] },
+    { symbol: '042700.KQ', name: '한미반도체', currency: 'KRW', price: 151000, change_pct: -15.92, spark: [173400, 176500, 183200, 169100, 167500, 171000, 171500, 170400, 158900, 164900, 162900, 171300, 179600, 151000] },
+    { symbol: '058470.KQ', name: '리노공업', currency: 'KRW', price: 54700, change_pct: -1.08, spark: [53200, 53600, 56300, 52200, 52300, 54200, 52300, 54100, 50300, 52000, 52400, 52800, 55300, 54700] },
+    { symbol: 'NVDA', name: 'NVIDIA', currency: 'USD', price: 141.22, change_pct: 2.5, spark: [156.67, 151.72, 150.57, 138.81, 130.87, 129.86, 132.82, 125.57, 127.53, 123.62, 119.22, 123.28, 137.77, 141.22] },
+    { symbol: 'TSM', name: 'TSMC', currency: 'USD', price: 355.06, change_pct: -0.56, spark: [378.32, 370.61, 376.05, 358.41, 340.8, 337.64, 341.43, 324.26, 330.97, 323.2, 317.41, 333.4, 357.07, 355.06] },
+    { symbol: 'ASML', name: 'ASML', currency: 'USD', price: 1434.43, change_pct: 2.74, spark: [1332.5, 1311.45, 1368.22, 1323.35, 1333.57, 1329.57, 1309.24, 1247.01, 1313.11, 1271.57, 1271.99, 1329.46, 1396.2, 1434.43] },
+    { symbol: 'MU', name: 'Micron', currency: 'USD', price: 806.37, change_pct: -6.22, spark: [731.58, 719.51, 761.1, 727.08, 678.12, 665.15, 739.08, 709.77, 756.75, 739.65, 743.26, 801.79, 859.81, 806.37] },
+    { symbol: 'SOXX', name: '반도체 지수(SOXX)', currency: 'USD', price: 148.74, change_pct: -0.03, spark: [144.86, 141.16, 147.3, 137.6, 131.86, 130.95, 135.55, 128.74, 133.75, 129.36, 128.4, 136.2, 148.78, 148.74] }
   ],
   news: [
     { title: '마이크론, 미국내 첫 HBM 패키징공장…한국 장비업계에 새 기회', source: '연합뉴스', link: 'https://news.google.com/search?q=%EB%B0%98%EB%8F%84%EC%B2%B4+HBM&hl=ko&gl=KR&ceid=KR:ko', date: '2026-12-19' },
@@ -67,8 +67,26 @@ async function initLiveMarketFeed() {
     }
   } catch (_) {}
 
+  window.SEMILAB_LIVE_DATA = data;
+  window.dispatchEvent(new CustomEvent('semilab:live-ready', { detail: data }));
+
   renderTickers(gridEl, timeEl, data);
   if (newsEl) renderNews(newsEl, data.news || []);
+}
+
+function buildSparkSvg(spark, cls) {
+  const arr = Array.isArray(spark) && spark.length >= 2 ? spark : [10, 10.2, 10.1, 10.4];
+  const minV = Math.min(...arr);
+  const maxV = Math.max(...arr);
+  const span = maxV - minV || 1;
+  const W = 54, H = 18;
+  const pts = arr.map((v, i) => {
+    const x = ((i / (arr.length - 1)) * W).toFixed(1);
+    const y = (H - 2 - ((v - minV) / span) * (H - 4)).toFixed(1);
+    return `${x},${y}`;
+  }).join(' ');
+  const stroke = cls === 'up' ? 'var(--success)' : (cls === 'down' ? 'var(--danger)' : 'var(--primary)');
+  return `<svg class="ticker-spark" viewBox="0 0 ${W} ${H}" aria-hidden="true"><polyline fill="none" stroke="${stroke}" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" points="${pts}"/></svg>`;
 }
 
 function renderTickers(gridEl, timeEl, data) {
@@ -95,7 +113,10 @@ function renderTickers(gridEl, timeEl, data) {
     const sign = chg > 0 ? '+' : '';
     return `
       <div class="ticker-chip">
-        <span class="ticker-name">${q.name}</span>
+        <div class="ticker-top-row">
+          <span class="ticker-name">${q.name}</span>
+          ${buildSparkSvg(q.spark, cls)}
+        </div>
         <div class="ticker-price-row">
           <span class="ticker-price">${pStr}</span>
           <span class="ticker-chg ${cls}">${sign}${chg.toFixed(2)}%</span>

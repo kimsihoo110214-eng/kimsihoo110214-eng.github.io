@@ -92,6 +92,24 @@
       </div>
     </section>
 
+    <!-- 0. Finviz · 토스증권 스타일 섹터별 시가총액 컬러 히트맵 (Treemap) -->
+    <section class="card mb-20">
+      <div class="card-title-row">
+        <div>
+          <span class="section-kicker">00 · SECTOR MARKET-CAP HEATMAP</span>
+          <h3>글로벌 · 국내 반도체 섹터 시가총액 히트맵 (Treemap)</h3>
+        </div>
+        <div class="preset-bar" id="mk-map-modes" style="margin-bottom:0;">
+          <button class="chip-btn active" data-mapmode="daily" type="button">실시간 일간 등락률 (%)</button>
+          <button class="chip-btn" data-mapmode="margin" type="button">영업이익률 (OPM %)</button>
+          <button class="chip-btn" data-mapmode="growth" type="button">연간 매출 성장률 (%)</button>
+        </div>
+      </div>
+      <p class="muted" style="margin-bottom:10px;">타일 면적은 시가총액·매출 체급 비중에 비례하며, 색상은 선택한 수익·등락 지표를 나타냅니다. 타일을 클릭하면 상세 재무 지표와 하단 1:1 기업 비교가 즉시 연동됩니다.</p>
+      <canvas id="mk-treemap-canvas" width="1040" height="305"></canvas>
+      <div id="mk-treemap-detail" class="note-box"></div>
+    </section>
+
     <!-- 1. 글로벌 반도체 사이클 시계열 차트 -->
     <section class="card mb-20">
       <div class="card-title-row">

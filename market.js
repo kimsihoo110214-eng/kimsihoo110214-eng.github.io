@@ -19,21 +19,218 @@ const MARKET_CYCLE = [
 ];
 
 const COMPANIES = [
-  { id: 'NVDA', name: 'NVIDIA', country: 'US', sector: '팹리스 · IP', color: '#2563eb', rev: 130.5, margin: 62.4, growth: 114.2, rnd: 9.9, capex: 2.5, memBeta: 0.25, capexBeta: 0.85, moat: '데이터센터 병렬 연산 GPU 아키텍처 및 고속 인터커넥트 생태계 주도' },
-  { id: 'ARM', name: 'ARM', country: 'UK', sector: '팹리스 · IP', color: '#4f46e5', rev: 4.0, margin: 41.5, growth: 24.0, rnd: 38.0, capex: 2.0, memBeta: 0.10, capexBeta: 0.30, moat: '모바일·서버 프로세서 명령어 설계 자산(IP) 라이선스 및 출하당 로열티 모델' },
-  { id: 'TSMC', name: 'TSMC', country: 'TW', sector: '파운드리', color: '#059669', rev: 117.2, margin: 50.8, growth: 33.9, rnd: 6.5, capex: 31.0, memBeta: 0.20, capexBeta: 0.75, moat: '3nm·2nm 선단 공정 독보적 양산 수율 및 CoWoS 첨단 패키징 생산능력' },
-  { id: 'SKH', name: 'SK하이닉스', country: 'KR', sector: '메모리 · IDM', color: '#e11d48', rev: 68.4, margin: 48.6, growth: 46.8, rnd: 6.9, capex: 24.5, memBeta: 1.15, capexBeta: 0.45, moat: 'MR-MUF 열방출 적층 공정 기반 HBM3E·HBM4 및 고성능 서버 DRAM 주도권' },
-  { id: 'SEC_DS', name: '삼성전자 DS', country: 'KR', sector: '메모리 · IDM', color: '#0284c7', rev: 78.2, margin: 18.8, growth: 38.5, rnd: 11.4, capex: 35.8, memBeta: 1.05, capexBeta: 0.55, moat: '글로벌 최대 메모리 생산 캐파와 시스템LSI 설계·GAA 파운드리 일괄 보유' },
-  { id: 'MU', name: 'Micron', country: 'US', sector: '메모리 · IDM', color: '#0d9488', rev: 31.3, margin: 26.5, growth: 48.0, rnd: 11.8, capex: 29.0, memBeta: 1.10, capexBeta: 0.40, moat: '미국 유일의 첨단 DRAM · HBM3E 및 데이터센터용 엔터프라이즈 SSD 공급' },
-  { id: 'ASML', name: 'ASML', country: 'NL', sector: '전공정 장비', color: '#7c3aed', rev: 35.5, margin: 34.9, growth: 15.5, rnd: 14.4, capex: 5.2, memBeta: 0.30, capexBeta: 0.90, moat: '7nm 이하 미세공정 필수 설비인 13.5nm EUV 및 High-NA 노광기 100% 독점' },
-  { id: 'AMAT', name: 'Applied Materials', country: 'US', sector: '전공정 장비', color: '#9333ea', rev: 27.8, margin: 29.2, growth: 6.4, rnd: 11.9, capex: 4.5, memBeta: 0.35, capexBeta: 0.85, moat: '박막 증착(CVD/PVD), 이온주입, CMP 연마 등 전공정 최대 장비 라인업' },
-  { id: 'JUSUNG', name: '주성엔지니어링', country: 'KR', sector: '전공정 장비', color: '#8b5cf6', rev: 0.30, margin: 23.8, growth: 32.1, rnd: 18.5, capex: 6.0, memBeta: 0.55, capexBeta: 0.95, moat: '원자층 증착(ALD) 설비 국산화 및 차세대 유리기판·비메모리 증착 확장' },
-  { id: 'HANMI', name: '한미반도체', country: 'KR', sector: '후공정 장비 · 부품', color: '#d97706', rev: 0.56, margin: 45.8, growth: 152.0, rnd: 5.8, capex: 7.5, memBeta: 0.75, capexBeta: 0.95, moat: 'HBM 수직 적층 다이를 정밀 열압착하는 듀얼 TC 본더 장비 글로벌 선두' },
-  { id: 'LEENO', name: '리노공업', country: 'KR', sector: '후공정 장비 · 부품', color: '#ea580c', rev: 0.23, margin: 44.2, growth: 14.5, rnd: 4.2, capex: 8.0, memBeta: 0.25, capexBeta: 0.45, moat: '칩 R&D 및 양산 검사용 초정밀 프로브 핀·테스트 소켓 고마진 소모성 부품' },
-  { id: 'DONGJIN', name: '동진쎄미켐', country: 'KR', sector: '핵심 소재', color: '#64748b', rev: 1.02, margin: 14.8, growth: 7.8, rnd: 5.4, capex: 9.5, memBeta: 0.45, capexBeta: 0.40, moat: 'ArF·EUV 노광 공정용 감광액(포토레지스트) 및 습식 전자재료 국산화' }
+  { id: 'NVDA', ticker: 'NVDA', mcap: 3420, dayChg: 2.50, name: 'NVIDIA', country: 'US', sector: '팹리스 · IP', color: '#2563eb', rev: 130.5, margin: 62.4, growth: 114.2, rnd: 9.9, capex: 2.5, memBeta: 0.25, capexBeta: 0.85, moat: '데이터센터 병렬 연산 GPU 아키텍처 및 고속 인터커넥트 생태계 주도' },
+  { id: 'ARM', ticker: 'ARM', mcap: 155, dayChg: 1.35, name: 'ARM', country: 'UK', sector: '팹리스 · IP', color: '#4f46e5', rev: 4.0, margin: 41.5, growth: 24.0, rnd: 38.0, capex: 2.0, memBeta: 0.10, capexBeta: 0.30, moat: '모바일·서버 프로세서 명령어 설계 자산(IP) 라이선스 및 출하당 로열티 모델' },
+  { id: 'TSMC', ticker: 'TSM', mcap: 960, dayChg: -0.56, name: 'TSMC', country: 'TW', sector: '파운드리', color: '#059669', rev: 117.2, margin: 50.8, growth: 33.9, rnd: 6.5, capex: 31.0, memBeta: 0.20, capexBeta: 0.75, moat: '3nm·2nm 선단 공정 독보적 양산 수율 및 CoWoS 첨단 패키징 생산능력' },
+  { id: 'SKH', ticker: '000660.KS', mcap: 185, dayChg: 0.08, name: 'SK하이닉스', country: 'KR', sector: '메모리 · IDM', color: '#e11d48', rev: 68.4, margin: 48.6, growth: 46.8, rnd: 6.9, capex: 24.5, memBeta: 1.15, capexBeta: 0.45, moat: 'MR-MUF 열방출 적층 공정 기반 HBM3E·HBM4 및 고성능 서버 DRAM 주도권' },
+  { id: 'SEC_DS', ticker: '005930.KS', mcap: 310, dayChg: -0.50, name: '삼성전자 DS', country: 'KR', sector: '메모리 · IDM', color: '#0284c7', rev: 78.2, margin: 18.8, growth: 38.5, rnd: 11.4, capex: 35.8, memBeta: 1.05, capexBeta: 0.55, moat: '글로벌 최대 메모리 생산 캐파와 시스템LSI 설계·GAA 파운드리 일괄 보유' },
+  { id: 'MU', ticker: 'MU', mcap: 118, dayChg: -6.22, name: 'Micron', country: 'US', sector: '메모리 · IDM', color: '#0d9488', rev: 31.3, margin: 26.5, growth: 48.0, rnd: 11.8, capex: 29.0, memBeta: 1.10, capexBeta: 0.40, moat: '미국 유일의 첨단 DRAM · HBM3E 및 데이터센터용 엔터프라이즈 SSD 공급' },
+  { id: 'ASML', ticker: 'ASML', mcap: 350, dayChg: 2.74, name: 'ASML', country: 'NL', sector: '전공정 장비', color: '#7c3aed', rev: 35.5, margin: 34.9, growth: 15.5, rnd: 14.4, capex: 5.2, memBeta: 0.30, capexBeta: 0.90, moat: '7nm 이하 미세공정 필수 설비인 13.5nm EUV 및 High-NA 노광기 100% 독점' },
+  { id: 'AMAT', ticker: 'AMAT', mcap: 148, dayChg: 0.92, name: 'Applied Materials', country: 'US', sector: '전공정 장비', color: '#9333ea', rev: 27.8, margin: 29.2, growth: 6.4, rnd: 11.9, capex: 4.5, memBeta: 0.35, capexBeta: 0.85, moat: '박막 증착(CVD/PVD), 이온주입, CMP 연마 등 전공정 최대 장비 라인업' },
+  { id: 'JUSUNG', ticker: 'JUSUNG', mcap: 14, dayChg: 1.40, name: '주성엔지니어링', country: 'KR', sector: '전공정 장비', color: '#8b5cf6', rev: 0.30, margin: 23.8, growth: 32.1, rnd: 18.5, capex: 6.0, memBeta: 0.55, capexBeta: 0.95, moat: '원자층 증착(ALD) 설비 국산화 및 차세대 유리기판·비메모리 증착 확장' },
+  { id: 'HANMI', ticker: '042700.KQ', mcap: 28, dayChg: -3.20, name: '한미반도체', country: 'KR', sector: '후공정 장비 · 부품', color: '#d97706', rev: 0.56, margin: 45.8, growth: 152.0, rnd: 5.8, capex: 7.5, memBeta: 0.75, capexBeta: 0.95, moat: 'HBM 수직 적층 다이를 정밀 열압착하는 듀얼 TC 본더 장비 글로벌 선두' },
+  { id: 'LEENO', ticker: '058470.KQ', mcap: 19, dayChg: -1.08, name: '리노공업', country: 'KR', sector: '후공정 장비 · 부품', color: '#ea580c', rev: 0.23, margin: 44.2, growth: 14.5, rnd: 4.2, capex: 8.0, memBeta: 0.25, capexBeta: 0.45, moat: '칩 R&D 및 양산 검사용 초정밀 프로브 핀·테스트 소켓 고마진 소모성 부품' },
+  { id: 'DONGJIN', ticker: 'DONGJIN', mcap: 13, dayChg: 0.45, name: '동진쎄미켐', country: 'KR', sector: '핵심 소재', color: '#64748b', rev: 1.02, margin: 14.8, growth: 7.8, rnd: 5.4, capex: 9.5, memBeta: 0.45, capexBeta: 0.40, moat: 'ArF·EUV 노광 공정용 감광액(포토레지스트) 및 습식 전자재료 국산화' }
 ];
 
 function initMarketAnalyzer() {
+  // --------------------------------------------------------------------------
+  // 0. Finviz · 토스증권 스타일 섹터 시가총액 컬러 히트맵 (Treemap)
+  // --------------------------------------------------------------------------
+  const TW = 1040, TH = 305;
+  const treemapCanvas = document.getElementById('mk-treemap-canvas');
+  const tCtx = treemapCanvas ? setupHiDPICanvas(treemapCanvas, TW, TH) : null;
+  const treemapDetailEl = document.getElementById('mk-treemap-detail');
+  let mapMode = 'daily';
+  let selectedTileId = 'NVDA';
+  const tileHits = [];
+
+  function syncLiveQuotesIntoCompanies(liveData) {
+    if (!liveData || !Array.isArray(liveData.quotes)) return;
+    liveData.quotes.forEach((q) => {
+      const target = COMPANIES.find((c) => c.ticker === q.symbol);
+      if (target && Number.isFinite(Number(q.change_pct))) {
+        target.dayChg = Number(q.change_pct);
+        target.livePrice = q.currency === 'KRW'
+          ? `${Number(q.price).toLocaleString()}원`
+          : `$${Number(q.price).toFixed(2)}`;
+      }
+    });
+  }
+
+  if (window.SEMILAB_LIVE_DATA) {
+    syncLiveQuotesIntoCompanies(window.SEMILAB_LIVE_DATA);
+  }
+  window.addEventListener('semilab:live-ready', (ev) => {
+    syncLiveQuotesIntoCompanies(ev.detail);
+    drawTreemap();
+  });
+
+  function getTileColor(c) {
+    if (mapMode === 'daily') {
+      const v = c.dayChg;
+      if (v >= 2.0) return '#059669';
+      if (v >= 0.3) return '#0d9488';
+      if (v > -0.3) return '#475569';
+      if (v > -2.5) return '#e11d48';
+      return '#be123c';
+    }
+    if (mapMode === 'margin') {
+      if (c.margin >= 48) return '#1d4ed8';
+      if (c.margin >= 34) return '#2563eb';
+      if (c.margin >= 23) return '#0284c7';
+      return '#475569';
+    }
+    if (c.growth >= 50) return '#059669';
+    if (c.growth >= 30) return '#0d9488';
+    if (c.growth >= 15) return '#2563eb';
+    return '#64748b';
+  }
+
+  function getTileValueStr(c) {
+    if (mapMode === 'daily') return `${c.dayChg >= 0 ? '+' : ''}${c.dayChg.toFixed(2)}%`;
+    if (mapMode === 'margin') return `OPM ${c.margin.toFixed(1)}%`;
+    return `YoY +${c.growth.toFixed(1)}%`;
+  }
+
+  function updateTreemapDetail() {
+    if (!treemapDetailEl) return;
+    const c = COMPANIES.find((x) => x.id === selectedTileId) || COMPANIES[0];
+    const chgColor = c.dayChg >= 0 ? 'var(--success)' : 'var(--danger)';
+    const priceTxt = c.livePrice ? ` · 현재가 ${c.livePrice}` : '';
+    treemapDetailEl.innerHTML = `
+      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;">
+        <div>
+          <strong>[${c.sector}] ${c.name} (${c.country})</strong>${priceTxt} ·
+          일간 등락 <strong style="color:${chgColor};">${c.dayChg >= 0 ? '+' : ''}${c.dayChg.toFixed(2)}%</strong> ·
+          영업이익률 <strong>${c.margin.toFixed(1)}%</strong> · 설비투자 비중 <strong>${c.capex.toFixed(1)}%</strong>
+        </div>
+        <span class="pill pill-primary">연간 매출 $${c.rev}B</span>
+      </div>
+      <div style="margin-top:4px;font-size:0.81rem;color:var(--text-sub);">핵심 경쟁력: ${c.moat}</div>
+    `;
+  }
+
+  function drawTreemap() {
+    if (!tCtx) return;
+    const p = getCanvasPalette();
+    tCtx.fillStyle = p.bg;
+    tCtx.fillRect(0, 0, TW, TH);
+    tileHits.length = 0;
+
+    const groups = [
+      { title: 'FABLESS · IP (설계)', items: COMPANIES.filter((c) => c.sector === '팹리스 · IP') },
+      { title: 'FOUNDRY (파운드리)', items: COMPANIES.filter((c) => c.sector === '파운드리') },
+      { title: 'MEMORY · IDM (메모리)', items: COMPANIES.filter((c) => c.sector === '메모리 · IDM') },
+      { title: 'EQUIPMENT · MATERIALS (소부장)', items: COMPANIES.filter((c) => c.sector.includes('장비') || c.sector.includes('소재')) }
+    ];
+
+    // 시총 편차(3,400B vs 13B)를 완화한 제곱근 가중치로 소부장 타일 가독성까지 확보
+    const weightOf = (c) => Math.pow(c.mcap, 0.44);
+    const groupWeights = groups.map((g) => g.items.reduce((acc, it) => acc + weightOf(it), 0));
+    const totalW = groupWeights.reduce((a, b) => a + b, 0);
+
+    let curX = 6;
+    const usableW = TW - 12;
+    groups.forEach((g, gi) => {
+      const colW = (groupWeights[gi] / totalW) * usableW;
+      // 섹터 상단 헤더
+      tCtx.fillStyle = p.surface;
+      tCtx.fillRect(curX + 2, 6, colW - 4, 22);
+      drawText(tCtx, g.title, curX + 8, 21, p.muted, '10.5px', 'left');
+
+      const items = g.items.slice().sort((a, b) => b.mcap - a.mcap);
+      const sumSub = groupWeights[gi];
+      let curY = 30;
+      const availH = TH - 36;
+
+      // 소부장(6개)처럼 항목이 많으면 2열 분할로 정방형 타일 유지
+      if (items.length >= 4) {
+        const half = Math.ceil(items.length / 2);
+        const leftItems = items.slice(0, half);
+        const rightItems = items.slice(half);
+        const leftW = leftItems.reduce((a, b) => a + weightOf(b), 0);
+        const rightW = rightItems.reduce((a, b) => a + weightOf(b), 0);
+        const subColW1 = (leftW / (leftW + rightW)) * colW;
+        const subColW2 = colW - subColW1;
+
+        [[leftItems, curX, subColW1, leftW], [rightItems, curX + subColW1, subColW2, rightW]].forEach(([arr, sx, sw, sSum]) => {
+          let sy = curY;
+          arr.forEach((item) => {
+            const sh = (weightOf(item) / sSum) * availH;
+            renderSingleTile(item, sx + 2, sy + 2, sw - 4, sh - 4);
+            sy += sh;
+          });
+        });
+      } else {
+        items.forEach((item) => {
+          const sh = (weightOf(item) / sumSub) * availH;
+          renderSingleTile(item, curX + 2, curY + 2, colW - 4, sh - 4);
+          curY += sh;
+        });
+      }
+
+      curX += colW;
+    });
+
+    updateTreemapDetail();
+  }
+
+  function renderSingleTile(item, x, y, w, h) {
+    const isSel = item.id === selectedTileId;
+    tCtx.fillStyle = getTileColor(item);
+    tCtx.beginPath();
+    if (tCtx.roundRect) tCtx.roundRect(x, y, Math.max(8, w), Math.max(8, h), 6);
+    else tCtx.rect(x, y, Math.max(8, w), Math.max(8, h));
+    tCtx.fill();
+
+    if (isSel) {
+      tCtx.strokeStyle = '#ffffff';
+      tCtx.lineWidth = 2.5;
+      tCtx.stroke();
+    }
+
+    const cx = x + w / 2;
+    const cy = y + h / 2;
+    if (w > 64 && h > 36) {
+      drawText(tCtx, item.name, cx, cy - (h > 58 ? 8 : 3), '#ffffff', w > 120 ? '13px' : '11px');
+      drawText(tCtx, getTileValueStr(item), cx, cy + (h > 58 ? 10 : 12), 'rgba(255,255,255,0.92)', '11px');
+      if (h > 78 && w > 110) {
+        drawText(tCtx, `매출 $${item.rev}B`, cx, cy + 26, 'rgba(255,255,255,0.75)', '10px');
+      }
+    }
+    tileHits.push({ x, y, w, h, id: item.id });
+  }
+
+  if (treemapCanvas) {
+    treemapCanvas.style.cursor = 'pointer';
+    treemapCanvas.addEventListener('click', (e) => {
+      const rect = treemapCanvas.getBoundingClientRect();
+      const lx = ((e.clientX - rect.left) / rect.width) * TW;
+      const ly = ((e.clientY - rect.top) / rect.height) * TH;
+      const hit = tileHits.find((t) => lx >= t.x && lx <= t.x + t.w && ly >= t.y && ly <= t.y + t.h);
+      if (hit) {
+        selectedTileId = hit.id;
+        if (hit.id !== compB) {
+          compA = hit.id;
+          compASel.value = compA;
+          renderComparison();
+          drawScatter();
+        }
+        drawTreemap();
+      }
+    });
+  }
+
+  document.querySelectorAll('#mk-map-modes .chip-btn').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('#mk-map-modes .chip-btn').forEach((b) => b.classList.remove('active'));
+      btn.classList.add('active');
+      mapMode = btn.dataset.mapmode;
+      drawTreemap();
+    });
+  });
+
   // --------------------------------------------------------------------------
   // 1. 글로벌 반도체 사이클 차트 (2020 ~ 2026E)
   // --------------------------------------------------------------------------
@@ -456,10 +653,12 @@ function initMarketAnalyzer() {
   });
 
   redrawHooks.push(() => {
+    drawTreemap();
     drawCycleChart();
     drawScatter();
   });
 
+  drawTreemap();
   drawCycleChart();
   drawScatter();
   renderComparison();

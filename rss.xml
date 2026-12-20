@@ -28,6 +28,20 @@
       <pubDate>Sun, 20 Dec 2026 16:20:00 +0900</pubDate>
     </item>
     <item>
+      <title>논리회로 조립 퍼즐 &amp; 실시간 신호 시뮬레이터 (NAND → 반가산기 · MUX · 전가산기)</title>
+      <link>https://kimsihoo110214-eng.github.io/circuit.html</link>
+      <description>범용 NAND 게이트에서 출발해 5단계 핵심 디지털 회로를 직접 배선하고 진리표 및 Verilog HDL 합성 코드를 자동 검증합니다.</description>
+      <guid>https://kimsihoo110214-eng.github.io/circuit.html</guid>
+      <pubDate>Sun, 20 Dec 2026 16:50:00 +0900</pubDate>
+    </item>
+    <item>
+      <title>나노미터 스케일 줌 탐험 &amp; 상용 프로세서·HBM 1:1 다이 면적 비교 DB</title>
+      <link>https://kimsihoo110214-eng.github.io/chips.html</link>
+      <description>머리카락(80,000nm)에서 실리콘 원자(0.235nm)까지 연속 확대하는 나노 스케일 탐험기와 M4·RTX 4090·B200·HBM3E 1:1 실제 크기 비교 도구를 제공합니다.</description>
+      <guid>https://kimsihoo110214-eng.github.io/chips.html</guid>
+      <pubDate>Sun, 20 Dec 2026 16:50:00 +0900</pubDate>
+    </item>
+    <item>
       <title>HBM(고대역폭 메모리)과 TSV · MR-MUF 적층 공정 심화 해설</title>
       <link>https://kimsihoo110214-eng.github.io/topic-hbm.html</link>
       <description>1024비트 와이드 I/O 인터페이스, 실리콘 관통 전극(TSV), TC-NCF 대 MR-MUF 방열 패키징 비교 및 HBM4 하이브리드 본딩 구조를 해설합니다.</description>

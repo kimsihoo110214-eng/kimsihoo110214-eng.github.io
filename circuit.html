@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>논리회로 조립 퍼즐 &amp; 실시간 신호 시뮬레이터 (NAND → 전가산기) | SemiLab</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 rx=%2220%22 fill=%22%232563eb%22/><rect x=%2226%22 y=%2226%22 width=%2248%22 height=%2248%22 rx=%226%22 fill=%22none%22 stroke=%22%23ffffff%22 stroke-width=%228%22/><rect x=%2240%22 y=%2240%22 width=%2220%22 height=%2220%22 fill=%22%23ffffff%22/></svg>" />
+  <script>try{if(localStorage.getItem('semilab_theme')==='dark')document.documentElement.classList.add('dark');}catch(_){}</script>
+
+  <meta name="google-site-verification" content="Ur_g23JDniR6DGO3N0t6eEWRQArmHTQAu9gILkPvXSY" />
+  <meta name="naver-site-verification" content="cd387622ad7636a2475b2f17da3a3381791ca767" />
+  <meta name="description" content="범용 NAND 게이트 하나에서 출발해 XOR, 반가산기(Half Adder), 2:1 멀티플렉서(MUX), 1비트 전가산기(Full Adder)까지 직접 배선하고 진리표와 Verilog HDL을 자동 검증하는 하드웨어 설계 퍼즐" />
+  <meta name="keywords" content="논리회로 시뮬레이터, NandGame, 반가산기 전가산기 설계, 멀티플렉서 회로, 디지털 논리 게이트 퍼즐, Verilog 자동 생성, SemiLab" />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://kimsihoo110214-eng.github.io/circuit.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="논리회로 조립 퍼즐 — NAND에서 CPU 전가산기까지 | SemiLab" />
+  <meta property="og:description" content="실시간 전류 신호 흐름을 눈으로 확인하며 단계별 디지털 하드웨어 회로를 직접 배선하고 진리표를 완성해 보세요." />
+  <meta property="og:url" content="https://kimsihoo110214-eng.github.io/circuit.html" />
+  <meta property="og:image" content="https://kimsihoo110214-eng.github.io/og-image.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://kimsihoo110214-eng.github.io/og-image.jpg" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="index.html" class="brand">
+        <span class="brand-mark">SL</span>
+        <div>
+          <span class="brand-name">SemiLab</span>
+          <span class="brand-sub">반도체 공정 · 회로 · 산업 데이터랩</span>
+        </div>
+      </a>
+      <div class="nav-wrap">
+        <nav class="portal-nav" aria-label="주요 메뉴">
+          <a href="index.html" class="nav-link">홈 · 시황</a>
+          <a href="tycoon.html" class="nav-link">파운드리 타이쿤</a>
+          <a href="market.html" class="nav-link">시장 · 밸류체인</a>
+          <a href="tools.html" class="nav-link active">공학 계산기</a>
+          <a href="guide.html" class="nav-link">백과 · 탐구논문</a>
+        </nav>
+        <button id="theme-toggle" class="theme-toggle" type="button">다크 모드</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <nav class="subhub-bar" aria-label="공학 계산기 및 회로 설계 하위 메뉴">
+      <a href="tools.html" class="subhub-link">진리표 · 2의 보수 · 웨이퍼 DPW 계산기</a>
+      <a href="circuit.html" class="subhub-link active">단계별 논리회로 조립 퍼즐 (NAND → ALU)</a>
+    </nav>
+
+    <div class="panel-header">
+      <div>
+        <span class="section-kicker">HARDWARE LOGIC WORKBENCH</span>
+        <h2>단계별 논리회로 조립 퍼즐 &amp; 실시간 신호 시뮬레이터</h2>
+        <p>가장 기본적인 <strong>NAND 게이트</strong>에서 출발해 컴퓨터 프로세서의 핵심 연산기인 <strong>전가산기(Full Adder)</strong>와 <strong>멀티플렉서(MUX)</strong>를 직접 배선하여 진리표 100% 통과에 도전하세요.</p>
+      </div>
+      <span id="cp-clear-count" class="pill pill-primary">달성 0 / 5 스테이지</span>
+    </div>
+
+    <!-- 5단계 미션 선택 바 -->
+    <div id="cp-stage-bar" class="stage-bar"></div>
+
+    <!-- 메인 실시간 신호 워크벤치 -->
+    <section class="card mb-20">
+      <div class="card-title-row">
+        <div>
+          <span id="cp-stage-kicker" class="section-kicker">STAGE 01</span>
+          <h3 id="cp-stage-title">NAND 조합만으로 AND 게이트 만들기</h3>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;gap:6px;">
+          <button id="cp-hint-btn" class="btn btn-secondary" style="padding:7px 12px;font-size:0.8rem;" type="button">설계 힌트 보기</button>
+          <button id="cp-solve-btn" class="btn btn-ghost" style="padding:7px 12px;font-size:0.8rem;" type="button">예시 정답 배선 채우기</button>
+          <button id="cp-verify-btn" class="btn btn-primary" style="padding:7px 14px;font-size:0.82rem;" type="button">전체 진리표 검증 실행</button>
+        </div>
+      </div>
+
+      <p id="cp-stage-goal" class="muted" style="margin-bottom:10px;"></p>
+      <div id="cp-hint-box" class="note-box hidden" style="margin-bottom:12px;"></div>
+
+      <!-- 좌측 입력 토글 버튼 & 실시간 전류 배선 캔버스 -->
+      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;">
+        <div id="cp-input-toggles" class="preset-bar" style="margin-bottom:0;"></div>
+        <span style="font-size:0.78rem;color:var(--text-muted);">캔버스 왼쪽의 입력 단자(A, B...)를 직접 클릭해도 전류(0/1)가 전환됩니다.</span>
+      </div>
+
+      <canvas id="circuit-canvas" width="1040" height="310"></canvas>
+
+      <!-- 게이트 슬롯 배선 컨트롤러 + 출력 프로브 연결 -->
+      <div id="cp-slots-box" class="slot-grid"></div>
+      <div id="cp-outputs-wire-box" class="control-box" style="margin-top:12px;padding:12px 14px;"></div>
+    </section>
+
+    <!-- 하단 2열: 전체 진리표 자동 채점표 | 내가 조립한 회로의 Verilog HDL 합성 코드 -->
+    <div class="grid-2">
+      <section class="card">
+        <div class="card-title-row">
+          <h3>진리표 자동 검증 결과</h3>
+          <span id="cp-verdict-pill" class="pill">검증 대기</span>
+        </div>
+        <p class="muted">모든 입력 조합에 대해 내 회로의 실제 출력과 목표 진리표가 100% 일치하면 스테이지가 클리어됩니다.</p>
+        <div style="overflow-x:auto;">
+          <table class="truth-table-mini">
+            <thead id="cp-tt-head"></thead>
+            <tbody id="cp-tt-body"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="card-title-row">
+          <h3>조립 회로 실시간 Verilog HDL 합성</h3>
+          <button id="cp-copy-verilog" class="btn btn-secondary" style="padding:5px 11px;font-size:0.78rem;" type="button">코드 복사</button>
+        </div>
+        <p class="muted">현재 배선한 게이트 네트워크를 실제 반도체 RTL 설계 언어(Verilog) 게이트 레벨 넷리스트로 변환한 코드입니다.</p>
+        <pre id="cp-verilog-code" class="code-block" style="margin:0;min-height:190px;"></pre>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <p><strong>SemiLab</strong> · 반도체 공정 · 회로 · 산업 오픈 데이터랩</p>
+    <div class="footer-links">
+      <a href="index.html">시뮬레이터</a>
+      <a href="tycoon.html">파운드리 타이쿤</a>
+      <a href="market.html">시장 데이터</a>
+      <a href="valuechain.html">밸류체인</a>
+      <a href="tools.html">공학 계산기</a>
+      <a href="quiz.html">실력 진단</a>
+      <a href="guide.html">개념 가이드</a>
+      <a href="research.html">탐구 리포트</a>
+      <a href="about.html">서비스 소개</a>
+      <a href="privacy.html">개인정보처리방침</a>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+  <script src="circuit.js"></script>
+</body>
+</html>

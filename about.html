@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>서비스 소개 및 운영 안내 | SemiLab</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 rx=%2220%22 fill=%22%232563eb%22/><rect x=%2226%22 y=%2226%22 width=%2248%22 height=%2248%22 rx=%226%22 fill=%22none%22 stroke=%22%23ffffff%22 stroke-width=%228%22/><rect x=%2240%22 y=%2240%22 width=%2220%22 height=%2220%22 fill=%22%23ffffff%22/></svg>" />
+  <script>try{if(localStorage.getItem('semilab_theme')==='dark')document.documentElement.classList.add('dark');}catch(_){}</script>
+
+  <meta name="google-site-verification" content="Ur_g23JDniR6DGO3N0t6eEWRQArmHTQAu9gILkPvXSY" />
+  <meta name="naver-site-verification" content="cd387622ad7636a2475b2f17da3a3381791ca767" />
+  <meta name="description" content="반도체 제조 공정, 웨이퍼 수율 데이터 분석, 디지털 논리회로 설계 및 글로벌 공급망 구조를 누구나 직관적으로 실습할 수 있도록 구축된 오픈 교육 데이터랩 SemiLab 소개" />
+  <meta name="keywords" content="SemiLab, 반도체 교육 플랫폼, 반도체 시뮬레이터 소개, 디지털 논리회로 학습, 웨이퍼 수율 분석" />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://kimsihoo110214-eng.github.io/about.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="서비스 소개 및 운영 안내 | SemiLab" />
+  <meta property="og:description" content="직접 조작하며 이해하는 반도체 공정 · 디지털 회로 · 산업 생태계 오픈 데이터랩" />
+  <meta property="og:url" content="https://kimsihoo110214-eng.github.io/about.html" />
+  <meta property="og:image" content="https://kimsihoo110214-eng.github.io/og-image.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://kimsihoo110214-eng.github.io/og-image.jpg" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="index.html" class="brand">
+        <span class="brand-mark">SL</span>
+        <div>
+          <span class="brand-name">SemiLab</span>
+          <span class="brand-sub">반도체 공정 · 회로 · 산업 데이터랩</span>
+        </div>
+      </a>
+      <div class="nav-wrap">
+        <nav class="portal-nav" aria-label="주요 메뉴">
+          <a href="index.html" class="nav-link">시뮬레이터</a>
+          <a href="tycoon.html" class="nav-link">파운드리 타이쿤</a>
+          <a href="valuechain.html" class="nav-link">밸류체인</a>
+          <a href="tools.html" class="nav-link">공학 계산기</a>
+          <a href="quiz.html" class="nav-link">실력 진단</a>
+          <a href="guide.html" class="nav-link">개념 가이드</a>
+          <a href="research.html" class="nav-link">탐구 리포트</a>
+        </nav>
+        <button id="theme-toggle" class="theme-toggle" type="button">다크 모드</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container" style="max-width:860px;">
+    <div class="panel-header">
+      <div>
+        <span class="section-kicker">ABOUT SEMILAB</span>
+        <h2>서비스 소개 및 운영 안내</h2>
+        <p>SemiLab은 텍스트 위주로 설명되던 반도체 제조 공정과 디지털 회로 설계 원리를 웹 브라우저에서 별도 프로그램 설치 없이 직접 조작하며 학습할 수 있도록 만든 오픈 웹 플랫폼입니다.</p>
+      </div>
+    </div>
+
+    <section class="card mb-20">
+      <h3 style="margin-bottom:10px;">제작 목적 및 지향점</h3>
+      <p class="muted">
+        반도체 공학은 고체물리, 화학 공정, 전자회로, 컴퓨터 아키텍처, 글로벌 공급망 경제학이 결합된 핵심 산업 분야입니다. 그러나 입문자나 학생이 실제 클린룸 장비나 전자설계자동화(EDA) 소프트웨어를 직접 다루기에는 높은 진입 장벽이 존재합니다.
+      </p>
+      <p class="muted" style="margin-bottom:0;">
+        SemiLab은 이러한 학습 장벽을 낮추기 위해 공정 변수와 수율의 관계, EDS 웨이퍼 빈 맵(Bin Map)의 공간 통계적 결함 진단, 전가산기 기반 산술논리연산장치(ALU)와 Verilog HDL 코드의 동작을 시각적 인터랙션으로 구현하여 무료로 제공하고 있습니다.
+      </p>
+    </section>
+
+    <section class="card mb-20">
+      <h3 style="margin-bottom:12px;">제공 중인 주요 콘텐츠</h3>
+      <div class="grid-2">
+        <div class="control-box" style="margin-bottom:0;">
+          <strong style="font-size:0.92rem;display:block;margin-bottom:4px;">1. 공정 · 수율 · 회로 시뮬레이터</strong>
+          <p style="font-size:0.83rem;color:var(--text-sub);">웨이퍼 제조부터 패키징까지 8대 공정 파라미터 제어, 공간 통계 기반 웨이퍼 불량 분류기, 논리 게이트 및 4비트 ALU 실시간 시뮬레이션을 제공합니다.</p>
+        </div>
+        <div class="control-box" style="margin-bottom:0;">
+          <strong style="font-size:0.92rem;display:block;margin-bottom:4px;">2. 파운드리 클린룸 경영 시뮬레이션</strong>
+          <p style="font-size:0.83rem;color:var(--text-sub);">실리콘 원판 조달 시세, 전력(MW) 인프라, 선폭 미세화에 따른 수율 저하와 납기 계약을 관리하며 파운드리 경제 구조를 체험할 수 있습니다.</p>
+        </div>
+        <div class="control-box" style="margin-bottom:0;">
+          <strong style="font-size:0.92rem;display:block;margin-bottom:4px;">3. 디지털 논리 · 웨이퍼 공학 계산기</strong>
+          <p style="font-size:0.83rem;color:var(--text-sub);">진리표(Truth Table) 기반 최소항 논리식(SOP) 및 Verilog 모듈 자동 생성기, 8비트 2의 보수 진법 변환기, 300mm 웨이퍼 DPW 원가 산출 도구를 수록했습니다.</p>
+        </div>
+        <div class="control-box" style="margin-bottom:0;">
+          <strong style="font-size:0.92rem;display:block;margin-bottom:4px;">4. 밸류체인 · 개념 가이드 · 실험 리포트</strong>
+          <p style="font-size:0.83rem;color:var(--text-sub);">설계·전공정·파운드리·후공정 기업 디렉터리, 12선 핵심 기술 아티클, Python 기반 1,500장 웨이퍼 불량 분류 실험 논문을 함께 공개하고 있습니다.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h3 style="margin-bottom:10px;">콘텐츠 이용 안내 및 문의</h3>
+      <p class="muted">
+        본 사이트의 모든 시뮬레이터와 기술 가이드는 학생, 교사, 취업 준비생 및 반도체 산업 입문자의 학습 목적으로 자유롭게 열람하고 교육 자료로 인용할 수 있습니다. 단, 본 사이트에 수록된 기업 밸류체인 정보는 산업 구조 이해를 돕기 위한 참고 자료이며 특정 금융 상품이나 주식에 대한 투자 권유가 아닙니다.
+      </p>
+      <div class="note-box" style="margin-top:10px;">
+        <strong>오류 제보 및 기술 문의</strong><br />
+        공학적 내용 보완 제안, 기능 오류 제보, 기타 운영 관련 문의는 공식 GitHub 저장소 이슈 게시판을 통해 접수해 주시면 확인 후 신속히 반영하겠습니다.<br />
+        공식 저장소: <a href="https://github.com/kimsihoo110214-eng/kimsihoo110214-eng.github.io/issues" target="_blank" rel="noopener noreferrer" style="color:var(--primary);font-weight:600;">github.com/kimsihoo110214-eng/kimsihoo110214-eng.github.io/issues</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p><strong>SemiLab</strong> · 반도체 공정 · 회로 · 산업 오픈 데이터랩</p>
+    <div class="footer-links">
+      <a href="index.html">시뮬레이터</a>
+      <a href="tycoon.html">파운드리 타이쿤</a>
+      <a href="valuechain.html">밸류체인</a>
+      <a href="tools.html">공학 계산기</a>
+      <a href="quiz.html">실력 진단</a>
+      <a href="guide.html">개념 가이드</a>
+      <a href="research.html">탐구 리포트</a>
+      <a href="about.html">서비스 소개</a>
+      <a href="privacy.html">개인정보처리방침</a>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

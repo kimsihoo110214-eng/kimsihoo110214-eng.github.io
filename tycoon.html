@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>파운드리 타이쿤 (반도체 공장 경영 시뮬레이션) | SemiLab</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 rx=%2220%22 fill=%22%232563eb%22/><rect x=%2226%22 y=%2226%22 width=%2248%22 height=%2248%22 rx=%226%22 fill=%22none%22 stroke=%22%23ffffff%22 stroke-width=%228%22/><rect x=%2240%22 y=%2240%22 width=%2220%22 height=%2220%22 fill=%22%23ffffff%22/></svg>" />
+  <script>try{if(localStorage.getItem('semilab_theme')==='dark')document.documentElement.classList.add('dark');}catch(_){}</script>
+
+  <meta name="google-site-verification" content="Ur_g23JDniR6DGO3N0t6eEWRQArmHTQAu9gILkPvXSY" />
+  <meta name="naver-site-verification" content="cd387622ad7636a2475b2f17da3a3381791ca767" />
+  <meta name="description" content="실리콘 원판 시세 매입, 클린룸 전력·냉각 인프라 관리, 미세공정 수율 방어와 납기 계약을 통해 글로벌 파운드리 점유율 1위에 도전하는 전략 경영 시뮬레이션" />
+  <meta name="keywords" content="반도체 게임, 파운드리 타이쿤, 반도체 공장 시뮬레이션, 클린룸 경영 게임, EUV 노광기, 2나노 GAA, SemiLab" />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://kimsihoo110214-eng.github.io/tycoon.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="파운드리 타이쿤 — 반도체 클린룸 전략 경영 | SemiLab" />
+  <meta property="og:description" content="원자재 시세, 전력 과부하, 미세공정 수율 난이도를 정교하게 관리하며 글로벌 파운드리 점유율 1위에 도전하세요." />
+  <meta property="og:url" content="https://kimsihoo110214-eng.github.io/tycoon.html" />
+  <meta property="og:image" content="https://kimsihoo110214-eng.github.io/og-image.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://kimsihoo110214-eng.github.io/og-image.jpg" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="index.html" class="brand">
+        <span class="brand-mark">SL</span>
+        <div>
+          <span class="brand-name">SemiLab</span>
+          <span class="brand-sub">반도체 공정 · 회로 · 산업 데이터랩</span>
+        </div>
+      </a>
+      <div class="nav-wrap">
+        <nav class="portal-nav" aria-label="주요 메뉴">
+          <a href="index.html" class="nav-link">시뮬레이터</a>
+          <a href="tycoon.html" class="nav-link active">파운드리 타이쿤</a>
+          <a href="valuechain.html" class="nav-link">밸류체인</a>
+          <a href="tools.html" class="nav-link">공학 계산기</a>
+          <a href="quiz.html" class="nav-link">실력 진단</a>
+          <a href="guide.html" class="nav-link">개념 가이드</a>
+          <a href="research.html" class="nav-link">탐구 리포트</a>
+        </nav>
+        <button id="theme-toggle" class="theme-toggle" type="button">다크 모드</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- 스크롤을 내려도 항상 상단에 따라붙는 고정 자금 · 재고 · 빠른 조작 바 -->
+    <div class="sticky-finance-bar" role="region" aria-label="실시간 보유 자금 및 빠른 조작">
+      <div class="sticky-finance-inner">
+        <div class="sf-metrics">
+          <div class="sf-item">
+            <span class="sf-label">보유 자금</span>
+            <strong id="sf-cash" class="sf-val" style="color:var(--primary);font-size:1.08rem;">$1,800</strong>
+          </div>
+          <div class="sf-item">
+            <span class="sf-label">순수익</span>
+            <strong id="sf-net" class="sf-val">+$0/s</strong>
+          </div>
+          <div class="sf-item">
+            <span class="sf-label">원판 재고</span>
+            <strong id="sf-wafers" class="sf-val">15 / 30매</strong>
+          </div>
+          <div class="sf-item">
+            <span class="sf-label">전력 부하</span>
+            <strong id="sf-power" class="sf-val">12 / 20 MW</strong>
+          </div>
+          <div class="sf-item">
+            <span class="sf-label">실제 수율</span>
+            <strong id="sf-yield" class="sf-val" style="color:var(--success);">80.0%</strong>
+          </div>
+        </div>
+
+        <div class="sf-actions">
+          <button id="sf-buy10-btn" class="quick-btn primary" type="button" title="단축키 B">+원판 10매 구매</button>
+          <button id="sf-fill-btn" class="quick-btn" type="button">창고 가득 채우기</button>
+          <button id="sf-repair-btn" class="quick-btn" type="button" title="단축키 R">장비 정비 ($120)</button>
+          <button id="sf-pause-btn" class="quick-btn" type="button">일시정지</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="panel-header">
+      <div>
+        <span class="section-kicker">STRATEGIC FOUNDRY SIMULATION</span>
+        <h2>파운드리 타이쿤</h2>
+        <p>원판 시세가 저렴할 때 자재를 매입하고, <strong>전력·냉각 용량(MW)</strong>과 <strong>미세공정 수율 난이도</strong>를 관리해 불량 폐기(Scrap) 손실을 막으며 글로벌 점유율 1위 파운드리로 성장하세요. <span style="color:var(--text-muted);font-size:0.82rem;">(단축키: [B] 원판 10매 구매 · [R] 장비 정비 · [Space] 수동 투입)</span></p>
+      </div>
+      <div style="display:flex;align-items:center;gap:8px;">
+        <span id="ty-save-status" class="pill">자동 저장됨</span>
+        <button id="ty-reset-btn" class="btn btn-ghost" style="padding:6px 12px;font-size:0.78rem;" type="button">새 게임 초기화</button>
+      </div>
+    </div>
+
+    <!-- 시장 변동 & 긴급 이슈 알림 배너 -->
+    <div id="ty-event-banner" class="event-toast hidden">
+      <div>
+        <strong id="ty-event-title" style="font-size:0.94rem;display:block;">시장 이슈 발생</strong>
+        <span id="ty-event-desc" style="font-size:0.82rem;color:var(--text-sub);"></span>
+      </div>
+      <div style="display:flex;gap:8px;align-items:center;">
+        <button id="ty-event-action" class="btn btn-primary" style="padding:7px 14px;font-size:0.82rem;" type="button">대응하기</button>
+        <button id="ty-event-close" class="btn btn-ghost" style="padding:7px 10px;font-size:0.78rem;" type="button">무시</button>
+      </div>
+    </div>
+
+    <!-- 실시간 클린룸 일러스트 캔버스 -->
+    <section class="card mb-20">
+      <div class="tycoon-toolbar">
+        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+          <h3>클린룸 공정 라인</h3>
+          <span id="ty-node-pill" class="pill pill-primary">130 nm · 가전 MCU</span>
+          <span id="ty-line-info" class="pill">레일 1 / 6줄</span>
+          <span id="ty-overload-pill" class="pill hidden" style="background:var(--danger-soft);color:var(--danger);border-color:var(--danger);">전력 과부하! 속도·수율 저하 중</span>
+          <span id="ty-nowafer-pill" class="pill hidden" style="background:var(--warning-soft);color:var(--warning);border-color:var(--warning);">원판 재고 부족! 원판을 구매하세요</span>
+        </div>
+        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+          <button id="ty-manual-btn" class="btn btn-primary" style="padding:7px 13px;font-size:0.81rem;" type="button">+ 수동 원판 1매 추가 투입 (Space)</button>
+          <button id="ty-turbo-btn" class="turbo-btn" type="button" disabled>오버클럭 충전 (0%)</button>
+        </div>
+      </div>
+
+      <canvas id="tycoon-canvas" width="1040" height="325"></canvas>
+
+      <div class="legend-strip">
+        <strong style="color:var(--text);">공정 흐름:</strong>
+        <span><i class="legend-dot" style="background:#94a3b8;"></i>원판 재고 소비</span>
+        <span>→</span>
+        <span><i class="legend-dot" style="background:#3b82f6;"></i>① 노광(회로 찍기)</span>
+        <span>→</span>
+        <span><i class="legend-dot" style="background:#a855f7;"></i>② 식각·증착</span>
+        <span>→</span>
+        <span><i class="legend-dot" style="background:#f59e0b;"></i>③ 구리 배선</span>
+        <span>→</span>
+        <span><i class="legend-dot" style="background:#10b981;"></i>④ 검사 통과 시 매출 (불량 시 폐기 손실!)</span>
+      </div>
+    </section>
+
+    <!-- 전략 관리 3대 패널: ① 실리콘 원판 시세 조달 | ② 전력·유지비·수율 분석 | ③ 글로벌 파운드리 점유율 경쟁 -->
+    <section class="supply-grid">
+      <!-- 1. 실리콘 원판 조달 시장 -->
+      <div class="card" style="padding:18px;">
+        <div class="card-title-row" style="margin-bottom:8px;">
+          <h3>실리콘 원판 조달 시장</h3>
+          <span id="ty-market-trend" class="pill">평시 시세</span>
+        </div>
+        <p style="font-size:0.81rem;color:var(--text-sub);margin-bottom:10px;">
+          원판 시세가 수시로 변동합니다. <strong>저점일 때 창고를 가득 채워 두면</strong> 제조 마진이 크게 높아집니다.
+        </p>
+        <div class="control-box" style="padding:12px;margin-bottom:10px;">
+          <div style="display:flex;justify-content:space-between;font-size:0.83rem;margin-bottom:4px;">
+            <span>현재 원판 1매 시세</span>
+            <strong id="ty-wafer-cost" class="mono-val">$140 / 매</strong>
+          </div>
+          <div style="display:flex;justify-content:space-between;font-size:0.83rem;">
+            <span>보관 창고 재고</span>
+            <strong id="ty-stock-detail">15 / 30 매</strong>
+          </div>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;">
+          <button id="ty-buy-5" class="btn btn-secondary" style="padding:8px;font-size:0.8rem;" type="button">+5매 매입</button>
+          <button id="ty-buy-max" class="btn btn-primary" style="padding:8px;font-size:0.8rem;" type="button">창고 최대 매입</button>
+        </div>
+        <button id="ty-emergency-grant" class="btn btn-ghost hidden" style="width:100%;margin-top:8px;padding:7px;font-size:0.78rem;color:var(--warning);border-color:var(--warning);" type="button">비상 운영 자금 + 원판 5매 긴급 수혈 받기</button>
+      </div>
+
+      <!-- 2. 공장 손익 & 전력·수율 상세 -->
+      <div class="card" style="padding:18px;">
+        <div class="card-title-row" style="margin-bottom:8px;">
+          <h3>공장 손익 · 전력 · 수율</h3>
+          <span id="ty-cond-pill" class="pill">장비 컨디션 100%</span>
+        </div>
+        <div class="control-box" style="padding:12px;margin-bottom:10px;font-size:0.82rem;display:flex;flex-direction:column;gap:5px;">
+          <div style="display:flex;justify-content:space-between;">
+            <span style="color:var(--text-sub);">양품 1장 판매가 (명성 포함)</span>
+            <strong id="ty-stat-price" class="mono-val">$500</strong>
+          </div>
+          <div style="display:flex;justify-content:space-between;">
+            <span style="color:var(--text-sub);">공정 난이도 차감 후 실제 수율</span>
+            <strong id="ty-stat-yield" style="color:var(--success);">80.0%</strong>
+          </div>
+          <div style="display:flex;justify-content:space-between;">
+            <span style="color:var(--text-sub);">클린룸 시간당 고정 유지비</span>
+            <strong id="ty-stat-opex" style="color:var(--danger);">-$18/s</strong>
+          </div>
+          <div style="display:flex;justify-content:space-between;">
+            <span style="color:var(--text-sub);">누적 양품 출하 / 불량 폐기</span>
+            <strong id="ty-stat-scrap">0장 / 0장</strong>
+          </div>
+        </div>
+        <button id="ty-maint-btn" class="btn btn-secondary" style="width:100%;padding:8px;font-size:0.81rem;" type="button">장비 정밀 점검 및 부품 교체 ($120)</button>
+      </div>
+
+      <!-- 3. 글로벌 파운드리 시장 점유율 경쟁 -->
+      <div class="card" style="padding:18px;">
+        <div class="card-title-row" style="margin-bottom:8px;">
+          <h3>글로벌 파운드리 점유율</h3>
+          <span id="ty-rank-pill" class="pill pill-primary">세계 5위</span>
+        </div>
+        <p style="font-size:0.79rem;color:var(--text-sub);margin-bottom:10px;">선단 공정 해금, 납품 계약 완수, 누적 출하량에 따라 경쟁사를 추월합니다.</p>
+        <div id="ty-rivals-box"></div>
+      </div>
+    </section>
+
+    <!-- 하단 경영 컨트롤: 좌측 모든 업그레이드 & R&D / 우측 납기 제한 계약 & 칩 도감 -->
+    <div class="grid-2">
+      <div class="card">
+        <div class="segmented-tabs" style="margin-bottom:14px;width:100%;display:flex;">
+          <button class="tab-btn active" data-tytab="ty-equip-pane" style="flex:1;" type="button">설비 · 전력 · 물류 증설</button>
+          <button class="tab-btn" data-tytab="ty-rnd-pane" style="flex:1;" type="button">미세 공정 R&amp;D (수익성 미리보기)</button>
+        </div>
+
+        <div id="ty-equip-pane">
+          <p class="muted">고급 장비와 레일을 늘릴수록 <strong>전력 소비(MW)와 유지비</strong>가 증가하므로 변전소·초순수 설비와 균형 있게 투자하세요.</p>
+          <div id="ty-equip-list" class="upgrade-list"></div>
+        </div>
+
+        <div id="ty-rnd-pane" class="hidden">
+          <p class="muted">주의: 나노 선폭이 작아질수록 <strong>공정 난이도가 급상승해 수율이 떨어집니다!</strong> 식각·증착 정밀도를 충분히 올린 뒤 전환해야 불량 적자를 피할 수 있습니다.</p>
+          <div id="ty-rnd-list" class="upgrade-list"></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title-row">
+          <h3>납기 제한 팹리스 수주 계약</h3>
+          <span id="ty-contract-badge" class="pill">계약 대기 중</span>
+        </div>
+        <p class="muted">각 계약에는 <strong>납기 제한 시간(초)</strong>과 <strong>최소 요구 수율(%)</strong>이 있습니다. 기한 내 양품 출하 목표를 달성하면 고액 보너스와 명성을 얻지만, 기한 초과 시 위약금이 발생합니다!</p>
+
+        <div id="ty-contracts-box"></div>
+
+        <div style="margin-top:18px;border-top:1px solid var(--border);padding-top:14px;">
+          <div class="card-title-row" style="margin-bottom:6px;">
+            <h4 style="font-size:0.95rem;">개발 완료 반도체 칩 도감 (클릭 시 라인 즉시 전환)</h4>
+            <span id="ty-collection-count" class="pill">1 / 7</span>
+          </div>
+          <div id="ty-chip-museum" class="chip-museum"></div>
+        </div>
+
+        <div class="log-box" style="margin-top:14px;max-height:130px;">
+          <h4>파운드리 운영 로그</h4>
+          <ul id="ty-log-list"></ul>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <p><strong>SemiLab</strong> · 반도체 공정 · 회로 · 산업 오픈 데이터랩</p>
+    <div class="footer-links">
+      <a href="index.html">시뮬레이터</a>
+      <a href="tycoon.html">파운드리 타이쿤</a>
+      <a href="valuechain.html">밸류체인</a>
+      <a href="tools.html">공학 계산기</a>
+      <a href="quiz.html">실력 진단</a>
+      <a href="guide.html">개념 가이드</a>
+      <a href="research.html">탐구 리포트</a>
+      <a href="about.html">서비스 소개</a>
+      <a href="privacy.html">개인정보처리방침</a>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+  <script src="tycoon.js"></script>
+</body>
+</html>

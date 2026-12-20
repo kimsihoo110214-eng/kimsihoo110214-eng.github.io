@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-20 16:45 KST",
+  "updated_at": "2026-12-20 18:27 KST",
   "fx": {
     "usd_krw": 1347.0,
     "jpy100_krw": 828.5,
@@ -10,8 +10,12 @@
       "symbol": "005930.KS",
       "name": "삼성전자",
       "currency": "KRW",
+      "market": "KOSPI",
+      "sector": "메모리 · 파운드리 IDM",
       "price": 178100,
       "change_pct": -0.5,
+      "high_52w": 374500,
+      "low_52w": 109300,
       "spark": [
         193200.0,
         195500.0,
@@ -33,8 +37,12 @@
       "symbol": "000660.KS",
       "name": "SK하이닉스",
       "currency": "KRW",
+      "market": "KOSPI",
+      "sector": "HBM · 서버 DRAM",
       "price": 1225000,
       "change_pct": 0.08,
+      "high_52w": 2987000,
+      "low_52w": 567000,
       "spark": [
         1260000.0,
         1291000.0,
@@ -56,8 +64,12 @@
       "symbol": "042700.KQ",
       "name": "한미반도체",
       "currency": "KRW",
+      "market": "KOSDAQ",
+      "sector": "HBM TC 본더 장비",
       "price": 151000,
       "change_pct": -15.92,
+      "high_52w": 426000,
+      "low_52w": 118300,
       "spark": [
         173400.0,
         176500.0,
@@ -79,8 +91,12 @@
       "symbol": "058470.KQ",
       "name": "리노공업",
       "currency": "KRW",
+      "market": "KOSDAQ",
+      "sector": "검사 프로브 · 소켓",
       "price": 54700,
       "change_pct": -1.08,
+      "high_52w": 129000,
+      "low_52w": 43150,
       "spark": [
         53200.0,
         53600.0,
@@ -99,11 +115,69 @@
       ]
     },
     {
+      "symbol": "036930.KQ",
+      "name": "주성엔지니어링",
+      "currency": "KRW",
+      "market": "KOSDAQ",
+      "sector": "ALD 원자층 증착 장비",
+      "price": 151700,
+      "change_pct": -1.56,
+      "high_52w": 284000,
+      "low_52w": 27250,
+      "spark": [
+        163700.0,
+        165500.0,
+        171400.0,
+        154600.0,
+        145500.0,
+        154900.0,
+        150700.0,
+        151200.0,
+        137100.0,
+        142000.0,
+        145800.0,
+        149400.0,
+        154100.0,
+        151700.0
+      ]
+    },
+    {
+      "symbol": "005290.KQ",
+      "name": "동진쎄미켐",
+      "currency": "KRW",
+      "market": "KOSDAQ",
+      "sector": "EUV 포토레지스트 소재",
+      "price": 35350,
+      "change_pct": -0.14,
+      "high_52w": 72200,
+      "low_52w": 30500,
+      "spark": [
+        35900.0,
+        36250.0,
+        37750.0,
+        35300.0,
+        35400.0,
+        37000.0,
+        35950.0,
+        35900.0,
+        33000.0,
+        33900.0,
+        34300.0,
+        34750.0,
+        35400.0,
+        35350.0
+      ]
+    },
+    {
       "symbol": "NVDA",
       "name": "NVIDIA",
       "currency": "USD",
+      "market": "NASDAQ",
+      "sector": "데이터센터 병렬 GPU",
       "price": 141.22,
       "change_pct": 2.5,
+      "high_52w": 243.37,
+      "low_52w": 118.25,
       "spark": [
         156.67,
         151.72,
@@ -125,8 +199,12 @@
       "symbol": "TSM",
       "name": "TSMC",
       "currency": "USD",
+      "market": "NYSE",
+      "sector": "3nm · 2nm 파운드리",
       "price": 355.06,
       "change_pct": -0.56,
+      "high_52w": 487.47,
+      "low_52w": 291.21,
       "spark": [
         378.32,
         370.61,
@@ -148,8 +226,12 @@
       "symbol": "ASML",
       "name": "ASML",
       "currency": "USD",
+      "market": "NASDAQ",
+      "sector": "13.5nm EUV 노광장비",
       "price": 1434.43,
       "change_pct": 2.74,
+      "high_52w": 1999.96,
+      "low_52w": 1050.0,
       "spark": [
         1332.5,
         1311.45,
@@ -168,11 +250,69 @@
       ]
     },
     {
+      "symbol": "AMD",
+      "name": "AMD",
+      "currency": "USD",
+      "market": "NASDAQ",
+      "sector": "칩렛 서버 · PC CPU/GPU",
+      "price": 512.84,
+      "change_pct": 1.12,
+      "high_52w": 658.52,
+      "low_52w": 188.22,
+      "spark": [
+        463.7,
+        457.75,
+        490.43,
+        451.14,
+        428.69,
+        418.96,
+        437.85,
+        407.45,
+        420.28,
+        408.5,
+        415.79,
+        454.45,
+        507.18,
+        512.84
+      ]
+    },
+    {
+      "symbol": "AVGO",
+      "name": "Broadcom",
+      "currency": "USD",
+      "market": "NASDAQ",
+      "sector": "맞춤형 ASIC · 네트워크칩",
+      "price": 391.05,
+      "change_pct": 0.51,
+      "high_52w": 495.0,
+      "low_52w": 278.0,
+      "spark": [
+        341.86,
+        340.36,
+        344.08,
+        317.18,
+        310.22,
+        312.04,
+        316.37,
+        322.66,
+        350.8,
+        348.12,
+        349.95,
+        360.68,
+        389.05,
+        391.05
+      ]
+    },
+    {
       "symbol": "MU",
       "name": "Micron",
       "currency": "USD",
+      "market": "NASDAQ",
+      "sector": "미국 DRAM · HBM3E",
       "price": 806.37,
       "change_pct": -6.22,
+      "high_52w": 1255.0,
+      "low_52w": 268.29,
       "spark": [
         731.58,
         719.51,
@@ -194,8 +334,12 @@
       "symbol": "SOXX",
       "name": "반도체 지수(SOXX)",
       "currency": "USD",
+      "market": "ETF",
+      "sector": "글로벌 반도체 벤치마크",
       "price": 148.74,
       "change_pct": -0.03,
+      "high_52w": 218.65,
+      "low_52w": 100.37,
       "spark": [
         144.86,
         141.16,
@@ -216,6 +360,18 @@
   ],
   "news": [
     {
+      "title": "삼성전자는 투자 확대, 마이크론은 첫 HBM 패키징…‘첨단 반도체 제조거점’ 미국 내 증설 경쟁 고조",
+      "source": "경향신문",
+      "link": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE01R0ZERXBmODJWU0FkNV9jVW5LOVZXTHpXNnNZSkJHZWI1ekI4c2RXck9lOVZJNkhzZGpBTFprNEdubzdMVktWbjI1U1RKZEk4NDdYZVhvQkpfQdIBX0FVX3lxTFBGMmx4WWNSeTB4RG1fNTZ0V2ZFTkRYWk1xTWwtdEVqakJMOGNNY3d6eFVYUTZrM3Q2RmE5bXgzZnZ0R2xEdnlaZkNnSkk1SHRrN3BvOVBjM3FGRFNzdmZR?oc=5",
+      "date": "Sun, 20 Dec 2026"
+    },
+    {
+      "title": "대만, 트럼프 '반도체 생산지 대만·중국 혼용' 발언에 공개 반발",
+      "source": "MBC 뉴스",
+      "link": "https://news.google.com/rss/articles/CBMidkFVX3lxTFBUOE5sS2pPaFdJTGtLNmtEMzFBdW5KNUc3UmhNZ0Qxd0JGWVBHSjM0REM2VlZ3ZWUzWmgtQ2tlOGJVS2R5UVdEQ1RmRGdrREMxVWxpSFV4ME52TllTU3MtckVuV1NfTmVOSWdRblRYWEl6MTdVcFHSAXZBVV95cUxPTWF0d1ItT0pKOTlqYVFyUXRBR1lQQldKcFdfUkpSd1RjY3NJcENIMkdxVjhtNzJVOTlSS2JuV012Q0JLMld2OGx4Ni04el9tcU04cnRLVGZNVWFNS2FjeWI0ZWdHYzNZRUhRV2h2bGtuRkNPa25n?oc=5",
+      "date": "Sun, 20 Dec 2026"
+    },
+    {
       "title": "마이크론, 미국내 첫 HBM 패키징공장…한국 장비업계에 새 기회",
       "source": "연합뉴스",
       "link": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE5Dc2s3eEpqQmtlN3dhMldNNmtxdXE1T0Rud3ZfUjFMQUMwektuYXVyMVNPOFA0SEVla2lOendJZzFXNXFhWm56YkdhWVJBNEE4dVU1MUxrRTRCWGM3VG1KdtIBYEFVX3lxTE5Dc2s3eEpqQmtlN3dhMldNNmtxdXE1T0Rud3ZfUjFMQUMwektuYXVyMVNPOFA0SEVla2lOendJZzFXNXFhWm56YkdhWVJBNEE4dVU1MUxrRTRCWGM3VG1Kdg?oc=5",
@@ -228,27 +384,15 @@
       "date": "Sun, 20 Dec 2026"
     },
     {
-      "title": "대만, 트럼프 '반도체 생산지 대만·중국 혼용' 발언에 공개 반발",
-      "source": "MBC 뉴스",
-      "link": "https://news.google.com/rss/articles/CBMidkFVX3lxTFBUOE5sS2pPaFdJTGtLNmtEMzFBdW5KNUc3UmhNZ0Qxd0JGWVBHSjM0REM2VlZ3ZWUzWmgtQ2tlOGJVS2R5UVdEQ1RmRGdrREMxVWxpSFV4ME52TllTU3MtckVuV1NfTmVOSWdRblRYWEl6MTdVcFHSAXZBVV95cUxPTWF0d1ItT0pKOTlqYVFyUXRBR1lQQldKcFdfUkpSd1RjY3NJcENIMkdxVjhtNzJVOTlSS2JuV012Q0JLMld2OGx4Ni04el9tcU04cnRLVGZNVWFNS2FjeWI0ZWdHYzNZRUhRV2h2bGtuRkNPa25n?oc=5",
+      "title": "HBM 미세결함 잡는 '테라헤르츠'가 뜬다",
+      "source": "한국경제",
+      "link": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE1kTEo4bkx1QWZHWGhHcWs3cG1MaHJQLXZrMTA0aGNMcEhWdUZKTWdsLVRudXJVaXoxU3MtOHRMNUVuVFV3c1BVUHkySFFDQlQzOWllV3h1alBlQQ?oc=5",
       "date": "Sun, 20 Dec 2026"
     },
     {
-      "title": "트럼프 대만 반도체 ’중국산’ 발언…대만 공개 반발",
-      "source": "연합뉴스TV",
-      "link": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE11b0h0d1lTZXVncmxnZFktbjZha3dsWnRwZ0J4bXhuZmRIS0JLQUVOVjJMRlhORXVYWTNYci0yelNMVjNwQVZDSUNNU0ZBbFBfRzlTdXRhOU84dGJSdnpsblZTNnd1Rmc?oc=5",
-      "date": "Sun, 20 Dec 2026"
-    },
-    {
-      "title": "삼성·TSMC, 美 텍사스에 팹 증설…반도체 인력 쟁탈전 본격화",
-      "source": "글로벌이코노믹",
-      "link": "https://news.google.com/rss/articles/CBMihAFBVV95cUxPMC1NV3d6cWNlTzhROGNUV3VzcDdSNkhoRXBKU1NmTnlGMV9xVjUxOTY2VjdObDVxRXdHa3VsdTdtaGdBQVhaWFZsZkJ6ekZjQmpfOGMxXy1GSXUzenJGV3B5Si1NUFFDVzF1WVh1OWNvcS1XRUZyZi05THZtMnpmODBBMHg?oc=5",
-      "date": "Sun, 20 Dec 2026"
-    },
-    {
-      "title": "전남광주시, 군공항·반도체 등 5대 현안 정부 재정지원 건의",
-      "source": "전남일보|진일보",
-      "link": "https://news.google.com/rss/articles/CBMib0FVX3lxTE94aFM1ZUY5RjdyRkQzdGh4RWlQVEVpcm12QTZ0bW1VcDJlT2lQSEMwVGExb19ET2U0ODBPSWlrdVhpRktKaHY3RUhUR0c3QldsbEhBdTRfa25YQkdNeEhhWDBTWWpYUDVURFVIRlhtSQ?oc=5",
+      "title": "‘파죽지세’ 삼성 반도체… 1년 만에 ‘D램 왕좌’ 되찾는다",
+      "source": "아시아투데이",
+      "link": "https://news.google.com/rss/articles/CBMibkFVX3lxTFBZMFJTM2dnWmZvUkhoZGNxYklwdmlOeXRxaGdWV3VnNTR2R0NWdmozQzBiX3A4NFhrc1Nva29iZlhOdW9hMkliSThiOFVMV1hpOUhnSTVJWnRjR2RkSDl0ZGxJT1Q4cVF6VHBVSG93?oc=5",
       "date": "Sun, 20 Dec 2026"
     }
   ]

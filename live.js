@@ -13,18 +13,22 @@ document.addEventListener('DOMContentLoaded', () => {
 
 // 로컬 더블클릭(file://) 환경에서도 즉시 표시되는 최신 수집 스냅샷 폴백
 const FALLBACK_LIVE_DATA = {
-  updated_at: '2026-12-20 16:45 KST',
+  updated_at: '2026-12-20 18:27 KST',
   fx: { usd_krw: 1347.0, jpy100_krw: 828.5, eur_krw: 1432.9 },
   quotes: [
-    { symbol: '005930.KS', name: '삼성전자', currency: 'KRW', price: 178100, change_pct: -0.5, spark: [193200, 195500, 201000, 188800, 185500, 187000, 182400, 186900, 175900, 175500, 171700, 174000, 179000, 178100] },
-    { symbol: '000660.KS', name: 'SK하이닉스', currency: 'KRW', price: 1225000, change_pct: 0.08, spark: [1260000, 1291000, 1337000, 1253000, 1234000, 1270000, 1229000, 1268000, 1165000, 1191000, 1155000, 1176000, 1224000, 1225000] },
-    { symbol: '042700.KQ', name: '한미반도체', currency: 'KRW', price: 151000, change_pct: -15.92, spark: [173400, 176500, 183200, 169100, 167500, 171000, 171500, 170400, 158900, 164900, 162900, 171300, 179600, 151000] },
-    { symbol: '058470.KQ', name: '리노공업', currency: 'KRW', price: 54700, change_pct: -1.08, spark: [53200, 53600, 56300, 52200, 52300, 54200, 52300, 54100, 50300, 52000, 52400, 52800, 55300, 54700] },
-    { symbol: 'NVDA', name: 'NVIDIA', currency: 'USD', price: 141.22, change_pct: 2.5, spark: [156.67, 151.72, 150.57, 138.81, 130.87, 129.86, 132.82, 125.57, 127.53, 123.62, 119.22, 123.28, 137.77, 141.22] },
-    { symbol: 'TSM', name: 'TSMC', currency: 'USD', price: 355.06, change_pct: -0.56, spark: [378.32, 370.61, 376.05, 358.41, 340.8, 337.64, 341.43, 324.26, 330.97, 323.2, 317.41, 333.4, 357.07, 355.06] },
-    { symbol: 'ASML', name: 'ASML', currency: 'USD', price: 1434.43, change_pct: 2.74, spark: [1332.5, 1311.45, 1368.22, 1323.35, 1333.57, 1329.57, 1309.24, 1247.01, 1313.11, 1271.57, 1271.99, 1329.46, 1396.2, 1434.43] },
-    { symbol: 'MU', name: 'Micron', currency: 'USD', price: 806.37, change_pct: -6.22, spark: [731.58, 719.51, 761.1, 727.08, 678.12, 665.15, 739.08, 709.77, 756.75, 739.65, 743.26, 801.79, 859.81, 806.37] },
-    { symbol: 'SOXX', name: '반도체 지수(SOXX)', currency: 'USD', price: 148.74, change_pct: -0.03, spark: [144.86, 141.16, 147.3, 137.6, 131.86, 130.95, 135.55, 128.74, 133.75, 129.36, 128.4, 136.2, 148.78, 148.74] }
+    { symbol: '005930.KS', name: '삼성전자', currency: 'KRW', market: 'KOSPI', sector: '메모리 · 파운드리 IDM', price: 178100, change_pct: -0.5, high_52w: 374500, low_52w: 109300, spark: [193200, 195500, 201000, 188800, 185500, 187000, 182400, 186900, 175900, 175500, 171700, 174000, 179000, 178100] },
+    { symbol: '000660.KS', name: 'SK하이닉스', currency: 'KRW', market: 'KOSPI', sector: 'HBM · 서버 DRAM', price: 1225000, change_pct: 0.08, high_52w: 2987000, low_52w: 567000, spark: [1260000, 1291000, 1337000, 1253000, 1234000, 1270000, 1229000, 1268000, 1165000, 1191000, 1155000, 1176000, 1224000, 1225000] },
+    { symbol: '042700.KQ', name: '한미반도체', currency: 'KRW', market: 'KOSDAQ', sector: 'HBM TC 본더 장비', price: 151000, change_pct: -15.92, high_52w: 426000, low_52w: 118300, spark: [173400, 176500, 183200, 169100, 167500, 171000, 171500, 170400, 158900, 164900, 162900, 171300, 179600, 151000] },
+    { symbol: '058470.KQ', name: '리노공업', currency: 'KRW', market: 'KOSDAQ', sector: '검사 프로브 · 소켓', price: 54700, change_pct: -1.08, high_52w: 129000, low_52w: 43150, spark: [53200, 53600, 56300, 52200, 52300, 54200, 52300, 54100, 50300, 52000, 52400, 52800, 55300, 54700] },
+    { symbol: '036930.KQ', name: '주성엔지니어링', currency: 'KRW', market: 'KOSDAQ', sector: 'ALD 원자층 증착 장비', price: 151700, change_pct: -1.56, high_52w: 284000, low_52w: 27250, spark: [163700, 165500, 171400, 154600, 145500, 154900, 150700, 151200, 137100, 142000, 145800, 149400, 154100, 151700] },
+    { symbol: '005290.KQ', name: '동진쎄미켐', currency: 'KRW', market: 'KOSDAQ', sector: 'EUV 포토레지스트 소재', price: 35350, change_pct: -0.14, high_52w: 72200, low_52w: 30500, spark: [35900, 36250, 37750, 35300, 35400, 37000, 35950, 35900, 33000, 33900, 34300, 34750, 35400, 35350] },
+    { symbol: 'NVDA', name: 'NVIDIA', currency: 'USD', market: 'NASDAQ', sector: '데이터센터 병렬 GPU', price: 141.22, change_pct: 2.5, high_52w: 243.37, low_52w: 118.25, spark: [156.67, 151.72, 150.57, 138.81, 130.87, 129.86, 132.82, 125.57, 127.53, 123.62, 119.22, 123.28, 137.77, 141.22] },
+    { symbol: 'TSM', name: 'TSMC', currency: 'USD', market: 'NYSE', sector: '3nm · 2nm 파운드리', price: 355.06, change_pct: -0.56, high_52w: 487.47, low_52w: 291.21, spark: [378.32, 370.61, 376.05, 358.41, 340.8, 337.64, 341.43, 324.26, 330.97, 323.2, 317.41, 333.4, 357.07, 355.06] },
+    { symbol: 'ASML', name: 'ASML', currency: 'USD', market: 'NASDAQ', sector: '13.5nm EUV 노광장비', price: 1434.43, change_pct: 2.74, high_52w: 1999.96, low_52w: 1050.0, spark: [1332.5, 1311.45, 1368.22, 1323.35, 1333.57, 1329.57, 1309.24, 1247.01, 1313.11, 1271.57, 1271.99, 1329.46, 1396.2, 1434.43] },
+    { symbol: 'AMD', name: 'AMD', currency: 'USD', market: 'NASDAQ', sector: '칩렛 서버 · PC CPU/GPU', price: 512.84, change_pct: 1.12, high_52w: 658.52, low_52w: 188.22, spark: [463.7, 457.75, 490.43, 451.14, 428.69, 418.96, 437.85, 407.45, 420.28, 408.5, 415.79, 454.45, 507.18, 512.84] },
+    { symbol: 'AVGO', name: 'Broadcom', currency: 'USD', market: 'NASDAQ', sector: '맞춤형 ASIC · 네트워크칩', price: 391.05, change_pct: 0.51, high_52w: 495.0, low_52w: 278.0, spark: [341.86, 340.36, 344.08, 317.18, 310.22, 312.04, 316.37, 322.66, 350.8, 348.12, 349.95, 360.68, 389.05, 391.05] },
+    { symbol: 'MU', name: 'Micron', currency: 'USD', market: 'NASDAQ', sector: '미국 DRAM · HBM3E', price: 806.37, change_pct: -6.22, high_52w: 1255.0, low_52w: 268.29, spark: [731.58, 719.51, 761.1, 727.08, 678.12, 665.15, 739.08, 709.77, 756.75, 739.65, 743.26, 801.79, 859.81, 806.37] },
+    { symbol: 'SOXX', name: '반도체 지수(SOXX)', currency: 'USD', market: 'ETF', sector: '글로벌 반도체 벤치마크', price: 148.74, change_pct: -0.03, high_52w: 218.65, low_52w: 100.37, spark: [144.86, 141.16, 147.3, 137.6, 131.86, 130.95, 135.55, 128.74, 133.75, 129.36, 128.4, 136.84, 148.78, 148.74] }
   ],
   news: [
     { title: '마이크론, 미국내 첫 HBM 패키징공장…한국 장비업계에 새 기회', source: '연합뉴스', link: 'https://news.google.com/search?q=%EB%B0%98%EB%8F%84%EC%B2%B4+HBM&hl=ko&gl=KR&ceid=KR:ko', date: '2026-12-19' },
@@ -104,7 +108,14 @@ function renderTickers(gridEl, timeEl, data) {
     </div>
   `;
 
-  const stockCards = (data.quotes || []).slice(0, 8).map((q) => {
+  const preferred = ['005930.KS', '000660.KS', '042700.KQ', '058470.KQ', 'NVDA', 'TSM', 'ASML', 'AMD', 'MU'];
+  const quotesPool = data.quotes || [];
+  const pickedQuotes = preferred
+    .map((sym) => quotesPool.find((x) => x.symbol === sym))
+    .filter(Boolean);
+  const displayQuotes = pickedQuotes.length >= 9 ? pickedQuotes.slice(0, 9) : quotesPool.slice(0, 9);
+
+  const stockCards = displayQuotes.map((q) => {
     const pStr = q.currency === 'KRW'
       ? `${Number(q.price).toLocaleString()}원`
       : `$${Number(q.price).toFixed(2)}`;

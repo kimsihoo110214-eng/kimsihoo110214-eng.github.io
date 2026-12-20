@@ -20,7 +20,7 @@ function initMobileBottomNav() {
   const path = (window.location.pathname.split('/').pop() || 'index.html').toLowerCase();
   const activeHub =
     path === 'tycoon.html' ? 'tycoon' :
-    (path === 'market.html' || path === 'valuechain.html') ? 'market' :
+    (path === 'market.html' || path === 'invest.html' || path === 'valuechain.html') ? 'market' :
     (path === 'tools.html' || path === 'circuit.html') ? 'tools' :
     (path === 'guide.html' || path === 'chips.html' || path === 'quiz.html' || path === 'research.html' || path.startsWith('topic-')) ? 'guide' :
     'home';

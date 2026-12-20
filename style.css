@@ -1804,8 +1804,14 @@ input[type="range"] {
 
 .ticker-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(135px, 1fr));
+  grid-template-columns: repeat(5, minmax(0, 1fr));
   gap: 8px;
+}
+
+@media (max-width: 960px) {
+  .ticker-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }
 
 .ticker-chip {
@@ -1922,27 +1928,40 @@ input[type="range"] {
 
 .hero-launchpad {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-  gap: 14px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
   margin-bottom: 24px;
+}
+
+@media (max-width: 960px) {
+  .hero-launchpad {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .hero-launchpad {
+    grid-template-columns: 1fr;
+  }
 }
 
 .launch-card {
   background: var(--surface);
-  border: 1.5px solid var(--border);
-  border-radius: 16px;
-  padding: 20px;
+  border: 1px solid var(--border);
+  border-radius: 15px;
+  padding: 18px 18px 16px;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  gap: 12px;
+  gap: 10px;
   box-shadow: var(--shadow-sm);
-  transition: border-color 0.15s, transform 0.15s;
+  transition: border-color 0.15s, transform 0.15s, box-shadow 0.15s;
 }
 
 .launch-card:hover {
   border-color: var(--primary);
   transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
 }
 
 .launch-card.featured {
@@ -2113,422 +2132,109 @@ input[type="range"] {
   background: var(--primary-soft);
 }
 
-/* Mobile Bottom Native App Bar */
-.mobile-bottom-nav {
-  display: none;
-}
-
-@media (max-width: 768px) {
-  body {
-    padding-bottom: 72px;
-  }
-
-  .portal-nav {
-    display: none;
-  }
-
-  .container {
-    padding: 18px 14px 56px;
-  }
-
-  .card {
-    padding: 16px;
-  }
-
-  .panel-header h2 {
-    font-size: 1.28rem;
-  }
-
-  .sticky-finance-bar {
-    margin: -18px -14px 16px -14px;
-    padding: 8px 14px;
-  }
-
-  .mobile-bottom-nav {
-    display: grid;
-    grid-template-columns: repeat(5, 1fr);
-    position: fixed;
-    bottom: 0;
-    left: 0;
-    right: 0;
-    z-index: 80;
-    background: var(--surface);
-    border-top: 1px solid var(--border-strong);
-    padding: 6px 4px calc(6px + env(safe-area-inset-bottom, 0px));
-    box-shadow: 0 -2px 12px rgba(15, 23, 42, 0.06);
-  }
-
-  .mb-nav-item {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: 3px;
-    padding: 4px 2px;
-    font-size: 0.69rem;
-    font-weight: 600;
-    color: var(--text-muted);
-    border-radius: 8px;
-  }
-
-  .mb-nav-item svg {
-    width: 19px;
-    height: 19px;
-    stroke: currentColor;
-    fill: none;
-    stroke-width: 2;
-    stroke-linecap: round;
-    stroke-linejoin: round;
-  }
-
-  .mb-nav-item.active {
-    color: var(--primary);
-    font-weight: 800;
-  }
-}
-
 /* ==========================================================================
-   Live Market Ticker, Daily Challenge, Sub-Hub Switcher & Mobile Bottom Bar
+   Real-Time Semiconductor Mock Investment Game (invest.html)
    ========================================================================== */
-.live-ticker-wrap {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: 14px;
-  padding: 10px 14px;
-  margin-bottom: 18px;
-  box-shadow: var(--shadow-sm);
-}
-
-.live-ticker-head {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  align-items: center;
-  gap: 8px;
-  margin-bottom: 8px;
-  font-size: 0.76rem;
-  color: var(--text-muted);
-}
-
-.live-dot {
-  display: inline-block;
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: var(--success);
-  margin-right: 5px;
-  vertical-align: middle;
-}
-
-.ticker-grid {
+.watch-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(135px, 1fr));
-  gap: 8px;
-}
-
-.ticker-chip {
-  background: var(--surface-sub);
-  border: 1px solid var(--border);
-  border-radius: 10px;
-  padding: 8px 10px;
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-  font-variant-numeric: tabular-nums;
-}
-
-.ticker-name {
-  font-size: 0.75rem;
-  font-weight: 700;
-  color: var(--text-sub);
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-
-.ticker-price-row {
-  display: flex;
-  justify-content: space-between;
-  align-items: baseline;
-  gap: 4px;
-}
-
-.ticker-price {
-  font-size: 0.88rem;
-  font-weight: 800;
-  color: var(--text);
-}
-
-.ticker-chg {
-  font-size: 0.75rem;
-  font-weight: 700;
-}
-
-.ticker-chg.up {
-  color: var(--success);
-}
-
-.ticker-chg.down {
-  color: var(--danger);
-}
-
-.ticker-chg.flat {
-  color: var(--text-muted);
-}
-
-.news-list {
-  list-style: none;
-  display: flex;
-  flex-direction: column;
-  gap: 9px;
-}
-
-.news-item {
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-  padding: 10px 12px;
-  border-radius: 10px;
-  background: var(--surface-sub);
-  border: 1px solid var(--border);
-  transition: border-color 0.15s;
-}
-
-.news-item:hover {
-  border-color: var(--primary);
-}
-
-.news-item strong {
-  font-size: 0.87rem;
-  color: var(--text);
-  line-height: 1.4;
-}
-
-.news-meta {
-  font-size: 0.74rem;
-  color: var(--text-muted);
-}
-
-.subhub-bar {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-  margin-bottom: 18px;
-}
-
-.subhub-link {
-  padding: 7px 14px;
-  border-radius: 999px;
-  border: 1px solid var(--border);
-  background: var(--surface);
-  color: var(--text-sub);
-  font-size: 0.83rem;
-  font-weight: 600;
-  transition: all 0.15s;
-}
-
-.subhub-link:hover {
-  border-color: var(--primary);
-  color: var(--text);
-}
-
-.subhub-link.active {
-  background: var(--primary);
-  border-color: var(--primary);
-  color: #ffffff;
-}
-
-.hero-launchpad {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-  gap: 14px;
-  margin-bottom: 24px;
-}
-
-.launch-card {
-  background: var(--surface);
-  border: 1.5px solid var(--border);
-  border-radius: 16px;
-  padding: 20px;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  gap: 12px;
-  box-shadow: var(--shadow-sm);
-  transition: border-color 0.15s, transform 0.15s;
-}
-
-.launch-card:hover {
-  border-color: var(--primary);
-  transform: translateY(-2px);
-}
-
-.launch-card.featured {
-  border-color: var(--primary-border);
-  background: linear-gradient(160deg, var(--surface) 55%, var(--primary-soft) 100%);
-}
-
-.ticker-top-row {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 6px;
-}
-
-.ticker-spark {
-  width: 54px;
-  height: 18px;
-  flex-shrink: 0;
-  overflow: visible;
-}
-
-/* ==========================================================================
-   NandGame · Logic.ly Style Circuit Puzzle & TechPowerUp · Neal.fun Die Lab
-   ========================================================================== */
-.stage-bar {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-  gap: 8px;
-  margin-bottom: 16px;
-}
-
-.stage-btn {
-  text-align: left;
-  padding: 10px 12px;
-  border-radius: 11px;
-  border: 1.5px solid var(--border);
-  background: var(--surface);
-  color: var(--text);
-  cursor: pointer;
-  transition: border-color 0.15s, background 0.15s;
-}
-
-.stage-btn:hover {
-  border-color: var(--primary);
-}
-
-.stage-btn.active {
-  border-color: var(--primary);
-  background: var(--primary-soft);
-}
-
-.stage-btn.cleared {
-  border-color: var(--success);
-}
-
-.stage-num {
-  display: block;
-  font-size: 0.7rem;
-  font-weight: 700;
-  color: var(--text-muted);
-}
-
-.stage-name {
-  display: block;
-  font-size: 0.85rem;
-  font-weight: 700;
-  margin-top: 2px;
-}
-
-.slot-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(225px, 1fr));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 10px;
-  margin-top: 12px;
 }
 
-.slot-card {
+@media (max-width: 980px) {
+  .watch-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 680px) {
+  .watch-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.watch-card {
   background: var(--surface-sub);
   border: 1px solid var(--border);
-  border-radius: 11px;
-  padding: 12px;
+  border-radius: 12px;
+  padding: 11px 13px;
+  cursor: pointer;
+  text-align: left;
+  transition: border-color 0.15s, transform 0.12s, background 0.15s;
   display: flex;
   flex-direction: column;
-  gap: 8px;
-}
-
-.slot-card.active-out {
-  border-color: var(--primary);
-}
-
-.slot-row {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-  font-size: 0.8rem;
-}
-
-.slot-select {
-  flex: 1;
-  padding: 5px 8px;
-  border-radius: 7px;
-  border: 1px solid var(--border-strong);
-  background: var(--surface);
-  color: var(--text);
-  font-size: 0.8rem;
-  font-weight: 600;
-}
-
-.truth-table-mini {
-  width: 100%;
-  border-collapse: collapse;
-  font-size: 0.81rem;
+  gap: 5px;
   font-variant-numeric: tabular-nums;
 }
 
-.truth-table-mini th,
-.truth-table-mini td {
-  padding: 7px 9px;
-  border-bottom: 1px solid var(--border);
-  text-align: center;
-}
-
-.truth-table-mini th {
-  background: var(--surface-sub);
-  font-weight: 700;
-  color: var(--text-sub);
-}
-
-.truth-row-pass {
-  background: var(--success-soft);
-}
-
-.truth-row-fail {
-  background: var(--danger-soft);
-}
-
-.scale-milestone-bar {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-  margin-top: 10px;
-}
-
-.die-spec-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-  gap: 12px;
-  margin-top: 14px;
-}
-
-.die-spec-card {
-  background: var(--surface-sub);
-  border: 1.5px solid var(--border);
-  border-radius: 12px;
-  padding: 14px;
-  cursor: pointer;
-  transition: border-color 0.15s, transform 0.15s;
-}
-
-.die-spec-card:hover {
+.watch-card:hover {
   border-color: var(--primary);
   transform: translateY(-1px);
 }
 
-.die-spec-card.selected {
+.watch-card.active {
   border-color: var(--primary);
   background: var(--primary-soft);
+}
+
+.order-tabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+  background: var(--surface-sub);
+  padding: 4px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  margin-bottom: 12px;
+}
+
+.order-tab-btn {
+  padding: 8px 10px;
+  border: none;
+  border-radius: 7px;
+  background: transparent;
+  color: var(--text-sub);
+  font-size: 0.86rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.order-tab-btn.buy-active {
+  background: var(--primary);
+  color: #ffffff;
+}
+
+.order-tab-btn.sell-active {
+  background: var(--danger);
+  color: #ffffff;
+}
+
+.pct-btn-row {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 6px;
+  margin-top: 8px;
+}
+
+.alloc-bar {
+  display: flex;
+  width: 100%;
+  height: 10px;
+  border-radius: 999px;
+  overflow: hidden;
+  background: var(--surface-sub);
+  border: 1px solid var(--border);
+}
+
+input[type="number"]::-webkit-outer-spin-button,
+input[type="number"]::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+input[type="number"] {
+  appearance: textfield;
+  -moz-appearance: textfield;
 }
 
 /* Mobile Bottom Native App Bar */
@@ -2604,3 +2310,4 @@ input[type="range"] {
     font-weight: 800;
   }
 }
+

@@ -68,7 +68,10 @@
     <section class="live-ticker-wrap" aria-label="실시간 반도체 주요 지표">
       <div class="live-ticker-head">
         <span><i class="live-dot"></i><strong>실시간 반도체 주요 지표 · 환율</strong></span>
-        <span id="live-updated-at">실시간 데이터 동기화 중...</span>
+        <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+          <span id="live-updated-at">실시간 데이터 동기화 중...</span>
+          <a href="invest.html" class="pill pill-primary" style="text-decoration:none;">실시간 모의투자 (5,000만 원) →</a>
+        </div>
       </div>
       <div id="live-ticker-grid" class="ticker-grid"></div>
     </section>
@@ -78,10 +81,10 @@
       <div class="card">
         <div class="card-title-row" style="margin-bottom:10px;">
           <div>
-            <span class="section-kicker">LIVE BRIEFING</span>
-            <h3>최신 반도체 업계 뉴스</h3>
+            <span class="section-kicker">실시간 업계 동향</span>
+            <h3>최신 반도체 뉴스 브리핑</h3>
           </div>
-          <a href="market.html" class="pill pill-primary">심층 데이터 분석 →</a>
+          <a href="market.html" class="pill pill-primary">시장 데이터 →</a>
         </div>
         <ul id="live-news-list" class="news-list"></ul>
       </div>
@@ -89,7 +92,7 @@
       <div class="card">
         <div class="card-title-row" style="margin-bottom:10px;">
           <div>
-            <span class="section-kicker">DAILY 3-QUESTION CHALLENGE</span>
+            <span class="section-kicker">매일 자정 새 문제</span>
             <h3>오늘의 1분 반도체 챌린지</h3>
           </div>
           <div style="display:flex;gap:6px;align-items:center;">
@@ -101,42 +104,60 @@
       </div>
     </section>
 
-    <!-- 3. 대표 킬러 콘텐츠 런치패드 -->
+    <!-- 3. 대표 킬러 콘텐츠 런치패드 (3×2 대칭 구성) -->
     <section class="hero-launchpad" aria-label="핵심 서비스">
       <a href="tycoon.html" class="launch-card featured">
         <div>
-          <span class="section-kicker">REPRESENTATIVE GAME</span>
-          <h3 style="font-size:1.18rem;margin:4px 0 6px;">파운드리 타이쿤 (클린룸 전략 경영)</h3>
-          <p style="font-size:0.86rem;color:var(--text-sub);">실리콘 원판 시세, 전력(MW) 부하, 미세공정 불량 수율과 납기 계약을 관리해 2nm GAA 세계 1위 파운드리에 도전하고 친구와 1:1 점유율 대결을 펼쳐 보세요.</p>
+          <span class="section-kicker">클린룸 경영 게임</span>
+          <h3 style="font-size:1.08rem;margin:2px 0 5px;">파운드리 타이쿤</h3>
+          <p style="font-size:0.84rem;color:var(--text-sub);line-height:1.5;">원판 시세, 전력(MW), 공정 수율과 납기 계약을 관리해 세계 1위 파운드리에 도전하고 친구와 점유율을 겨룹니다.</p>
         </div>
-        <span style="font-size:0.85rem;font-weight:700;color:var(--primary);">클린룸 가동하러 가기 →</span>
+        <span style="font-size:0.82rem;font-weight:700;color:var(--primary);">클린룸 가동하기 →</span>
+      </a>
+
+      <a href="invest.html" class="launch-card featured">
+        <div>
+          <span class="section-kicker">실시간 주가 · 환율 연동</span>
+          <h3 style="font-size:1.08rem;margin:2px 0 5px;">반도체 실전 모의투자 리그</h3>
+          <p style="font-size:0.84rem;color:var(--text-sub);line-height:1.5;">국내외 12대 반도체 실제 주가와 실시간 환차손익을 반영해 5,000만 원 시드를 운용하고 수익률을 경쟁합니다.</p>
+        </div>
+        <span style="font-size:0.82rem;font-weight:700;color:var(--primary);">모의투자 시작하기 →</span>
       </a>
 
       <a href="market.html" class="launch-card">
         <div>
-          <span class="section-kicker">MARKET HEATMAP &amp; CYCLE</span>
-          <h3 style="font-size:1.15rem;margin:4px 0 6px;">섹터 시가총액 히트맵 · 12대 기업 분석</h3>
-          <p style="font-size:0.86rem;color:var(--text-sub);">실시간 등락률·이익률 컬러 히트맵(Treemap), WSTS 사이클 차트, CapEx 포지셔닝 맵과 소부장 밸류체인을 한눈에 탐색합니다.</p>
+          <span class="section-kicker">산업 · 재무 데이터</span>
+          <h3 style="font-size:1.08rem;margin:2px 0 5px;">시총 히트맵 · 12대 기업 분석</h3>
+          <p style="font-size:0.84rem;color:var(--text-sub);line-height:1.5;">섹터별 등락·이익률 컬러 히트맵, WSTS 업황 사이클 차트, 설비투자 대 영업이익률 구조를 한눈에 비교합니다.</p>
         </div>
-        <span style="font-size:0.85rem;font-weight:700;color:var(--primary);">시총 히트맵 열기 →</span>
+        <span style="font-size:0.82rem;font-weight:700;color:var(--primary);">히트맵 분석 열기 →</span>
       </a>
 
       <a href="circuit.html" class="launch-card">
         <div>
-          <span class="section-kicker">LOGIC PUZZLE WORKBENCH</span>
-          <h3 style="font-size:1.15rem;margin:4px 0 6px;">단계별 논리회로 조립 퍼즐 (NAND → ALU)</h3>
-          <p style="font-size:0.86rem;color:var(--text-sub);">실시간 전류 펄스가 흐르는 배선 보드에서 NAND 게이트로 출발해 반가산기·멀티플렉서·1비트 전가산기를 직접 완성하세요.</p>
+          <span class="section-kicker">하드웨어 설계 퍼즐</span>
+          <h3 style="font-size:1.08rem;margin:2px 0 5px;">단계별 논리회로 조립 (NAND → ALU)</h3>
+          <p style="font-size:0.84rem;color:var(--text-sub);line-height:1.5;">실시간 전류 펄스가 흐르는 배선 보드에서 NAND 게이트로 반가산기·멀티플렉서·전가산기를 직접 완성합니다.</p>
         </div>
-        <span style="font-size:0.85rem;font-weight:700;color:var(--primary);">회로 조립 도전하기 →</span>
+        <span style="font-size:0.82rem;font-weight:700;color:var(--primary);">회로 배선 도전 →</span>
       </a>
 
       <a href="chips.html" class="launch-card">
         <div>
-          <span class="section-kicker">NANO ZOOM &amp; 1:1 DIE DB</span>
-          <h3 style="font-size:1.15rem;margin:4px 0 6px;">나노 스케일 줌 탐험 &amp; 상용 칩 다이 비교</h3>
-          <p style="font-size:0.86rem;color:var(--text-sub);">머리카락에서 0.235nm 실리콘 원자까지 연속 줌인하고, M4 · RTX 4090 · B200 · HBM3E 실제 칩 크기를 1:1로 대조합니다.</p>
+          <span class="section-kicker">나노 현미경 · 스펙 DB</span>
+          <h3 style="font-size:1.08rem;margin:2px 0 5px;">나노 스케일 줌 &amp; 1:1 칩 다이 비교</h3>
+          <p style="font-size:0.84rem;color:var(--text-sub);line-height:1.5;">머리카락에서 0.235nm 실리콘 원자까지 연속 줌인하고 M4 · RTX 4090 · HBM3E 실제 면적을 1:1 대조합니다.</p>
         </div>
-        <span style="font-size:0.85rem;font-weight:700;color:var(--primary);">나노 세계 탐험하기 →</span>
+        <span style="font-size:0.82rem;font-weight:700;color:var(--primary);">나노 세계 탐험 →</span>
+      </a>
+
+      <a href="research.html" class="launch-card">
+        <div>
+          <span class="section-kicker">데이터 실험 리포트</span>
+          <h3 style="font-size:1.08rem;margin:2px 0 5px;">1,500장 웨이퍼 불량 분류 논문</h3>
+          <p style="font-size:0.84rem;color:var(--text-sub);line-height:1.5;">공간 통계·고유값 특징 추출과 직접 구현한 다층 퍼셉트론으로 94.00% 분류 정확도를 검증한 탐구 보고서입니다.</p>
+        </div>
+        <span style="font-size:0.82rem;font-weight:700;color:var(--primary);">실험 논문 읽기 →</span>
       </a>
     </section>
 
@@ -151,7 +172,7 @@
     <section id="tab-fab" class="tab-panel active">
       <div class="panel-header">
         <div>
-          <span class="section-kicker">PROCESS ENGINEERING</span>
+          <span class="section-kicker">제조 공정 시뮬레이션</span>
           <h2>반도체 8대 공정 수율 시뮬레이터</h2>
           <p>웨이퍼 제조부터 패키징까지 각 단계의 장비 파라미터를 제어해 목표 수율(Yield)을 달성해 보세요.</p>
         </div>
@@ -287,7 +308,7 @@
     <section id="tab-cpu" class="tab-panel">
       <div class="panel-header">
         <div>
-          <span class="section-kicker">DIGITAL LOGIC &amp; ARCHITECTURE</span>
+          <span class="section-kicker">디지털 논리회로 설계</span>
           <h2>논리 게이트 및 4-bit 산술논리연산장치(ALU)</h2>
           <p>기본 논리 게이트의 스위치 동작과 전가산기(Full Adder) 기반 4비트 연산 회로를 실험하고 하드웨어 기술 언어(Verilog HDL) 구조를 확인합니다.</p>
         </div>
@@ -370,15 +391,18 @@
 
   <footer class="site-footer">
     <p><strong>SemiLab</strong> · 반도체 공정 · 회로 · 산업 오픈 데이터랩</p>
-    <div class="footer-links">
+        <div class="footer-links">
       <a href="index.html">홈 · 시황</a>
       <a href="tycoon.html">파운드리 타이쿤</a>
+      <a href="invest.html">실전 모의투자</a>
       <a href="market.html">시장 데이터</a>
       <a href="valuechain.html">밸류체인</a>
       <a href="tools.html">공학 계산기</a>
-      <a href="quiz.html">실력 진단</a>
+      <a href="circuit.html">논리회로 퍼즐</a>
+      <a href="chips.html">나노 · 칩 DB</a>
       <a href="guide.html">개념 가이드</a>
-      <a href="research.html">탐구 리포트</a>
+      <a href="quiz.html">실력 진단</a>
+      <a href="research.html">탐구 논문</a>
       <a href="about.html">서비스 소개</a>
       <a href="privacy.html">개인정보처리방침</a>
     </div>

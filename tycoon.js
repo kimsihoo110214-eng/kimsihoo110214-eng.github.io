@@ -363,6 +363,7 @@ function initFoundryTycoon() {
     state.issueIdx = (state.issueIdx + 1) % MAINT_ISSUES.length;
     floatTexts.push({ x: bayX, y: 52, text: `정비 완료 (-${formatMoney(cost)})`, alpha: 1.3, color: 'primary' });
     if (!isAuto) addLog(`설비 정밀 정비 완료 (${formatMoney(cost)} 지출) — 컨디션 100% 회복`);
+    if (!document.getElementById('ty-rnd-pane').classList.contains('hidden')) renderRndList();
     refreshHUD();
     saveState();
   }
@@ -395,9 +396,12 @@ function initFoundryTycoon() {
       if (turboTimer <= 0) state.turboCharge = Math.min(100, state.turboCharge + 5);
       floatTexts.push({ x: LW - 76, y: laneY - 8, text: `+${formatMoney(payout)}`, alpha: 1.15, color: 'success' });
 
-      // 진행 중인 계약 카운트 (최소 요구 수율 충족 시에만 납품 인정!)
+      // 진행 중인 계약 카운트 (계약된 공정 일치 및 최소 요구 수율 충족 시에만 납품 인정!)
       if (state.activeContract) {
-        if (yPct >= state.activeContract.minYield) {
+        const nodeMatches = state.activeContract.nodeIdx === undefined || state.nodeIdx === state.activeContract.nodeIdx;
+        if (!nodeMatches) {
+          floatTexts.push({ x: LW - 190, y: laneY + 8, text: `계약 공정(${state.activeContract.nodeName}) 불일치`, alpha: 1.1, color: 'warning' });
+        } else if (yPct >= state.activeContract.minYield) {
           state.activeContract.done += 1;
           if (state.activeContract.done >= state.activeContract.target) {
             const c = state.activeContract;
@@ -544,6 +548,7 @@ function initFoundryTycoon() {
       key: offerDef.key,
       label: offerDef.label,
       client: CLIENT_NAMES[nodeIdx] || '글로벌 팹리스',
+      nodeIdx,
       nodeName: node.name,
       short: node.short,
       done: 0,
@@ -561,6 +566,7 @@ function initFoundryTycoon() {
     const ac = state.activeContract;
     if (ac) {
       const pct = Math.min(100, Math.round((ac.done / ac.target) * 100));
+      const mismatch = ac.nodeIdx !== undefined && ac.nodeIdx !== state.nodeIdx;
       contractBadgeEl.textContent = `남은 납기 ${Math.ceil(ac.timeLeft)}초`;
       contractsBoxEl.innerHTML = `
         <div class="contract-card active">
@@ -571,6 +577,7 @@ function initFoundryTycoon() {
           <div style="font-size:0.79rem;color:var(--text-sub);margin-bottom:6px;">
             품질 커트라인: <strong>수율 ${ac.minYield}% 이상</strong> · 실패 위약금: <span style="color:var(--danger);">-${formatMoney(ac.penalty)}</span>
           </div>
+          ${mismatch ? `<div style="font-size:0.78rem;color:var(--danger);font-weight:700;margin-bottom:6px;">주의: 현재 가동 공정과 계약 공정(${ac.nodeName})이 달라 납품이 인정되지 않습니다!</div>` : ''}
           <div style="display:flex;justify-content:space-between;font-size:0.8rem;margin-bottom:5px;">
             <span id="ty-c-prog-txt">양품 납품 (${ac.done} / ${ac.target}장)</span>
             <strong id="ty-c-timer" style="color:var(--primary);">남은 시간 ${Math.ceil(ac.timeLeft)}초</strong>
@@ -667,7 +674,8 @@ function initFoundryTycoon() {
   // 전략 이벤트 (호재와 위기가 공존!)
   function triggerStrategicEvent() {
     const roll = Math.random();
-    if (roll < 0.35) {
+    const freeSpace = getMaxStock() - state.waferStock;
+    if (roll < 0.35 && freeSpace >= 5) {
       pendingEvent = {
         type: 'cheap_silicon',
         title: '폴리실리콘 원판 대량 할인 공급 제안!',
@@ -1373,6 +1381,7 @@ function initFoundryTycoon() {
         marketTimer = 10 + Math.random() * 5;
         const delta = (Math.random() - 0.48) * 0.24;
         state.marketMult = Number(Math.min(1.38, Math.max(0.70, state.marketMult + delta)).toFixed(2));
+        if (!document.getElementById('ty-rnd-pane').classList.contains('hidden')) renderRndList();
       }
 
       // 6. 전략 이벤트 발생

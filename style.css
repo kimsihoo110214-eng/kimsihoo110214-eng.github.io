@@ -71,7 +71,8 @@ a {
   text-decoration: none;
 }
 
-button, input {
+button,
+input {
   font-family: inherit;
 }
 
@@ -131,7 +132,9 @@ button, input {
 }
 
 @media (max-width: 640px) {
-  .brand-sub { display: none; }
+  .brand-sub {
+    display: none;
+  }
 }
 
 .nav-wrap {
@@ -341,8 +344,13 @@ button, input {
   color: var(--text);
 }
 
-.metric strong.accent-primary { color: var(--primary); }
-.metric strong.accent-green { color: var(--success); }
+.metric strong.accent-primary {
+  color: var(--primary);
+}
+
+.metric strong.accent-green {
+  color: var(--success);
+}
 
 /* Grids & Cards */
 .grid-2 {
@@ -359,7 +367,9 @@ button, input {
   box-shadow: var(--shadow-sm);
 }
 
-.mb-20 { margin-bottom: 18px; }
+.mb-20 {
+  margin-bottom: 18px;
+}
 
 .card-title-row {
   display: flex;
@@ -419,7 +429,9 @@ button, input {
 }
 
 @media (max-width: 820px) {
-  .stepper { grid-template-columns: repeat(4, 1fr); }
+  .stepper {
+    grid-template-columns: repeat(4, 1fr);
+  }
 }
 
 .step-node {
@@ -449,6 +461,7 @@ button, input {
 /* Canvas */
 canvas {
   width: 100%;
+  height: auto;
   background: var(--surface-sub);
   border: 1px solid var(--border);
   border-radius: 12px;
@@ -464,6 +477,7 @@ canvas {
 .canvas-center {
   display: flex;
   justify-content: center;
+  align-items: flex-start;
 }
 
 .fab-desc {
@@ -603,9 +617,23 @@ input[type="range"] {
   font-weight: 600;
 }
 
-.result-banner.good { background: var(--success-soft); border: 1px solid var(--success); color: var(--success); }
-.result-banner.warn { background: var(--warning-soft); border: 1px solid var(--warning); color: var(--warning); }
-.result-banner.bad { background: var(--danger-soft); border: 1px solid var(--danger); color: var(--danger); }
+.result-banner.good {
+  background: var(--success-soft);
+  border: 1px solid var(--success);
+  color: var(--success);
+}
+
+.result-banner.warn {
+  background: var(--warning-soft);
+  border: 1px solid var(--warning);
+  color: var(--warning);
+}
+
+.result-banner.bad {
+  background: var(--danger-soft);
+  border: 1px solid var(--danger);
+  color: var(--danger);
+}
 
 .tier-card {
   background: var(--primary-soft);
@@ -627,7 +655,9 @@ input[type="range"] {
   margin-bottom: 12px;
 }
 
-.hidden { display: none !important; }
+.hidden {
+  display: none !important;
+}
 
 .log-box {
   background: var(--surface-sub);
@@ -795,7 +825,9 @@ input[type="range"] {
 }
 
 @media (max-width: 900px) {
-  .gate-lab { grid-template-columns: 1fr; }
+  .gate-lab {
+    grid-template-columns: 1fr;
+  }
 }
 
 .gate-inputs {
@@ -831,7 +863,9 @@ input[type="range"] {
   color: var(--text-sub);
 }
 
-.alu-group { margin-bottom: 16px; }
+.alu-group {
+  margin-bottom: 16px;
+}
 
 .alu-row-header {
   display: flex;
@@ -1051,7 +1085,8 @@ input[type="range"] {
   font-size: 0.88rem;
 }
 
-.tt-table th, .tt-table td {
+.tt-table th,
+.tt-table td {
   border: 1px solid var(--border);
   padding: 8px 10px;
   text-align: center;
@@ -1532,7 +1567,7 @@ input[type="range"] {
    ========================================================================== */
 .sticky-finance-bar {
   position: sticky;
-  top: 60px;
+  top: var(--topbar-h, 60px);
   z-index: 55;
   background: var(--surface);
   border-bottom: 1px solid var(--border-strong);
@@ -1645,4 +1680,91 @@ input[type="range"] {
 .rival-row.me {
   font-weight: 800;
   color: var(--primary);
+}
+
+/* ==========================================================================
+   Market Data Analyzer UI (Toss-Securities Inspired Research Layout)
+   ========================================================================== */
+.data-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.market-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.85rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.market-table th,
+.market-table td {
+  padding: 11px 12px;
+  border-bottom: 1px solid var(--border);
+  text-align: right;
+  white-space: nowrap;
+}
+
+.market-table th:first-child,
+.market-table td:first-child,
+.market-table th:nth-child(2),
+.market-table td:nth-child(2) {
+  text-align: left;
+}
+
+.market-table th {
+  background: var(--surface-sub);
+  color: var(--text-sub);
+  font-weight: 700;
+  font-size: 0.78rem;
+}
+
+.market-table tbody tr {
+  cursor: pointer;
+  transition: background 0.12s;
+}
+
+.market-table tbody tr:hover {
+  background: var(--surface-sub);
+}
+
+.select-input {
+  padding: 8px 12px;
+  border-radius: 9px;
+  border: 1px solid var(--border-strong);
+  background: var(--surface);
+  color: var(--text);
+  font-size: 0.86rem;
+  font-weight: 600;
+  font-family: inherit;
+  outline: none;
+}
+
+.select-input:focus {
+  border-color: var(--primary);
+}
+
+.compare-row {
+  display: grid;
+  grid-template-columns: 1fr 110px 1fr;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 10px;
+  font-size: 0.81rem;
+}
+
+.compare-label {
+  text-align: center;
+  color: var(--text-sub);
+  font-weight: 600;
+  font-size: 0.77rem;
+}
+
+.sim-rank-row {
+  display: grid;
+  grid-template-columns: 135px 1fr 110px;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.82rem;
+  margin-bottom: 8px;
 }

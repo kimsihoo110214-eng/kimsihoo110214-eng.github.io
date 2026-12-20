@@ -36,6 +36,7 @@
         <nav class="portal-nav" aria-label="주요 메뉴">
           <a href="index.html" class="nav-link">시뮬레이터</a>
           <a href="tycoon.html" class="nav-link">파운드리 타이쿤</a>
+          <a href="market.html" class="nav-link">시장 데이터</a>
           <a href="valuechain.html" class="nav-link">밸류체인</a>
           <a href="tools.html" class="nav-link active">공학 계산기</a>
           <a href="quiz.html" class="nav-link">실력 진단</a>
@@ -163,6 +164,7 @@
     <div class="footer-links">
       <a href="index.html">시뮬레이터</a>
       <a href="tycoon.html">파운드리 타이쿤</a>
+      <a href="market.html">시장 데이터</a>
       <a href="valuechain.html">밸류체인</a>
       <a href="tools.html">공학 계산기</a>
       <a href="quiz.html">실력 진단</a>
@@ -328,10 +330,12 @@ endmodule`;
         const clean = binIn.value.replace(/[^01]/g, '');
         if (clean) { val = parseInt(clean, 2); updateAll('bin'); }
       });
+      binIn.addEventListener('blur', () => updateAll());
       hexIn.addEventListener('input', () => {
         const clean = hexIn.value.replace(/^0x/i, '').replace(/[^0-9a-f]/gi, '');
         if (clean) { val = parseInt(clean, 16); updateAll('hex'); }
       });
+      hexIn.addEventListener('blur', () => updateAll());
 
       updateAll();
     })();
@@ -345,12 +349,22 @@ endmodule`;
       const costEl = document.getElementById('dpw-cost');
       const resEl = document.getElementById('dpw-result');
 
-      function calc() {
-        const d = Math.max(50, Number(diaEl.value) || 300);
-        const y = Math.min(100, Math.max(1, Number(yieldEl.value) || 85)) / 100;
-        const w = Math.max(1, Number(wEl.value) || 10);
-        const h = Math.max(1, Number(hEl.value) || 10);
-        const cost = Math.max(100, Number(costEl.value) || 16000);
+      function parseClamped(el, minV, maxV, fallback) {
+        const raw = Number(el.value);
+        if (!Number.isFinite(raw) || el.value === '') return fallback;
+        return Math.min(maxV, Math.max(minV, raw));
+      }
+
+      function calc(syncInputs = false) {
+        const d = parseClamped(diaEl, 50, 450, 300);
+        const yPct = parseClamped(yieldEl, 1, 100, 85);
+        const y = yPct / 100;
+        const w = parseClamped(wEl, 1, 120, 10);
+        const h = parseClamped(hEl, 1, 120, 10);
+        const cost = parseClamped(costEl, 100, 100000, 16000);
+        if (syncInputs) {
+          diaEl.value = d; yieldEl.value = yPct; wEl.value = w; hEl.value = h; costEl.value = cost;
+        }
 
         const area = w * h;
         const waferArea = Math.PI * (d / 2) * (d / 2);
@@ -385,7 +399,10 @@ endmodule`;
         `;
       }
 
-      [diaEl, yieldEl, wEl, hEl, costEl].forEach((el) => el.addEventListener('input', calc));
+      [diaEl, yieldEl, wEl, hEl, costEl].forEach((el) => {
+        el.addEventListener('input', () => calc(false));
+        el.addEventListener('blur', () => calc(true));
+      });
       document.querySelectorAll('[data-chip]').forEach((btn) => {
         btn.addEventListener('click', () => {
           const [w, h, c, y] = btn.dataset.chip.split(',');

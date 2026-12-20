@@ -5,12 +5,28 @@
 const redrawHooks = [];
 
 document.addEventListener('DOMContentLoaded', () => {
+  initTopbarObserver();
   initThemeToggle();
   initTabs();
   if (document.getElementById('fab-canvas')) initFabSimulator();
   if (document.getElementById('wafer-canvas')) initWaferAnalyzer();
   if (document.getElementById('gate-canvas')) initCpuDesigner();
 });
+
+// 모바일·태블릿에서 상단 메뉴가 2줄로 줄바꿈될 때 하단 스티키 바 위치 자동 동기화
+function initTopbarObserver() {
+  const topbar = document.querySelector('.topbar');
+  if (!topbar) return;
+  const sync = () => {
+    document.documentElement.style.setProperty('--topbar-h', `${topbar.offsetHeight}px`);
+  };
+  sync();
+  if (window.ResizeObserver) {
+    new ResizeObserver(sync).observe(topbar);
+  } else {
+    window.addEventListener('resize', sync);
+  }
+}
 
 // 다크 모드 / 라이트 모드 전환 (전 페이지 공통)
 function initThemeToggle() {
@@ -23,7 +39,7 @@ function initThemeToggle() {
   syncLabel();
   btn.addEventListener('click', () => {
     const isDark = document.documentElement.classList.toggle('dark');
-    try { localStorage.setItem('semilab_theme', isDark ? 'dark' : 'light'); } catch (_) {}
+    try { localStorage.setItem('semilab_theme', isDark ? 'dark' : 'light'); } catch (_) { }
     syncLabel();
     redrawHooks.forEach((fn) => fn());
   });
@@ -34,6 +50,7 @@ function setupHiDPICanvas(canvas, logicalW, logicalH) {
   const dpr = Math.min(window.devicePixelRatio || 1, 2.5);
   canvas.width = Math.round(logicalW * dpr);
   canvas.height = Math.round(logicalH * dpr);
+  canvas.style.aspectRatio = `${logicalW} / ${logicalH}`;
   const ctx = canvas.getContext('2d');
   ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   return ctx;
@@ -71,12 +88,13 @@ function fallbackCopy(text, onSuccess) {
   ta.style.left = '-9999px';
   document.body.appendChild(ta);
   ta.select();
-  try { document.execCommand('copy'); onSuccess(); } catch (_) {}
+  try { document.execCommand('copy'); onSuccess(); } catch (_) { }
   document.body.removeChild(ta);
 }
 
 function initTabs() {
-  const btns = document.querySelectorAll('.tab-btn');
+  const btns = document.querySelectorAll('.tab-btn[data-tab]');
+  if (!btns.length) return;
   const panels = document.querySelectorAll('.tab-panel');
   btns.forEach((btn) => {
     btn.addEventListener('click', () => {
@@ -255,7 +273,7 @@ function initFabSimulator() {
       const prev = Number(localStorage.getItem('semilab_best_yield') || 0);
       if (score > prev) localStorage.setItem('semilab_best_yield', String(score.toFixed(1)));
       loadBest();
-    } catch (_) {}
+    } catch (_) { }
   }
 
   function sliderToReal(step, val) {
@@ -956,7 +974,7 @@ function initCpuDesigner() {
     flagsEl.textContent = `Carry: ${carry} | Zero: ${zeroFlag}`;
 
     verilogEl.textContent =
-`module alu_4bit (
+      `module alu_4bit (
     input  wire [3:0] A,       // 입력 A      = 4'b${binA} (${numA})
     input  wire [3:0] B,       // 입력 B      = 4'b${binB} (${numB})
     input  wire [1:0] opcode,  // 연산 선택   = ${opCodeBin} (${opcode})

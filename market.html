@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>반도체 시장 · 기업 데이터 분석기 (업황 사이클 · 수익 구조 비교) | SemiLab</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 rx=%2220%22 fill=%22%232563eb%22/><rect x=%2226%22 y=%2226%22 width=%2248%22 height=%2248%22 rx=%226%22 fill=%22none%22 stroke=%22%23ffffff%22 stroke-width=%228%22/><rect x=%2240%22 y=%2240%22 width=%2220%22 height=%2220%22 fill=%22%23ffffff%22/></svg>" />
+  <script>try{if(localStorage.getItem('semilab_theme')==='dark')document.documentElement.classList.add('dark');}catch(_){}</script>
+
+  <meta name="google-site-verification" content="Ur_g23JDniR6DGO3N0t6eEWRQArmHTQAu9gILkPvXSY" />
+  <meta name="naver-site-verification" content="cd387622ad7636a2475b2f17da3a3381791ca767" />
+  <meta name="description" content="2020~2026 글로벌 반도체 시장 사이클 추이, 팹리스·파운드리·메모리·소부장 12대 핵심 기업의 영업이익률·R&D·설비투자(CapEx) 포지셔닝 맵 및 업황 민감도 시뮬레이터" />
+  <meta name="keywords" content="반도체 시장 규모, 반도체 사이클 분석, SK하이닉스 영업이익률, TSMC 영업이익률, 한미반도체 리노공업 마진, 반도체 설비투자 CapEx, 반도체 데이터 분석, SemiLab" />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://kimsihoo110214-eng.github.io/market.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="반도체 시장 · 기업 데이터 분석기 | SemiLab" />
+  <meta property="og:description" content="글로벌 반도체 사이클 타임라인, CapEx vs 영업이익률 포지셔닝 맵, 업황 시나리오 시뮬레이터 및 기업 1:1 비교 도구" />
+  <meta property="og:url" content="https://kimsihoo110214-eng.github.io/market.html" />
+  <meta property="og:image" content="https://kimsihoo110214-eng.github.io/og-image.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://kimsihoo110214-eng.github.io/og-image.jpg" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="index.html" class="brand">
+        <span class="brand-mark">SL</span>
+        <div>
+          <span class="brand-name">SemiLab</span>
+          <span class="brand-sub">반도체 공정 · 회로 · 산업 데이터랩</span>
+        </div>
+      </a>
+      <div class="nav-wrap">
+        <nav class="portal-nav" aria-label="주요 메뉴">
+          <a href="index.html" class="nav-link">시뮬레이터</a>
+          <a href="tycoon.html" class="nav-link">파운드리 타이쿤</a>
+          <a href="market.html" class="nav-link active">시장 데이터</a>
+          <a href="valuechain.html" class="nav-link">밸류체인</a>
+          <a href="tools.html" class="nav-link">공학 계산기</a>
+          <a href="quiz.html" class="nav-link">실력 진단</a>
+          <a href="guide.html" class="nav-link">개념 가이드</a>
+          <a href="research.html" class="nav-link">탐구 리포트</a>
+        </nav>
+        <button id="theme-toggle" class="theme-toggle" type="button">다크 모드</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="panel-header">
+      <div>
+        <span class="section-kicker">MARKET &amp; FINANCIAL ANALYTICS</span>
+        <h2>반도체 시장 · 기업 데이터 분석기</h2>
+        <p>WSTS 글로벌 반도체 업황 사이클(2020~2026)과 국내외 12대 핵심 기업의 <strong>영업이익률 · 연구개발(R&amp;D) · 설비투자(CapEx) 구조</strong>를 정량 비교하고 업황 변동 시나리오를 시뮬레이션합니다.</p>
+      </div>
+      <button id="mk-download-csv" class="btn btn-secondary" style="font-size:0.82rem;padding:8px 14px;" type="button">CSV 데이터 다운로드</button>
+    </div>
+
+    <!-- 상단 핵심 산업 지표 요약 -->
+    <section class="portal-strip">
+      <div class="strip-card">
+        <span class="strip-kicker">Global Market (2025)</span>
+        <strong style="font-size:1.25rem;">$791.7 B</strong>
+        <span>전년 대비 +25.6% 성장 (WSTS 기준)</span>
+      </div>
+      <div class="strip-card">
+        <span class="strip-kicker">Fabless · IP Avg Margin</span>
+        <strong style="font-size:1.25rem;color:var(--primary);">52.0 %</strong>
+        <span>평균 설비투자(CapEx) 비중 2.3% 경량 구조</span>
+      </div>
+      <div class="strip-card">
+        <span class="strip-kicker">Foundry · Memory CapEx</span>
+        <strong style="font-size:1.25rem;">30.1 %</strong>
+        <span>매출의 약 30%를 선단 설비에 재투자</span>
+      </div>
+      <div class="strip-card">
+        <span class="strip-kicker">R&amp;D vs CapEx 상관계수</span>
+        <strong style="font-size:1.25rem;color:var(--success);">r = -0.323</strong>
+        <span>설계 집약형 vs 설비 집약형 분업 구조 확인</span>
+      </div>
+    </section>
+
+    <!-- 1. 글로벌 반도체 사이클 시계열 차트 -->
+    <section class="card mb-20">
+      <div class="card-title-row">
+        <div>
+          <span class="section-kicker">01 · INDUSTRY CYCLE TIMELINE</span>
+          <h3>글로벌 반도체 시장 규모 및 메모리 · 로직 사이클 (2020 ~ 2026E)</h3>
+        </div>
+        <div class="preset-bar" style="margin-bottom:0;">
+          <button class="chip-btn active" data-cycleview="size" type="button">시장 규모 ($ Billion)</button>
+          <button class="chip-btn" data-cycleview="growth" type="button">연간 성장률 YoY (%)</button>
+        </div>
+      </div>
+      <p class="muted" style="margin-bottom:12px;">막대를 클릭하면 해당 연도의 전체 시장 규모, 메모리·비메모리(로직) 비중, 업황 국면 해설을 확인할 수 있습니다.</p>
+
+      <canvas id="mk-cycle-canvas" width="1040" height="260"></canvas>
+      <div id="mk-cycle-detail" class="note-box"></div>
+    </section>
+
+    <!-- 2. 포지셔닝 버블 차트 (CapEx vs 영업이익률) & 기업 1:1 정밀 비교 -->
+    <div class="grid-2 mb-20">
+      <section class="card">
+        <span class="section-kicker">02 · BUSINESS MODEL POSITIONING</span>
+        <h3 style="margin-bottom:6px;">설비투자(CapEx) 비중 vs 영업이익률 포지셔닝 맵</h3>
+        <p class="muted">가로축은 매출 대비 공장 설비투자 비중(%), 세로축은 영업이익률(%)입니다. 원을 클릭하면 우측 비교 기업으로 선택됩니다.</p>
+        <canvas id="mk-scatter-canvas" width="500" height="320"></canvas>
+        <div class="note-box" style="font-size:0.8rem;">
+          좌측 상단(낮은 설비투자 · 높은 이익률)에는 <strong>팹리스·IP 및 독점 후공정 소부장</strong>이, 우측(높은 설비투자)에는 <strong>파운드리 및 메모리 제조사</strong>가 뚜렷하게 군집을 형성합니다.
+        </div>
+      </section>
+
+      <section class="card">
+        <span class="section-kicker">03 · HEAD-TO-HEAD BENCHMARK</span>
+        <h3 style="margin-bottom:6px;">핵심 기업 1:1 수익 · 투자 구조 비교</h3>
+        <p class="muted">비교할 두 기업을 선택하면 5대 재무·구조 지표와 핵심 경쟁 해자(Moat)를 나란히 대조합니다.</p>
+
+        <div style="display:grid;grid-template-columns:1fr auto 1fr;gap:8px;align-items:center;margin-bottom:16px;">
+          <select id="mk-comp-a" class="select-input" aria-label="비교 기업 A"></select>
+          <span class="mono-val" style="font-size:0.82rem;color:var(--text-muted);">VS</span>
+          <select id="mk-comp-b" class="select-input" aria-label="비교 기업 B"></select>
+        </div>
+
+        <div id="mk-compare-bars"></div>
+        <div id="mk-compare-moats" class="control-box" style="margin-top:12px;margin-bottom:0;font-size:0.81rem;"></div>
+      </section>
+    </div>
+
+    <!-- 3. 업황 사이클 시나리오 스트레스 테스트 -->
+    <section class="card mb-20">
+      <div class="card-title-row">
+        <div>
+          <span class="section-kicker">04 · CYCLE SENSITIVITY SIMULATOR</span>
+          <h3>업황 사이클 변동 시나리오별 영업이익률 민감도 시뮬레이션</h3>
+        </div>
+        <div class="preset-bar" style="margin-bottom:0;">
+          <button class="chip-btn active" data-scen="0,0" type="button">기준 실적 (0%)</button>
+          <button class="chip-btn" data-scen="35,25" type="button">초호황 슈퍼사이클</button>
+          <button class="chip-btn" data-scen="-30,-20" type="button">재고 조정 다운사이클</button>
+          <button class="chip-btn" data-scen="5,35" type="button">파운드리 설비 증설기</button>
+        </div>
+      </div>
+      <p class="muted">메모리 평균판가(ASP)와 글로벌 팹 설비투자 증감률을 조절해 각 밸류체인 기업의 예상 영업이익률이 얼마나 탄력적으로 변하는지 확인해 보세요.</p>
+
+      <div class="grid-2" style="align-items:start;">
+        <div class="control-box" style="margin-bottom:0;">
+          <div style="margin-bottom:16px;">
+            <div class="slider-header">
+              <label for="mk-mem-slider">메모리(DRAM · HBM) 평균판가 변동</label>
+              <span id="mk-mem-val" class="mono-val">0%</span>
+            </div>
+            <input type="range" id="mk-mem-slider" min="-35" max="50" value="0" />
+            <div class="slider-hint">
+              <span>급락 (-35%)</span>
+              <span>보합 (0%)</span>
+              <span>급등 (+50%)</span>
+            </div>
+          </div>
+
+          <div>
+            <div class="slider-header">
+              <label for="mk-capex-slider">글로벌 팹 설비투자(CapEx) 변동</label>
+              <span id="mk-capex-val" class="mono-val">0%</span>
+            </div>
+            <input type="range" id="mk-capex-slider" min="-30" max="45" value="0" />
+            <div class="slider-hint">
+              <span>투자 축소 (-30%)</span>
+              <span>평시 (0%)</span>
+              <span>증설 호황 (+45%)</span>
+            </div>
+          </div>
+
+          <div id="mk-scen-insight" class="note-box" style="margin-top:14px;"></div>
+        </div>
+
+        <div id="mk-scen-ranking" class="control-box" style="margin-bottom:0;"></div>
+      </div>
+    </section>
+
+    <!-- 4. 12대 기업 정량 데이터 테이블 -->
+    <section class="card">
+      <div class="card-title-row">
+        <div>
+          <span class="section-kicker">05 · COMPANY DATASET</span>
+          <h3>글로벌 · 국내 12대 핵심 반도체 기업 정량 지표</h3>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;">
+          <select id="mk-filter-sec" class="select-input" aria-label="섹터 필터">
+            <option value="ALL">전체 밸류체인 (12)</option>
+            <option value="KR">국내 기업만 (KR)</option>
+            <option value="팹리스 · IP">팹리스 · IP</option>
+            <option value="파운드리">파운드리</option>
+            <option value="메모리 · IDM">메모리 · IDM</option>
+            <option value="SO_BU_JANG">소부장 (장비·부품·소재)</option>
+          </select>
+          <select id="mk-sort-by" class="select-input" aria-label="정렬 기준">
+            <option value="op_margin_pct">영업이익률 높은 순</option>
+            <option value="rev_usd_b">매출 규모 큰 순</option>
+            <option value="yoy_growth_pct">매출 성장률 순</option>
+            <option value="rnd_pct">R&amp;D 비중 높은 순</option>
+            <option value="capex_pct">설비투자(CapEx) 비중 순</option>
+          </select>
+        </div>
+      </div>
+      <p class="muted">행을 클릭하면 상단 1:1 비교기에 해당 기업이 즉시 반영됩니다. (기준: 2024~2025 연간 공시 벤치마크 환산)</p>
+
+      <div class="data-table-wrap">
+        <table class="market-table">
+          <thead>
+            <tr>
+              <th>기업명</th>
+              <th>밸류체인 분류</th>
+              <th>매출 규모 ($B)</th>
+              <th>영업이익률</th>
+              <th>연간 성장률</th>
+              <th>R&amp;D 비중</th>
+              <th>설비투자(CapEx)</th>
+            </tr>
+          </thead>
+          <tbody id="mk-table-body"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <p class="muted center-text" style="margin-top:18px;font-size:0.78rem;">
+      본 데이터 분석기는 공개된 연간 실적 지표를 바탕으로 반도체 밸류체인별 수익 구조와 업황 사이클 민감도를 학습하기 위한 교육용 모델이며, 특정 종목에 대한 매수·매도 추천(투자 권유)이 아닙니다.
+    </p>
+  </main>
+
+  <footer class="site-footer">
+    <p><strong>SemiLab</strong> · 반도체 공정 · 회로 · 산업 오픈 데이터랩</p>
+    <div class="footer-links">
+      <a href="index.html">시뮬레이터</a>
+      <a href="tycoon.html">파운드리 타이쿤</a>
+      <a href="market.html">시장 데이터</a>
+      <a href="valuechain.html">밸류체인</a>
+      <a href="tools.html">공학 계산기</a>
+      <a href="quiz.html">실력 진단</a>
+      <a href="guide.html">개념 가이드</a>
+      <a href="research.html">탐구 리포트</a>
+      <a href="about.html">서비스 소개</a>
+      <a href="privacy.html">개인정보처리방침</a>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+  <script src="market.js"></script>
+</body>
+</html>
